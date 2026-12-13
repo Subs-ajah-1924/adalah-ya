@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/animated_hazard.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://resources/sprite_frames/hazard_grave_hands_frames.tres" id="2_frames"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hands"]
+size = Vector2(68, 64)
+
+[node name="GraveHands" type="Area2D"]
+script = ExtResource("1_script")
+default_animation = &"grab"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -48)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("2_frames")
+animation = &"grab"
+autoplay = "grab"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -32)
+shape = SubResource("RectangleShape2D_hands")

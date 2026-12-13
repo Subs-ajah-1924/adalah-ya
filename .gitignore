@@ -1,0 +1,16 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Exported builds (keep folder structure)
+exports/android/*
+!exports/android/.gitkeep
+exports/web/*
+!exports/web/.gitkeep
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*~
+*.swp
+

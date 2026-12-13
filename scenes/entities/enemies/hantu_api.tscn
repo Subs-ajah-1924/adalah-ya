@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/patrol_enemy.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://resources/sprite_frames/enemy_hantu_api_frames.tres" id="2_frames"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hantu_api"]
+radius = 28.0
+
+[node name="HantuApi" type="Area2D"]
+script = ExtResource("1_script")
+move_speed = 105.0
+patrol_distance = 240.0
+hover_amplitude = 16.0
+hover_speed = 3.5
+move_animation = &"move"
+idle_animation = &"idle"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.45, 0.45)
+sprite_frames = ExtResource("2_frames")
+animation = &"move"
+autoplay = "move"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_hantu_api")

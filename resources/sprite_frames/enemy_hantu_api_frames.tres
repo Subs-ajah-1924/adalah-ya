@@ -1,0 +1,185 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/idle/idle_01.png" id="1_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/idle/idle_02.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/idle/idle_03.png" id="3_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/idle/idle_04.png" id="4_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/idle/idle_05.png" id="5_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/idle/idle_06.png" id="6_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/idle/idle_07.png" id="7_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/idle/idle_08.png" id="8_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/idle/idle_09.png" id="9_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/idle/idle_10.png" id="10_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/idle/idle_11.png" id="11_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/idle/idle_12.png" id="12_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/move/move_01.png" id="13_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/move/move_02.png" id="14_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/move/move_03.png" id="15_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/move/move_04.png" id="16_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/move/move_05.png" id="17_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/move/move_06.png" id="18_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/move/move_07.png" id="19_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/move/move_08.png" id="20_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/move/move_09.png" id="21_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/move/move_10.png" id="22_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/hurt/hurt_01.png" id="23_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/hurt/hurt_02.png" id="24_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/hurt/hurt_03.png" id="25_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/hurt/hurt_04.png" id="26_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/hurt/hurt_05.png" id="27_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/hurt/hurt_06.png" id="28_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/death/death_01.png" id="29_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/death/death_02.png" id="30_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/death/death_03.png" id="31_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/death/death_04.png" id="32_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/death/death_05.png" id="33_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/death/death_06.png" id="34_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/death/death_07.png" id="35_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/death/death_08.png" id="36_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/death/death_09.png" id="37_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/death/death_10.png" id="38_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/death/death_11.png" id="39_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/04_Hantu_Api/HD/death/death_12.png" id="40_tex"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_tex")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_tex")
+}],
+"loop": true,
+"name": &"move",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("23_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_tex")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("29_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_tex")
+}],
+"loop": false,
+"name": &"death",
+"speed": 14.0
+}]

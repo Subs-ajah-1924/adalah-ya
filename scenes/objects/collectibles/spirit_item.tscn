@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/collectible_item.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://resources/sprite_frames/hazard_ghost_wisps_frames.tres" id="2_frames"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_spirit"]
+radius = 28.0
+
+[node name="SpiritItem" type="Area2D"]
+script = ExtResource("1_script")
+item_id = &"spirit_item"
+bob_height = 10.0
+bob_speed = 3.5
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.35, 0.35)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_spirit")

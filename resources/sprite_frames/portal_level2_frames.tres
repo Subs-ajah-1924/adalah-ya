@@ -1,0 +1,35 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/level_2_portal/Portal_Locked.png" id="1_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/level_2_portal/Portal_Open_01.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/level_2_portal/Portal_Open_02.png" id="3_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/level_2_portal/Portal_Open_03.png" id="4_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/level_2_portal/Portal_Open_04.png" id="5_tex"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_tex")
+}],
+"loop": false,
+"name": &"locked",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_tex")
+}],
+"loop": true,
+"name": &"open",
+"speed": 7.0
+}]

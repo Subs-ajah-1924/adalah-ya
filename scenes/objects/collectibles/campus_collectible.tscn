@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/collectible_item.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/collectibles/level_1_campus_items/Collectible_Notebook.png" id="2_tex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_campus"]
+radius = 30.0
+
+[node name="CampusCollectible" type="Area2D"]
+script = ExtResource("1_script")
+item_id = &"notebook"
+bob_height = 8.0
+bob_speed = 3.2
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_campus")

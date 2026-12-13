@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/patrol_enemy.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://resources/sprite_frames/enemy_tuyul_frames.tres" id="2_frames"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tuyul"]
+radius = 20.0
+height = 68.0
+
+[node name="Tuyul" type="Area2D"]
+script = ExtResource("1_script")
+move_speed = 115.0
+patrol_distance = 220.0
+move_animation = &"move"
+idle_animation = &"idle"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -44)
+scale = Vector2(0.45, 0.45)
+sprite_frames = ExtResource("2_frames")
+animation = &"move"
+autoplay = "move"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -38)
+shape = SubResource("CapsuleShape2D_tuyul")

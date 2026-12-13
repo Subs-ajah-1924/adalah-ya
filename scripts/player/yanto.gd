@@ -1,0 +1,231 @@
+class_name PlayerYanto
+extends CharacterBody2D
+
+signal damaged(remaining_lives: int)
+signal died
+
+@export_group("Movement")
+@export var move_speed: float = 280.0
+@export var slow_speed_multiplier: float = 0.5
+@export var jump_velocity: float = -540.0
+@export var gravity_scale: float = 1.15
+@export var coyote_time: float = 0.12
+@export var jump_buffer_time: float = 0.12
+
+@export_group("Health & Status")
+@export var max_lives: int = 3
+@export var invulnerable_duration: float = 1.5
+@export var hurt_lock_duration: float = 0.42
+
+@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+
+var lives: int = 3
+var is_dead: bool = false
+var is_hurt: bool = false
+var is_invulnerable: bool = false
+var slow_timer: float = 0.0
+
+# State bantu animasi & kontrol responsif
+var _touch_direction: float = 0.0
+var _touch_jump_queued: bool = false
+var _invuln_timer: float = 0.0
+var _hurt_timer: float = 0.0
+var _flash_accum: float = 0.0
+var _coyote_timer: float = 0.0
+var _jump_buffer_timer: float = 0.0
+var _was_on_floor: bool = true
+var _is_landing: bool = false
+
+
+func _ready() -> void:
+	lives = max_lives
+	anim.animation_finished.connect(_on_animation_finished)
+	if not anim.is_playing():
+		anim.play(&"idle")
+
+
+func _physics_process(delta: float) -> void:
+	_update_timers(delta)
+
+	if is_dead:
+		velocity.x = move_toward(velocity.x, 0.0, move_speed * 4.0 * delta)
+		if not is_on_floor():
+			velocity += get_gravity() * gravity_scale * delta
+		move_and_slide()
+		return
+
+	var on_floor_before := is_on_floor()
+	if on_floor_before:
+		_coyote_timer = coyote_time
+	else:
+		velocity += get_gravity() * gravity_scale * delta
+
+	if _consume_jump_pressed():
+		_jump_buffer_timer = jump_buffer_time
+
+	# Input horizontal (Keyboard + Touch)
+	var direction := _get_move_direction()
+	var current_speed := move_speed * (slow_speed_multiplier if slow_timer > 0.0 else 1.0)
+
+	if is_hurt:
+		velocity.x = move_toward(velocity.x, 0.0, current_speed * 2.5 * delta)
+	elif direction != 0.0:
+		velocity.x = direction * current_speed
+		anim.flip_h = direction < 0.0
+		_is_landing = false  # bisa langsung jalan tanpa tertahan animasi land
+	else:
+		velocity.x = move_toward(velocity.x, 0.0, current_speed * 9.0 * delta)
+
+	# Eksekusi lompat dengan coyote time + jump buffer
+	if _jump_buffer_timer > 0.0 and _coyote_timer > 0.0 and not is_hurt:
+		velocity.y = jump_velocity
+		_jump_buffer_timer = 0.0
+		_coyote_timer = 0.0
+		_is_landing = false
+		anim.play(&"jump")
+
+	move_and_slide()
+
+	# Deteksi momen mendarat dari udara
+	var on_floor_now := is_on_floor()
+	if on_floor_now and not _was_on_floor and not is_hurt:
+		if absf(velocity.x) <= 10.0 and anim.sprite_frames.has_animation(&"land"):
+			_is_landing = true
+			anim.play(&"land")
+	_was_on_floor = on_floor_now
+
+	_update_animation()
+
+
+func _get_move_direction() -> float:
+	var kb_dir := 0.0
+	if Input.is_action_pressed("ui_left") or Input.is_key_pressed(KEY_A):
+		kb_dir -= 1.0
+	if Input.is_action_pressed("ui_right") or Input.is_key_pressed(KEY_D):
+		kb_dir += 1.0
+	if kb_dir != 0.0:
+		return kb_dir
+	return clampf(_touch_direction, -1.0, 1.0)
+
+
+func _consume_jump_pressed() -> bool:
+	var pressed := (
+		Input.is_action_just_pressed("ui_accept")
+		or Input.is_action_just_pressed("ui_up")
+		or Input.is_key_pressed(KEY_W)
+		or _touch_jump_queued
+	)
+	_touch_jump_queued = false
+	return pressed
+
+
+func _update_timers(delta: float) -> void:
+	if slow_timer > 0.0:
+		slow_timer = maxf(0.0, slow_timer - delta)
+	if _coyote_timer > 0.0:
+		_coyote_timer = maxf(0.0, _coyote_timer - delta)
+	if _jump_buffer_timer > 0.0:
+		_jump_buffer_timer = maxf(0.0, _jump_buffer_timer - delta)
+
+	if _hurt_timer > 0.0:
+		_hurt_timer = maxf(0.0, _hurt_timer - delta)
+		if _hurt_timer == 0.0:
+			is_hurt = false
+
+	if _invuln_timer > 0.0:
+		_invuln_timer = maxf(0.0, _invuln_timer - delta)
+		_flash_accum += delta
+		anim.modulate.a = 0.35 if int(_flash_accum * 16.0) % 2 == 0 else 1.0
+		if _invuln_timer == 0.0:
+			is_invulnerable = false
+			anim.modulate.a = 1.0
+
+
+func _update_animation() -> void:
+	if is_dead:
+		if anim.animation != &"death":
+			anim.play(&"death")
+		return
+
+	if is_hurt:
+		if anim.animation != &"hurt":
+			anim.play(&"hurt")
+		return
+
+	if not is_on_floor():
+		if velocity.y < 0.0:
+			if anim.animation != &"jump":
+				anim.play(&"jump")
+		else:
+			if anim.sprite_frames.has_animation(&"fall"):
+				if anim.animation != &"fall":
+					anim.play(&"fall")
+			elif anim.animation != &"jump":
+				anim.play(&"jump")
+		return
+
+	if _is_landing:
+		return
+
+	if absf(velocity.x) > 10.0:
+		if anim.animation != &"walk":
+			anim.play(&"walk")
+	else:
+		if anim.animation != &"idle":
+			anim.play(&"idle")
+
+
+func _on_animation_finished() -> void:
+	if anim.animation == &"land":
+		_is_landing = false
+
+
+func set_touch_move(dir: float) -> void:
+	_touch_direction = dir
+
+
+func trigger_touch_jump() -> void:
+	_touch_jump_queued = true
+
+
+func apply_slow(duration: float = 1.5) -> void:
+	slow_timer = maxf(slow_timer, duration)
+
+
+func take_damage(amount: int = 1, knockback_dir: float = 0.0) -> void:
+	if is_dead or is_invulnerable:
+		return
+
+	lives = maxi(0, lives - amount)
+	damaged.emit(lives)
+
+	if lives <= 0:
+		is_dead = true
+		is_hurt = false
+		is_invulnerable = false
+		_is_landing = false
+		anim.modulate.a = 1.0
+		anim.play(&"death")
+		died.emit()
+		return
+
+	is_hurt = true
+	_is_landing = false
+	_hurt_timer = hurt_lock_duration
+	is_invulnerable = true
+	_invuln_timer = invulnerable_duration
+	_flash_accum = 0.0
+	if knockback_dir != 0.0:
+		velocity.x = signf(knockback_dir) * 180.0
+		velocity.y = -220.0
+	anim.play(&"hurt")
+
+
+func respawn_at(target_position: Vector2) -> void:
+	global_position = target_position
+	velocity = Vector2.ZERO
+	_is_landing = false
+	if not is_dead:
+		is_invulnerable = true
+		_invuln_timer = invulnerable_duration
+		_flash_accum = 0.0

@@ -1,0 +1,234 @@
+[gd_scene format=3 uid="uid://dlaoo10xlav53"]
+
+[ext_resource type="Texture2D" uid="uid://bvanplukcj2a3" path="res://assets/sprites/tiles/level_1/03_Ground_and_Gaps/Ground_Seamless.png" id="1_ground_seamless"]
+[ext_resource type="Texture2D" uid="uid://d1wg1p6mkh6cu" path="res://assets/sprites/tiles/level_1/03_Ground_and_Gaps/Ground_Cap_Left.png" id="2_cap_left"]
+[ext_resource type="Texture2D" uid="uid://brahxkfujuivk" path="res://assets/sprites/tiles/level_1/03_Ground_and_Gaps/Ground_Cap_Right.png" id="3_cap_right"]
+[ext_resource type="Texture2D" uid="uid://cf08wny8hehdh" path="res://assets/sprites/tiles/level_1/04_Environment_Props/Prop_Flower_Bush.png" id="4_bush"]
+[ext_resource type="Texture2D" uid="uid://clx1tofc2isph" path="res://assets/sprites/tiles/level_1/04_Environment_Props/Prop_Tree_Stump.png" id="5_stump"]
+[ext_resource type="Texture2D" uid="uid://xv16fod1ucua" path="res://assets/sprites/obstacles/01_Rocks/Rock_Cluster_Small.png" id="6_rock_small"]
+[ext_resource type="Texture2D" uid="uid://d1sl824qw327u" path="res://assets/sprites/obstacles/02_Fallen_Logs/Fallen_Log_Short.png" id="7_log_short"]
+[ext_resource type="Texture2D" uid="uid://xsoiywag5hn0" path="res://assets/sprites/obstacles/03_Water_and_Mud/Water_Puddle.png" id="8_water_puddle"]
+[ext_resource type="Texture2D" uid="uid://cdrlw2p3grs0y" path="res://assets/sprites/collectibles/level_1_campus_items/Collectible_Notebook.png" id="9_notebook"]
+[ext_resource type="Texture2D" uid="uid://djrn1qpj0y31p" path="res://assets/sprites/collectibles/level_1_campus_items/Collectible_Student_ID.png" id="10_student_id"]
+[ext_resource type="Texture2D" uid="uid://c6q8qqfgegpwk" path="res://assets/sprites/collectibles/level_1_campus_items/Collectible_Assignment_Folder.png" id="11_folder"]
+[ext_resource type="Texture2D" uid="uid://dkk32vq737q8l" path="res://assets/sprites/interactables/level_1_finish_gate/Gerbang_Kampus_Uninu.png" id="12_finish_gate"]
+[ext_resource type="PackedScene" path="res://scenes/entities/player/yanto.tscn" id="13_hn7rs"]
+
+[sub_resource type="Gradient" id="Gradient_sky"]
+colors = PackedColorArray(0.45098, 0.772549, 0.960784, 1, 0.847059, 0.952941, 0.996078, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sky"]
+gradient = SubResource("Gradient_sky")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_1"]
+size = Vector2(1872, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_2"]
+size = Vector2(1572, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(32, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock"]
+size = Vector2(104, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_log"]
+size = Vector2(142, 46)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_puddle"]
+size = Vector2(180, 26)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_collectible"]
+radius = 30.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gate"]
+size = Vector2(160, 220)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pit"]
+size = Vector2(4000, 64)
+
+[node name="Lvl1" type="Node2D" unique_id=2105030386]
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=801647549]
+layer = -10
+
+[node name="SkyGradient" type="TextureRect" parent="Background" unique_id=565909914]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_sky")
+
+[node name="Decorations" type="Node2D" parent="." unique_id=2084164530]
+z_index = -1
+
+[node name="Bush_Area1" type="Sprite2D" parent="Decorations" unique_id=24737515]
+position = Vector2(260, 492)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("4_bush")
+
+[node name="TreeStump_Area2" type="Sprite2D" parent="Decorations" unique_id=202289500]
+position = Vector2(1020, 498)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("5_stump")
+
+[node name="Bush_BeforeGap" type="Sprite2D" parent="Decorations" unique_id=326240709]
+position = Vector2(1740, 492)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("4_bush")
+
+[node name="Bush_Area4" type="Sprite2D" parent="Decorations" unique_id=1626606362]
+position = Vector2(2960, 492)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("4_bush")
+
+[node name="Terrain" type="Node2D" parent="." unique_id=2125723304]
+
+[node name="GroundSegment1" type="StaticBody2D" parent="Terrain" unique_id=284195009]
+
+[node name="GroundSprite" type="Sprite2D" parent="Terrain/GroundSegment1" unique_id=29512823]
+texture_repeat = 2
+position = Vector2(0, 485)
+texture = ExtResource("1_ground_seamless")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1840, 163)
+
+[node name="RightEdgeCap" type="Sprite2D" parent="Terrain/GroundSegment1" unique_id=1215806651]
+position = Vector2(1816, 485)
+texture = ExtResource("3_cap_right")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/GroundSegment1" unique_id=1296284394]
+position = Vector2(936, 584)
+shape = SubResource("RectangleShape2D_ground_1")
+
+[node name="GroundSegment2" type="StaticBody2D" parent="Terrain" unique_id=254717711]
+
+[node name="GroundSprite" type="Sprite2D" parent="Terrain/GroundSegment2" unique_id=1844884215]
+texture_repeat = 2
+position = Vector2(2060, 485)
+texture = ExtResource("1_ground_seamless")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1540, 163)
+
+[node name="LeftEdgeCap" type="Sprite2D" parent="Terrain/GroundSegment2" unique_id=1143307035]
+position = Vector2(2020, 485)
+texture = ExtResource("2_cap_left")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/GroundSegment2" unique_id=382419680]
+position = Vector2(2814, 584)
+shape = SubResource("RectangleShape2D_ground_2")
+
+[node name="WorldBoundLeft" type="StaticBody2D" parent="Terrain" unique_id=893732175]
+position = Vector2(-16, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/WorldBoundLeft" unique_id=494298634]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="WorldBoundRight" type="StaticBody2D" parent="Terrain" unique_id=356213559]
+position = Vector2(3616, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/WorldBoundRight" unique_id=661722789]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Obstacles" type="Node2D" parent="." unique_id=378684908]
+
+[node name="Rock_Small" type="StaticBody2D" parent="Obstacles" unique_id=1897926865]
+position = Vector2(520, 498)
+
+[node name="Sprite2D" type="Sprite2D" parent="Obstacles/Rock_Small" unique_id=97959080]
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("6_rock_small")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/Rock_Small" unique_id=1010007514]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_rock")
+
+[node name="FallenLog_Short" type="StaticBody2D" parent="Obstacles" unique_id=1520525237]
+position = Vector2(1260, 498)
+
+[node name="Sprite2D" type="Sprite2D" parent="Obstacles/FallenLog_Short" unique_id=288153210]
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("7_log_short")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/FallenLog_Short" unique_id=88481899]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_log")
+
+[node name="WaterPuddle" type="Area2D" parent="Obstacles" unique_id=683723159]
+position = Vector2(2360, 514)
+
+[node name="Sprite2D" type="Sprite2D" parent="Obstacles/WaterPuddle" unique_id=326622570]
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("8_water_puddle")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/WaterPuddle" unique_id=1711792460]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_puddle")
+
+[node name="Collectibles" type="Node2D" parent="." unique_id=715555093]
+
+[node name="Collectible_Notebook" type="Area2D" parent="Collectibles" unique_id=1226121900]
+position = Vector2(760, 455)
+
+[node name="Sprite2D" type="Sprite2D" parent="Collectibles/Collectible_Notebook" unique_id=1874513424]
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("9_notebook")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collectibles/Collectible_Notebook" unique_id=1129153685]
+shape = SubResource("CircleShape2D_collectible")
+
+[node name="Collectible_StudentID" type="Area2D" parent="Collectibles" unique_id=461282162]
+position = Vector2(1550, 455)
+
+[node name="Sprite2D" type="Sprite2D" parent="Collectibles/Collectible_StudentID" unique_id=1065752007]
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("10_student_id")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collectibles/Collectible_StudentID" unique_id=499511784]
+shape = SubResource("CircleShape2D_collectible")
+
+[node name="Collectible_AssignmentFolder" type="Area2D" parent="Collectibles" unique_id=1196101301]
+position = Vector2(2720, 455)
+
+[node name="Sprite2D" type="Sprite2D" parent="Collectibles/Collectible_AssignmentFolder" unique_id=735237647]
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("11_folder")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collectibles/Collectible_AssignmentFolder" unique_id=146323794]
+shape = SubResource("CircleShape2D_collectible")
+
+[node name="Interactables" type="Node2D" parent="." unique_id=1641854238]
+
+[node name="FinishGate_Uninu" type="Area2D" parent="Interactables" unique_id=1516639304]
+position = Vector2(3300, 362)
+
+[node name="Sprite2D" type="Sprite2D" parent="Interactables/FinishGate_Uninu" unique_id=1175465979]
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("12_finish_gate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/FinishGate_Uninu" unique_id=547310996]
+position = Vector2(0, 50)
+shape = SubResource("RectangleShape2D_gate")
+
+[node name="Zones" type="Node2D" parent="." unique_id=2089836470]
+
+[node name="PlayerSpawn" type="Marker2D" parent="Zones" unique_id=695140427]
+position = Vector2(140, 460)
+
+[node name="Respawn_BeforeGap" type="Marker2D" parent="Zones" unique_id=252958244]
+position = Vector2(1720, 460)
+
+[node name="PitFallZone" type="Area2D" parent="Zones" unique_id=964940424]
+position = Vector2(1800, 720)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Zones/PitFallZone" unique_id=1091581603]
+shape = SubResource("RectangleShape2D_pit")
+
+[node name="Yanto" parent="." unique_id=20723075 instance=ExtResource("13_hn7rs")]
+position = Vector2(175, 491)

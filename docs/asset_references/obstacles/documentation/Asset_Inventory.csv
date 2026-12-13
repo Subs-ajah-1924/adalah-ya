@@ -1,0 +1,17 @@
+﻿Asset,Folder,Width_px,Height_px,PNG_Alpha
+Rock_Cluster_Large.png,01_Rocks,404,174,Yes
+Rock_Cluster_Small.png,01_Rocks,217,113,Yes
+Fallen_Log_Large.png,02_Fallen_Logs,456,152,Yes
+Fallen_Log_Short.png,02_Fallen_Logs,272,107,Yes
+Water_Puddle.png,03_Water_and_Mud,376,127,Yes
+Mud_Puddle.png,03_Water_and_Mud,307,122,Yes
+Spike_Trap_Wood_Base.png,04_Spikes,305,114,Yes
+Spike_Trap_Rock_Base.png,04_Spikes,307,129,Yes
+Wooden_Crate_Large.png,05_Wooden_Crates,193,145,Yes
+Wooden_Crate_Small.png,05_Wooden_Crates,146,112,Yes
+Chicken_Frame_01.png,06_Chicken_Enemy,110,120,Yes
+Chicken_Frame_02.png,06_Chicken_Enemy,114,121,Yes
+Chicken_Frame_03.png,06_Chicken_Enemy,133,129,Yes
+Chicken_Frame_04.png,06_Chicken_Enemy,138,126,Yes
+Broken_Bridge_Left.png,07_Broken_Bridge,246,140,Yes
+Broken_Bridge_Right.png,07_Broken_Bridge,207,140,Yes
