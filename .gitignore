@@ -3,6 +3,9 @@
 /android/
 
 # Exported builds (keep folder structure)
+exports/*.apk
+exports/*.aab
+exports/*.idsig
 exports/android/*
 !exports/android/.gitkeep
 exports/web/*
