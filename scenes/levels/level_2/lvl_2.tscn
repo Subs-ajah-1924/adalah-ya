@@ -20,7 +20,6 @@
 [ext_resource type="Texture2D" uid="uid://dd75gcdjpddcd" path="res://assets/sprites/tiles/level_2/06_Environment_Props/Jamur_Bercahaya_01.png" id="19_jamur_1"]
 [ext_resource type="Texture2D" uid="uid://drml16v17u0a2" path="res://assets/sprites/tiles/level_2/06_Environment_Props/Jamur_Bercahaya_02.png" id="20_jamur_2"]
 [ext_resource type="Texture2D" uid="uid://n50n0a44pocx" path="res://assets/sprites/tiles/level_2/06_Environment_Props/Batu_Berlumut.png" id="21_batu_lumut"]
-[ext_resource type="Texture2D" uid="uid://bwtpsf1hok7jo" path="res://assets/sprites/tiles/level_2/06_Environment_Props/Batu_Besar.png" id="22_batu_besar"]
 [ext_resource type="Texture2D" uid="uid://d0q4v5n8tmrde" path="res://assets/sprites/tiles/level_2/06_Environment_Props/Semak_Ungu_01.png" id="23_semak_ungu"]
 [ext_resource type="Texture2D" uid="uid://dmdhejvumqcju" path="res://assets/sprites/tiles/level_2/07_Cemetery_Ruins/Gerbang_Makam.png" id="24_gerbang_makam"]
 [ext_resource type="Texture2D" uid="uid://br7vpstddymy6" path="res://assets/sprites/tiles/level_2/07_Cemetery_Ruins/Pagar_Makam.png" id="25_pagar_makam"]
@@ -34,8 +33,8 @@
 [ext_resource type="Texture2D" uid="uid://cocgp1xgdjb4b" path="res://assets/sprites/tiles/level_2/08_Props_Gameplay/Api_Roh_Varian_01.png" id="33_api_roh"]
 [ext_resource type="Texture2D" uid="uid://v67jjcycbrv8" path="res://assets/sprites/effects/level_2_fog/Kabut_Swirl_Cloud.png" id="34_fog_cloud"]
 [ext_resource type="Script" uid="uid://bnjt5v346akc2" path="res://scripts/objects/spike_hazard.gd" id="35_spike_script"]
-[ext_resource type="PackedScene" path="res://scenes/entities/player/yanto.tscn" id="36_yanto"]
-[ext_resource type="PackedScene" path="res://scenes/entities/enemies/tuyul.tscn" id="37_tuyul"]
+[ext_resource type="PackedScene" uid="uid://f177sc22ul33" path="res://scenes/entities/player/yanto.tscn" id="36_yanto"]
+[ext_resource type="PackedScene" uid="uid://bjgn6qv1v5ttk" path="res://scenes/entities/enemies/tuyul.tscn" id="37_tuyul"]
 [ext_resource type="PackedScene" path="res://scenes/entities/enemies/kuntilanak.tscn" id="38_kuntilanak"]
 [ext_resource type="PackedScene" path="res://scenes/entities/enemies/pocong.tscn" id="39_pocong"]
 [ext_resource type="PackedScene" path="res://scenes/entities/enemies/hantu_api.tscn" id="40_hantu_api"]
@@ -71,7 +70,7 @@ size = Vector2(32, 820)
 size = Vector2(90, 50)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rock_big"]
-size = Vector2(118, 62)
+size = Vector2(80, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_akar_duri"]
 size = Vector2(154, 42)
@@ -214,7 +213,7 @@ scale = Vector2(0.42, 0.42)
 texture = ExtResource("15_reruntuhan")
 
 [node name="Lengkung_Ruins" type="Sprite2D" parent="Decorations/Zone2_Ruins" unique_id=320902747]
-position = Vector2(4420, 368)
+position = Vector2(4474.0005, 356.00003)
 scale = Vector2(1.45, 1.45)
 texture = ExtResource("29_lengkung")
 
@@ -227,17 +226,24 @@ flip_h = true
 [node name="Zone3_Cemetery" type="Node2D" parent="Decorations" unique_id=17257559]
 
 [node name="GerbangMakam" type="Sprite2D" parent="Decorations/Zone3_Cemetery" unique_id=800703434]
-position = Vector2(5410, 424)
+position = Vector2(5688.875, 422.75)
 scale = Vector2(2.05, 2.05)
 texture = ExtResource("24_gerbang_makam")
 
-[node name="Pagar_01" type="Sprite2D" parent="Decorations/Zone3_Cemetery" unique_id=849438058]
-position = Vector2(5638, 464)
-scale = Vector2(1.3, 1.3)
-texture = ExtResource("25_pagar_makam")
+[node name="GerbangMakam2" type="Sprite2D" parent="Decorations/Zone3_Cemetery" unique_id=443789086]
+position = Vector2(5371.875, 422.75)
+scale = Vector2(2.05, 2.05)
+texture = ExtResource("24_gerbang_makam")
+flip_h = true
 
 [node name="Pagar_02" type="Sprite2D" parent="Decorations/Zone3_Cemetery" unique_id=1046871352]
-position = Vector2(5824, 464)
+position = Vector2(6127.0005, 467)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("25_pagar_makam")
+flip_h = true
+
+[node name="Pagar_05" type="Sprite2D" parent="Decorations/Zone3_Cemetery" unique_id=1773635223]
+position = Vector2(5939.0005, 467)
 scale = Vector2(1.3, 1.3)
 texture = ExtResource("25_pagar_makam")
 
@@ -252,7 +258,13 @@ scale = Vector2(2.35, 2.35)
 texture = ExtResource("16_pohon_kering")
 
 [node name="Pagar_03" type="Sprite2D" parent="Decorations/Zone3_Cemetery" unique_id=117965148]
-position = Vector2(6338, 464)
+position = Vector2(6495, 467.00003)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("25_pagar_makam")
+flip_h = true
+
+[node name="Pagar_06" type="Sprite2D" parent="Decorations/Zone3_Cemetery" unique_id=483614898]
+position = Vector2(6307.0005, 467.00003)
 scale = Vector2(1.3, 1.3)
 texture = ExtResource("25_pagar_makam")
 
@@ -272,6 +284,12 @@ scale = Vector2(1.65, 1.65)
 texture = ExtResource("32_lampu_jalan")
 
 [node name="Pagar_04" type="Sprite2D" parent="Decorations/Zone3_Cemetery" unique_id=1991157381]
+position = Vector2(7212, 464)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("25_pagar_makam")
+flip_h = true
+
+[node name="Pagar_07" type="Sprite2D" parent="Decorations/Zone3_Cemetery" unique_id=905053691]
 position = Vector2(7024, 464)
 scale = Vector2(1.3, 1.3)
 texture = ExtResource("25_pagar_makam")
@@ -304,6 +322,12 @@ texture = ExtResource("33_api_roh")
 position = Vector2(8220, 396)
 scale = Vector2(1.65, 1.65)
 texture = ExtResource("30_pilar")
+
+[node name="PilarAltar_Left2" type="Sprite2D" parent="Decorations/Zone4_PortalAltar" unique_id=1058269499]
+position = Vector2(8088.0005, 396)
+scale = Vector2(1.65, 1.65)
+texture = ExtResource("30_pilar")
+flip_h = true
 
 [node name="LengkungAltar" type="Sprite2D" parent="Decorations/Zone4_PortalAltar" unique_id=156056025]
 position = Vector2(8560, 366)
@@ -558,6 +582,11 @@ position = Vector2(560, 496)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("21_batu_lumut")
 
+[node name="Sprite2D2" type="Sprite2D" parent="Obstacles/Rock_Zone1_A" unique_id=1144070375]
+position = Vector2(488, 0)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("21_batu_lumut")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/Rock_Zone1_A" unique_id=1606973977]
 position = Vector2(0, 8)
 shape = SubResource("RectangleShape2D_rock_small")
@@ -565,12 +594,8 @@ shape = SubResource("RectangleShape2D_rock_small")
 [node name="Rock_Zone1_B" type="StaticBody2D" parent="Obstacles" unique_id=607002482]
 position = Vector2(1040, 492)
 
-[node name="Sprite2D" type="Sprite2D" parent="Obstacles/Rock_Zone1_B" unique_id=1892895551]
-scale = Vector2(0.72, 0.72)
-texture = ExtResource("22_batu_besar")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/Rock_Zone1_B" unique_id=1618555564]
-position = Vector2(0, 6)
+position = Vector2(-3, 13)
 shape = SubResource("RectangleShape2D_rock_big")
 
 [node name="SkullSpikes_Ruins1" parent="Obstacles" unique_id=863727573 instance=ExtResource("42_skull_spikes")]
@@ -627,7 +652,7 @@ patrol_distance = 250.0
 hover_amplitude = 24.0
 
 [node name="Pocong_02" parent="Enemies" unique_id=44045521 instance=ExtResource("39_pocong")]
-position = Vector2(7480, 528)
+position = Vector2(7561, 525)
 move_speed = 90.0
 patrol_distance = 220.0
 
@@ -658,7 +683,7 @@ z_index = 4
 
 [node name="Fog_Zone1A" type="Sprite2D" parent="AmbientFog" unique_id=299670721]
 modulate = Color(1, 1, 1, 0.34)
-position = Vector2(650, 518)
+position = Vector2(664, 503)
 scale = Vector2(1.4, 0.72)
 texture = ExtResource("34_fog_cloud")
 
@@ -727,10 +752,11 @@ position = Vector2(5410, 380)
 shape = SubResource("RectangleShape2D_cemetery_trigger")
 
 [node name="Yanto" parent="." unique_id=26863503 instance=ExtResource("36_yanto")]
-position = Vector2(150, 488)
+position = Vector2(151, 493)
 camera_limit_right = 8900
 
 [node name="ItemPopup" parent="." unique_id=1992094063 instance=ExtResource("45_item_popup")]
+use_purple_theme = true
 
 [node name="StatusUI" type="CanvasLayer" parent="." unique_id=1198332721]
 layer = 22

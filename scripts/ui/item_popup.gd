@@ -11,8 +11,16 @@ extends CanvasLayer
 @export var hold_duration: float = 2.8
 @export var slide_out_duration: float = 0.30
 @export var preview_on_start: bool = false
+@export var use_purple_theme: bool = false
+
+@export_group("Theme Textures")
+@export var purple_panel_texture: Texture2D = preload("res://assets/sprites/ui/00_Common/Panels/Haunted_Stone_Panel.png")
+@export var purple_banner_texture: Texture2D = preload("res://assets/sprites/ui/00_Common/Panels/Purple_Title_Banner.png")
 
 @onready var popup_card: Node2D = $Root/TopCenter/PopupCard
+@onready var panel_sprite: Sprite2D = $Root/TopCenter/PopupCard/WoodenInfoPanel
+@onready var banner_sprite: Sprite2D = $Root/TopCenter/PopupCard/GoldTitleBanner
+@onready var title_curved: Node2D = $Root/TopCenter/PopupCard/GoldTitleBanner/TitleCurvedText
 @onready var item_icon: Sprite2D = $Root/TopCenter/PopupCard/ItemIcon
 @onready var item_name_label: Label = $Root/TopCenter/PopupCard/ItemNameLabel
 
@@ -24,6 +32,16 @@ var _is_showing: bool = false
 
 
 func _ready() -> void:
+	if use_purple_theme:
+		if panel_sprite and purple_panel_texture:
+			panel_sprite.texture = purple_panel_texture
+		if banner_sprite and purple_banner_texture:
+			banner_sprite.texture = purple_banner_texture
+		if title_curved:
+			title_curved.set("outline_color", Color(0.16, 0.04, 0.28, 1.0))
+		if item_name_label and item_name_label.label_settings:
+			item_name_label.label_settings.outline_color = Color(0.16, 0.04, 0.28, 1.0)
+
 	if popup_card:
 		_base_card_scale = popup_card.scale
 	if item_icon:

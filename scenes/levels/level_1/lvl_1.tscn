@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://djrn1qpj0y31p" path="res://assets/sprites/collectibles/level_1_campus_items/Collectible_Student_ID.png" id="11_student_id"]
 [ext_resource type="Texture2D" uid="uid://c6q8qqfgegpwk" path="res://assets/sprites/collectibles/level_1_campus_items/Collectible_Assignment_Folder.png" id="12_folder"]
 [ext_resource type="Texture2D" uid="uid://dkk32vq737q8l" path="res://assets/sprites/interactables/level_1_finish_gate/Gerbang_Kampus_Uninu.png" id="13_finish_gate"]
-[ext_resource type="PackedScene" path="res://scenes/entities/player/yanto.tscn" id="14_yanto"]
+[ext_resource type="PackedScene" uid="uid://f177sc22ul33" path="res://scenes/entities/player/yanto.tscn" id="14_yanto"]
 [ext_resource type="Texture2D" uid="uid://pmngtgw0x2fm" path="res://assets/sprites/tiles/level_1/01_Modular_Platforms/Floating_Platform_Small.png" id="15_float_small"]
 [ext_resource type="Texture2D" uid="uid://cv3g30qcwu2sn" path="res://assets/sprites/obstacles/07_Broken_Bridge/Broken_Bridge_Left.png" id="16_bridge_left"]
 [ext_resource type="Texture2D" uid="uid://c7db152ejsv60" path="res://assets/sprites/obstacles/07_Broken_Bridge/Broken_Bridge_Right.png" id="17_bridge_right"]
@@ -31,8 +31,11 @@
 [ext_resource type="Script" uid="uid://bvxs2qu3tcets" path="res://scripts/objects/collectible_item.gd" id="29_collectible_script"]
 [ext_resource type="Script" uid="uid://dobdx3vplsiph" path="res://scripts/objects/water_puddle.gd" id="30_puddle_script"]
 [ext_resource type="Texture2D" uid="uid://cjyb4pbvan45d" path="res://assets/sprites/ui/01_Level1_HUD/Checkpoint_Flag.png" id="31_8h7s4"]
-[ext_resource type="Script" path="res://scripts/levels/level_1_controller.gd" id="32_lvl1_controller"]
+[ext_resource type="Script" uid="uid://ciy0eakpw21ek" path="res://scripts/levels/level_1_controller.gd" id="32_lvl1_controller"]
 [ext_resource type="PackedScene" uid="uid://cjl2v3xputa6m" path="res://scenes/ui/popups/item.tscn" id="33_item_popup"]
+[ext_resource type="PackedScene" path="res://scenes/ui/story/level_1_story_ui.tscn" id="34_story_ui"]
+[ext_resource type="Shader" uid="uid://c4brbdncn14l5" path="res://assets/shaders/flag_wave.gdshader" id="35_flag_shader"]
+[ext_resource type="Texture2D" path="res://assets/sprites/backgrounds/Background_Desa_Pagi.png" id="36_bg_village_day"]
 
 [sub_resource type="Gradient" id="Gradient_sky"]
 colors = PackedColorArray(0.45098, 0.772549, 0.960784, 1, 0.847059, 0.952941, 0.996078, 1)
@@ -104,19 +107,64 @@ size = Vector2(160, 220)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pit"]
 size = Vector2(10400, 64)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flag_1"]
+shader = ExtResource("35_flag_shader")
+shader_parameter/wave_speed = 4.6
+shader_parameter/wave_frequency = 11.5
+shader_parameter/wave_amplitude = 0.032
+shader_parameter/gust_strength = 0.32
+shader_parameter/shade_strength = 0.11
+shader_parameter/pole_uv_x = 0.37
+shader_parameter/ground_uv_y = 0.68
+shader_parameter/phase_offset = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flag_2"]
+shader = ExtResource("35_flag_shader")
+shader_parameter/wave_speed = 4.6
+shader_parameter/wave_frequency = 11.5
+shader_parameter/wave_amplitude = 0.032
+shader_parameter/gust_strength = 0.32
+shader_parameter/shade_strength = 0.11
+shader_parameter/pole_uv_x = 0.37
+shader_parameter/ground_uv_y = 0.68
+shader_parameter/phase_offset = 1.9
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flag_3"]
+shader = ExtResource("35_flag_shader")
+shader_parameter/wave_speed = 4.6
+shader_parameter/wave_frequency = 11.5
+shader_parameter/wave_amplitude = 0.032
+shader_parameter/gust_strength = 0.32
+shader_parameter/shade_strength = 0.11
+shader_parameter/pole_uv_x = 0.37
+shader_parameter/ground_uv_y = 0.68
+shader_parameter/phase_offset = 3.7
+
 [node name="Lvl1" type="Node2D" unique_id=291304982]
 script = ExtResource("32_lvl1_controller")
 
-[node name="Background" type="CanvasLayer" parent="." unique_id=1751628215]
+[node name="Background" type="ParallaxBackground" parent="." unique_id=1751628215]
 layer = -10
 
-[node name="SkyGradient" type="TextureRect" parent="Background" unique_id=1042044182]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = SubResource("GradientTexture2D_sky")
+[node name="SkyFillLayer" type="ParallaxLayer" parent="Background"]
+motion_scale = Vector2(0, 0)
+
+[node name="SkyFill" type="ColorRect" parent="Background/SkyFillLayer" unique_id=1042044182]
+offset_left = -200.0
+offset_top = -320.0
+offset_right = 1800.0
+offset_bottom = 900.0
+color = Color(0.45098, 0.772549, 0.960784, 1)
+
+[node name="VillageParallax" type="ParallaxLayer" parent="Background"]
+motion_scale = Vector2(0.16, 0.03)
+motion_mirroring = Vector2(1472, 0)
+
+[node name="VillageSprite" type="Sprite2D" parent="Background/VillageParallax"]
+position = Vector2(0, -110)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("36_bg_village_day")
+centered = false
 
 [node name="Decorations" type="Node2D" parent="." unique_id=1976739775]
 z_index = -1
@@ -621,10 +669,12 @@ bob_height = 7.5
 tilt_degrees = 5.5
 
 [node name="Sprite2D" type="Sprite2D" parent="Collectibles/Collectible_AssignmentFolder" unique_id=1651152467]
+position = Vector2(1084.8398, -92.16)
 scale = Vector2(0.28, 0.28)
 texture = ExtResource("12_folder")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Collectibles/Collectible_AssignmentFolder" unique_id=1406249069]
+position = Vector2(1084.8398, -92.16)
 shape = SubResource("CircleShape2D_collectible")
 
 [node name="Interactables" type="Node2D" parent="." unique_id=1907809560]
@@ -664,22 +714,30 @@ position = Vector2(4800, 760)
 shape = SubResource("RectangleShape2D_pit")
 
 [node name="Yanto" parent="." unique_id=1761486507 instance=ExtResource("14_yanto")]
-position = Vector2(53, 496)
+position = Vector2(46, 525)
 camera_limit_right = 9560
 
 [node name="CheckpointFlag" type="Sprite2D" parent="." unique_id=1644127937]
+z_index = -1
+material = SubResource("ShaderMaterial_flag_1")
 position = Vector2(5966, 454)
 scale = Vector2(0.52528244, 0.5252825)
 texture = ExtResource("31_8h7s4")
 
 [node name="CheckpointFlag2" type="Sprite2D" parent="." unique_id=1480517850]
+z_index = -1
+material = SubResource("ShaderMaterial_flag_2")
 position = Vector2(3340.0002, 297)
 scale = Vector2(0.52528244, 0.5252825)
 texture = ExtResource("31_8h7s4")
 
 [node name="CheckpointFlag3" type="Sprite2D" parent="." unique_id=1080050410]
+z_index = -1
+material = SubResource("ShaderMaterial_flag_3")
 position = Vector2(1775, 478)
 scale = Vector2(0.52528244, 0.5252825)
 texture = ExtResource("31_8h7s4")
 
-[node name="ItemPopup" parent="." instance=ExtResource("33_item_popup")]
+[node name="ItemPopup" parent="." unique_id=1165496245 instance=ExtResource("33_item_popup")]
+
+[node name="StoryUI" parent="." unique_id=57550167 instance=ExtResource("34_story_ui")]

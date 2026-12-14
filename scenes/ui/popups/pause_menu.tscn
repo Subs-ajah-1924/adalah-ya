@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://n6nnnjexfhb4"]
+
+[ext_resource type="Script" uid="uid://c6xi1njm8wtd4" path="res://scripts/ui/pause_menu.gd" id="1_pause_script"]
+[ext_resource type="Texture2D" uid="uid://f2f5ajq6fvk3" path="res://assets/sprites/ui/00_Common/Panels/Wooden_Info_Panel.png" id="2_wooden_panel"]
+[ext_resource type="Texture2D" uid="uid://oo1rr41hif7b" path="res://assets/sprites/ui/00_Common/Panels/Gold_Title_Banner.png" id="3_gold_banner"]
+[ext_resource type="FontFile" uid="uid://dgs03ratab5h6" path="res://assets/fonts/Lilita_One/LilitaOne-Regular.ttf" id="4_font"]
+[ext_resource type="Script" uid="uid://dhut207h5mswr" path="res://scripts/ui/curved_text.gd" id="5_curved_text"]
+[ext_resource type="Texture2D" uid="uid://iwbojorx68jd" path="res://assets/sprites/ui/00_Common/Buttons/Retry_Button.png" id="6_retry"]
+[ext_resource type="Texture2D" uid="uid://bdp4tgcyymk" path="res://assets/sprites/ui/00_Common/Buttons/Play_Button.png" id="7_play"]
+[ext_resource type="Texture2D" uid="uid://der0aiph7c1l0" path="res://assets/sprites/ui/00_Common/Buttons/Home_Button.png" id="8_home"]
+[ext_resource type="Texture2D" uid="uid://dka1yjg5lsoph" path="res://assets/sprites/ui/00_Common/Buttons/Sound_On_Button.png" id="9_sound_on"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_btn_label"]
+font = ExtResource("4_font")
+font_size = 22
+font_color = Color(0.278431, 0.133333, 0.0431373, 1)
+outline_size = 3
+outline_color = Color(1, 0.960784, 0.847059, 0.85)
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=730118267]
+process_mode = 3
+layer = 30
+script = ExtResource("1_pause_script")
+
+[node name="Root" type="Control" parent="." unique_id=1819171326]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="Root" unique_id=868666022]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0509804, 0.027451, 0.0980392, 0.62)
+
+[node name="CenterAnchor" type="Control" parent="Root" unique_id=344726672]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MenuCard" type="Node2D" parent="Root/CenterAnchor" unique_id=218220105]
+
+[node name="WoodenInfoPanel" type="Sprite2D" parent="Root/CenterAnchor/MenuCard" unique_id=1256025559]
+position = Vector2(0, 32)
+scale = Vector2(1.95, 1.95)
+texture = ExtResource("2_wooden_panel")
+
+[node name="GoldTitleBanner" type="Sprite2D" parent="Root/CenterAnchor/MenuCard" unique_id=1906869633]
+position = Vector2(0, -172)
+scale = Vector2(1.18, 1.18)
+texture = ExtResource("3_gold_banner")
+
+[node name="TitleCurvedText" type="Node2D" parent="Root/CenterAnchor/MenuCard/GoldTitleBanner" unique_id=1634551116]
+position = Vector2(0, -14)
+script = ExtResource("5_curved_text")
+text = "Paused"
+font = ExtResource("4_font")
+font_size = 36
+letter_spacing = 2.0
+
+[node name="RestartButton" type="TextureButton" parent="Root/CenterAnchor/MenuCard" unique_id=226503255]
+offset_left = -202.0
+offset_top = -38.0
+offset_right = -92.0
+offset_bottom = 75.0
+texture_normal = ExtResource("6_retry")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="RestartLabel" type="Label" parent="Root/CenterAnchor/MenuCard" unique_id=1440356323]
+offset_left = -207.0
+offset_top = 77.0
+offset_right = -87.0
+offset_bottom = 105.0
+text = "Ulangi"
+label_settings = SubResource("LabelSettings_btn_label")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayButton" type="TextureButton" parent="Root/CenterAnchor/MenuCard" unique_id=1503219677]
+offset_left = -65.0
+offset_top = -50.0
+offset_right = 65.0
+offset_bottom = 81.0
+texture_normal = ExtResource("7_play")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="PlayLabel" type="Label" parent="Root/CenterAnchor/MenuCard" unique_id=317989153]
+offset_left = -65.0
+offset_top = 82.0
+offset_right = 65.0
+offset_bottom = 110.0
+text = "Lanjut"
+label_settings = SubResource("LabelSettings_btn_label")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HomeButton" type="TextureButton" parent="Root/CenterAnchor/MenuCard" unique_id=412016933]
+offset_left = 92.0
+offset_top = -38.0
+offset_right = 202.0
+offset_bottom = 75.0
+texture_normal = ExtResource("8_home")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="HomeLabel" type="Label" parent="Root/CenterAnchor/MenuCard" unique_id=298551477]
+offset_left = 104.0
+offset_top = 77.0
+offset_right = 190.0
+offset_bottom = 105.0
+text = "Home"
+label_settings = SubResource("LabelSettings_btn_label")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MusicToggleButton" type="TextureButton" parent="Root/CenterAnchor/MenuCard" unique_id=427534651]
+offset_left = 187.0
+offset_top = 88.0
+offset_right = 241.0
+offset_bottom = 142.0
+texture_normal = ExtResource("9_sound_on")
+ignore_texture_size = true
+stretch_mode = 5

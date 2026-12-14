@@ -1,26 +1,24 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bjgn6qv1v5ttk"]
 
-[ext_resource type="Script" path="res://scripts/enemies/patrol_enemy.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://bxdji1k0ne3w0" path="res://scripts/enemies/patrol_enemy.gd" id="1_script"]
 [ext_resource type="SpriteFrames" path="res://resources/sprite_frames/enemy_tuyul_frames.tres" id="2_frames"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tuyul"]
-radius = 20.0
-height = 68.0
+radius = 21.0
+height = 72.0
 
-[node name="Tuyul" type="Area2D"]
+[node name="Tuyul" type="Area2D" unique_id=530412423]
 script = ExtResource("1_script")
 move_speed = 115.0
 patrol_distance = 220.0
-move_animation = &"move"
-idle_animation = &"idle"
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, -44)
-scale = Vector2(0.45, 0.45)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1162659031]
+position = Vector2(-14.856866, -31.025002)
+scale = Vector2(0.3509542, 0.3509542)
 sprite_frames = ExtResource("2_frames")
 animation = &"move"
 autoplay = "move"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -38)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=798125661]
+position = Vector2(-6, -27)
 shape = SubResource("CapsuleShape2D_tuyul")

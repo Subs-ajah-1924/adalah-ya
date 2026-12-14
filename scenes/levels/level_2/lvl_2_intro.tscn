@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/effects/level_2_fog/Kabut_Vortex_Ring.png" id="10_fog_vortex"]
 [ext_resource type="FontFile" uid="uid://dgs03ratab5h6" path="res://assets/fonts/Lilita_One/LilitaOne-Regular.ttf" id="11_font"]
 [ext_resource type="Script" path="res://scripts/levels/level_2_intro.gd" id="12_intro_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/backgrounds/Background_Desa_Sore.png" id="13_bg_village_sunset"]
 
 [sub_resource type="Gradient" id="Gradient_dusk"]
 offsets = PackedFloat32Array(0, 0.52, 1)
@@ -62,16 +63,31 @@ script = ExtResource("12_intro_script")
 [node name="WorldTint" type="CanvasModulate" parent="."]
 color = Color(0.84, 0.74, 0.78, 1)
 
-[node name="Background" type="CanvasLayer" parent="."]
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
 layer = -10
 
-[node name="SkyGradient" type="TextureRect" parent="Background"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = SubResource("GradientTexture2D_dusk")
+[node name="SkyFillLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0, 0)
+
+[node name="SkyFill" type="ColorRect" parent="ParallaxBackground/SkyFillLayer"]
+offset_left = -200.0
+offset_top = -320.0
+offset_right = 1800.0
+offset_bottom = 900.0
+color = Color(0.160784, 0.109804, 0.341176, 1)
+
+[node name="VillageParallax" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.16, 0.03)
+motion_mirroring = Vector2(1472, 0)
+
+[node name="VillageSprite" type="Sprite2D" parent="ParallaxBackground/VillageParallax"]
+position = Vector2(0, -110)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("13_bg_village_sunset")
+centered = false
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -9
 
 [node name="DarkSkyOverlay" type="ColorRect" parent="Background"]
 modulate = Color(1, 1, 1, 0)

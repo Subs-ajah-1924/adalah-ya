@@ -1,0 +1,300 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/level_1_story_ui.gd" id="1_story_script"]
+[ext_resource type="Texture2D" uid="uid://f2f5ajq6fvk3" path="res://assets/sprites/ui/00_Common/Panels/Wooden_Info_Panel.png" id="2_wooden_panel"]
+[ext_resource type="Texture2D" uid="uid://oo1rr41hif7b" path="res://assets/sprites/ui/00_Common/Panels/Gold_Title_Banner.png" id="3_gold_banner"]
+[ext_resource type="FontFile" uid="uid://dgs03ratab5h6" path="res://assets/fonts/Lilita_One/LilitaOne-Regular.ttf" id="4_font"]
+[ext_resource type="Script" path="res://scripts/ui/curved_text.gd" id="5_curved_text"]
+[ext_resource type="Texture2D" uid="uid://bdp4tgcyymk" path="res://assets/sprites/ui/00_Common/Buttons/Play_Button.png" id="6_play"]
+[ext_resource type="Texture2D" uid="uid://cdrlw2p3grs0y" path="res://assets/sprites/collectibles/level_1_campus_items/Collectible_Notebook.png" id="7_notebook"]
+[ext_resource type="Texture2D" uid="uid://djrn1qpj0y31p" path="res://assets/sprites/collectibles/level_1_campus_items/Collectible_Student_ID.png" id="8_student_id"]
+[ext_resource type="Texture2D" uid="uid://c6q8qqfgegpwk" path="res://assets/sprites/collectibles/level_1_campus_items/Collectible_Assignment_Folder.png" id="9_folder"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_banner"]
+bg_color = Color(0.258824, 0.137255, 0.054902, 0.88)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.980392, 0.788235, 0.254902, 0.92)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="LabelSettings" id="LabelSettings_banner"]
+font = ExtResource("4_font")
+font_size = 20
+font_color = Color(1, 0.976471, 0.901961, 1)
+outline_size = 5
+outline_color = Color(0.24, 0.1, 0.03, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_story"]
+font = ExtResource("4_font")
+font_size = 20
+font_color = Color(0.278431, 0.133333, 0.0431373, 1)
+outline_size = 2
+outline_color = Color(1, 0.960784, 0.858824, 0.75)
+
+[sub_resource type="LabelSettings" id="LabelSettings_goal"]
+font = ExtResource("4_font")
+font_size = 18
+font_color = Color(0.490196, 0.219608, 0.0470588, 1)
+outline_size = 2
+outline_color = Color(1, 0.945098, 0.780392, 0.85)
+
+[sub_resource type="LabelSettings" id="LabelSettings_btn_text"]
+font = ExtResource("4_font")
+font_size = 24
+font_color = Color(1, 0.972549, 0.878431, 1)
+outline_size = 6
+outline_color = Color(0.28, 0.12, 0.04, 1)
+
+[node name="Level1StoryUI" type="CanvasLayer"]
+process_mode = 3
+layer = 25
+script = ExtResource("1_story_script")
+
+[node name="StoryBanner" type="PanelContainer" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -360.0
+offset_top = 86.0
+offset_right = 360.0
+offset_bottom = 142.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_banner")
+
+[node name="Margin" type="MarginContainer" parent="StoryBanner"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="BannerLabel" type="Label" parent="StoryBanner/Margin"]
+layout_mode = 2
+text = ""
+label_settings = SubResource("LabelSettings_banner")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="IntroOverlay" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="IntroOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0666667, 0.121569, 0.2, 0.58)
+
+[node name="CenterAnchor" type="Control" parent="IntroOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="Node2D" parent="IntroOverlay/CenterAnchor"]
+
+[node name="WoodenInfoPanel" type="Sprite2D" parent="IntroOverlay/CenterAnchor/Card"]
+position = Vector2(0, 22)
+scale = Vector2(2.15, 2.22)
+texture = ExtResource("2_wooden_panel")
+
+[node name="GoldTitleBanner" type="Sprite2D" parent="IntroOverlay/CenterAnchor/Card"]
+position = Vector2(0, -196)
+scale = Vector2(1.34, 1.24)
+texture = ExtResource("3_gold_banner")
+
+[node name="TitleCurvedText" type="Node2D" parent="IntroOverlay/CenterAnchor/Card/GoldTitleBanner"]
+position = Vector2(0, -14)
+script = ExtResource("5_curved_text")
+text = "Level 1: Menuju Uninu"
+font = ExtResource("4_font")
+font_size = 26
+arc_radius = 620.0
+letter_spacing = 1.0
+font_color = Color(1, 1, 1, 1)
+outline_color = Color(0.32, 0.14, 0.05, 1)
+outline_size = 6
+
+[node name="StoryText" type="Label" parent="IntroOverlay/CenterAnchor/Card"]
+offset_left = -255.0
+offset_top = -70.0
+offset_right = 255.0
+offset_bottom = 6.0
+text = "Pagi ini Yanto berangkat kuliah ke Uninu, tapi 3 perlengkapan kuliahnya terjatuh di sepanjang jalan desa!"
+label_settings = SubResource("LabelSettings_story")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="IconNotebook" type="Sprite2D" parent="IntroOverlay/CenterAnchor/Card"]
+position = Vector2(-92, 42)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("7_notebook")
+
+[node name="IconStudentID" type="Sprite2D" parent="IntroOverlay/CenterAnchor/Card"]
+position = Vector2(0, 42)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("8_student_id")
+
+[node name="IconFolder" type="Sprite2D" parent="IntroOverlay/CenterAnchor/Card"]
+position = Vector2(92, 42)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("9_folder")
+
+[node name="GoalText" type="Label" parent="IntroOverlay/CenterAnchor/Card"]
+offset_left = -255.0
+offset_top = 82.0
+offset_right = 255.0
+offset_bottom = 136.0
+text = "Misi: Kumpulkan 3/3 perlengkapan kuliah, lalu capai Gerbang Kampus Uninu!"
+label_settings = SubResource("LabelSettings_goal")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="StartButton" type="TextureButton" parent="IntroOverlay/CenterAnchor/Card"]
+offset_left = -46.0
+offset_top = 160.0
+offset_right = 46.0
+offset_bottom = 252.0
+texture_normal = ExtResource("6_play")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="StartLabel" type="Label" parent="IntroOverlay/CenterAnchor/Card"]
+offset_left = -80.0
+offset_top = 250.0
+offset_right = 80.0
+offset_bottom = 282.0
+text = "Mulai"
+label_settings = SubResource("LabelSettings_btn_text")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CompleteOverlay" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="CompleteOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0666667, 0.121569, 0.2, 0.64)
+
+[node name="CenterAnchor" type="Control" parent="CompleteOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="Node2D" parent="CompleteOverlay/CenterAnchor"]
+
+[node name="WoodenInfoPanel" type="Sprite2D" parent="CompleteOverlay/CenterAnchor/Card"]
+position = Vector2(0, 22)
+scale = Vector2(2.15, 2.22)
+texture = ExtResource("2_wooden_panel")
+
+[node name="GoldTitleBanner" type="Sprite2D" parent="CompleteOverlay/CenterAnchor/Card"]
+position = Vector2(0, -196)
+scale = Vector2(1.32, 1.24)
+texture = ExtResource("3_gold_banner")
+
+[node name="TitleCurvedText" type="Node2D" parent="CompleteOverlay/CenterAnchor/Card/GoldTitleBanner"]
+position = Vector2(0, -14)
+script = ExtResource("5_curved_text")
+text = "Level 1 Selesai!"
+font = ExtResource("4_font")
+font_size = 30
+arc_radius = 620.0
+letter_spacing = 1.5
+font_color = Color(1, 1, 1, 1)
+outline_color = Color(0.32, 0.14, 0.05, 1)
+outline_size = 6
+
+[node name="CompleteText" type="Label" parent="CompleteOverlay/CenterAnchor/Card"]
+offset_left = -255.0
+offset_top = -66.0
+offset_right = 255.0
+offset_bottom = 8.0
+text = "Hebat! Yanto berhasil mengumpulkan semua perlengkapan dan tiba di Kampus Uninu tepat waktu!"
+label_settings = SubResource("LabelSettings_story")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="IconNotebook" type="Sprite2D" parent="CompleteOverlay/CenterAnchor/Card"]
+position = Vector2(-92, 46)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("7_notebook")
+
+[node name="IconStudentID" type="Sprite2D" parent="CompleteOverlay/CenterAnchor/Card"]
+position = Vector2(0, 46)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("8_student_id")
+
+[node name="IconFolder" type="Sprite2D" parent="CompleteOverlay/CenterAnchor/Card"]
+position = Vector2(92, 46)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("9_folder")
+
+[node name="SummaryLabel" type="Label" parent="CompleteOverlay/CenterAnchor/Card"]
+offset_left = -255.0
+offset_top = 92.0
+offset_right = 255.0
+offset_bottom = 134.0
+text = "Perlengkapan: 3/3   •   Sisa Nyawa: 3/3"
+label_settings = SubResource("LabelSettings_goal")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContinueButton" type="TextureButton" parent="CompleteOverlay/CenterAnchor/Card"]
+offset_left = -46.0
+offset_top = 160.0
+offset_right = 46.0
+offset_bottom = 252.0
+texture_normal = ExtResource("6_play")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ContinueLabel" type="Label" parent="CompleteOverlay/CenterAnchor/Card"]
+offset_left = -150.0
+offset_top = 250.0
+offset_right = 150.0
+offset_bottom = 282.0
+text = "Lanjut ke Level 2"
+label_settings = SubResource("LabelSettings_btn_text")
+horizontal_alignment = 1
+vertical_alignment = 1

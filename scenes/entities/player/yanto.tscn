@@ -1,27 +1,28 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://f177sc22ul33"]
 
-[ext_resource type="Script" path="res://scripts/player/yanto.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://brblcltfs3xd3" path="res://scripts/player/yanto.gd" id="1_script"]
 [ext_resource type="SpriteFrames" path="res://resources/sprite_frames/player_yanto_frames.tres" id="2_frames"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yanto"]
 radius = 18.0
 height = 108.0
 
-[node name="Yanto" type="CharacterBody2D"]
+[node name="Yanto" type="CharacterBody2D" unique_id=140199010]
 script = ExtResource("1_script")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1628955198]
+texture_filter = 1
 position = Vector2(0, -60)
 scale = Vector2(0.55, 0.55)
 sprite_frames = ExtResource("2_frames")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1078791561]
 position = Vector2(0, -54)
 shape = SubResource("CapsuleShape2D_yanto")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=925505483]
 position = Vector2(0, -150)
 limit_left = 0
 limit_top = -200

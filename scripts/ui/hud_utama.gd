@@ -22,6 +22,16 @@ const MOUSE_POINTER_ID := -1
 @export_group("Item Tracker Presets")
 @export var spirit_icon_texture: Texture2D = preload("res://assets/sprites/ui/02_Level2_HUD/Spirit_Flame_Icon.png")
 
+@export_group("Theme Textures")
+@export var lvl1_bar_frame: Texture2D = preload("res://assets/sprites/ui/00_Common/Bars/Gold_HUD_Bar_Frame.png")
+@export var lvl2_bar_frame: Texture2D = preload("res://assets/sprites/ui/00_Common/Bars/Purple_HUD_Bar_Frame.png")
+@export var lvl1_btn_left: Texture2D = preload("res://assets/sprites/ui/01_Level1_HUD/Control_Left.png")
+@export var lvl1_btn_right: Texture2D = preload("res://assets/sprites/ui/01_Level1_HUD/Control_Right.png")
+@export var lvl1_btn_jump: Texture2D = preload("res://assets/sprites/ui/01_Level1_HUD/Control_Jump.png")
+@export var lvl2_btn_left: Texture2D = preload("res://assets/sprites/ui/02_Level2_HUD/Control_Left.png")
+@export var lvl2_btn_right: Texture2D = preload("res://assets/sprites/ui/02_Level2_HUD/Control_Right.png")
+@export var lvl2_btn_jump: Texture2D = preload("res://assets/sprites/ui/02_Level2_HUD/Control_Jump.png")
+
 @export_group("HUD Controls")
 @export var button_hit_radius: float = 92.0
 @export var pressed_scale_factor: float = 0.88
@@ -30,14 +40,17 @@ const MOUSE_POINTER_ID := -1
 @onready var heart_2: Sprite2D = get_node_or_null("Root/TopLeft/Heart2")
 @onready var heart_3: Sprite2D = get_node_or_null("Root/TopLeft/Heart3")
 
+@onready var tracker_frame: Sprite2D = get_node_or_null("Root/TopLeft/ItemTracker/Frame")
 @onready var slot_notebook: Sprite2D = get_node_or_null("Root/TopLeft/ItemTracker/SlotNotebook")
 @onready var slot_student_id: Sprite2D = get_node_or_null("Root/TopLeft/ItemTracker/SlotStudentID")
 @onready var slot_folder: Sprite2D = get_node_or_null("Root/TopLeft/ItemTracker/SlotFolder")
 @onready var item_count_label: Label = get_node_or_null("Root/TopLeft/ItemTracker/ItemCountLabel")
 
+@onready var btn_pause: Sprite2D = get_node_or_null("Root/TopRight/PauseButton")
 @onready var btn_left: Sprite2D = get_node_or_null("Root/BottomLeft/ControlLeft")
 @onready var btn_right: Sprite2D = get_node_or_null("Root/BottomLeft/ControlRight")
 @onready var btn_jump: Sprite2D = get_node_or_null("Root/BottomRight/ControlJump")
+@onready var pause_menu: Node = get_node_or_null("PauseMenu")
 
 var _hearts: Array[Sprite2D] = []
 var _heart_base_scales: Array[Vector2] = []
@@ -78,6 +91,7 @@ func _ready() -> void:
 		&"left": btn_left,
 		&"right": btn_right,
 		&"jump": btn_jump,
+		&"pause": btn_pause,
 	}
 	for btn_id in _buttons:
 		var btn_sprite: Sprite2D = _buttons[btn_id]
@@ -156,6 +170,7 @@ func configure_level_1_items() -> void:
 		sprite.scale = _slot_default_scales[i]
 		_slots[ids[i]] = sprite
 		_slot_base_scales[ids[i]] = _slot_default_scales[i]
+	_apply_hud_theme(false)
 	reset_items()
 
 
@@ -172,7 +187,27 @@ func configure_level_2_items() -> void:
 		sprite.scale = spirit_scale
 		_slots[ids[i]] = sprite
 		_slot_base_scales[ids[i]] = spirit_scale
+	_apply_hud_theme(true)
 	reset_items()
+
+
+func _apply_hud_theme(use_purple: bool) -> void:
+	if btn_left:
+		btn_left.texture = lvl2_btn_left if use_purple else lvl1_btn_left
+	if btn_right:
+		btn_right.texture = lvl2_btn_right if use_purple else lvl1_btn_right
+	if btn_jump:
+		btn_jump.texture = lvl2_btn_jump if use_purple else lvl1_btn_jump
+
+	if tracker_frame:
+		tracker_frame.texture = lvl2_bar_frame if use_purple else lvl1_bar_frame
+		tracker_frame.scale = Vector2(0.23, 0.66) if use_purple else Vector2(0.28, 0.52)
+
+	if item_count_label and item_count_label.label_settings:
+		item_count_label.label_settings.outline_color = Color(0.18, 0.05, 0.30, 1.0) if use_purple else Color(0.24, 0.11, 0.04, 1.0)
+
+	if pause_menu and pause_menu.has_method("set_purple_theme"):
+		pause_menu.call("set_purple_theme", use_purple)
 
 
 func reset_items() -> void:
@@ -224,6 +259,16 @@ func _update_count_label() -> void:
 # --- Kontrol Tombol HUD (Mouse + Multi-Touch) ---
 
 func _input(event: InputEvent) -> void:
+	if not visible or get_tree().paused:
+		return
+
+	if event is InputEventKey:
+		var key := event as InputEventKey
+		if key.pressed and not key.echo and key.keycode == KEY_ESCAPE:
+			get_viewport().set_input_as_handled()
+			_open_pause_menu()
+			return
+
 	if event is InputEventScreenTouch:
 		var touch := event as InputEventScreenTouch
 		if touch.pressed:
@@ -250,12 +295,21 @@ func _handle_pointer_down(pointer_id: int, pos: Vector2) -> void:
 	var hit := _hit_test_button(pos)
 	if hit == &"":
 		return
+	if hit == &"pause":
+		_open_pause_menu()
+		return
 	_active_pointers[pointer_id] = hit
 	if hit == &"jump":
 		var player := _ensure_player()
 		if player:
 			player.trigger_touch_jump()
 	_sync_controls_to_player()
+
+
+func _open_pause_menu() -> void:
+	_clear_controls()
+	if pause_menu and pause_menu.has_method("open_menu"):
+		pause_menu.call("open_menu")
 
 
 func _handle_pointer_drag(pointer_id: int, pos: Vector2) -> void:
@@ -280,12 +334,14 @@ func _handle_pointer_up(pointer_id: int) -> void:
 
 
 func _hit_test_button(screen_pos: Vector2) -> StringName:
-	for btn_id in [&"left", &"right", &"jump"]:
+	for btn_id in [&"pause", &"left", &"right", &"jump"]:
 		var sprite: Sprite2D = _buttons.get(btn_id)
 		if sprite == null or not sprite.visible:
 			continue
 		var base_scale: Vector2 = _button_base_scales.get(btn_id, sprite.scale)
 		var radius := button_hit_radius * maxf(base_scale.x, base_scale.y)
+		if btn_id == &"pause":
+			radius = maxf(radius, 38.0)
 		if screen_pos.distance_to(sprite.global_position) <= radius:
 			return btn_id
 	return &""

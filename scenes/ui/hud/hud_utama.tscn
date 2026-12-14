@@ -5,12 +5,13 @@
 [ext_resource type="Texture2D" uid="uid://c2go0iha3kx7g" path="res://assets/sprites/ui/01_Level1_HUD/Control_Right.png" id="3_nnm3l"]
 [ext_resource type="Texture2D" uid="uid://dgyhbsndnfjt2" path="res://assets/sprites/ui/01_Level1_HUD/Control_Jump.png" id="4_ik0s6"]
 [ext_resource type="Texture2D" uid="uid://dyxxul807avtn" path="res://assets/sprites/ui/02_Level2_HUD/Heart_Full_Icon.png" id="5_6l1in"]
-[ext_resource type="Script" path="res://scripts/ui/hud_utama.gd" id="6_hud_script"]
+[ext_resource type="Script" uid="uid://87fhj52qup2j" path="res://scripts/ui/hud_utama.gd" id="6_hud_script"]
 [ext_resource type="Texture2D" uid="uid://dcm2nqkk3elmp" path="res://assets/sprites/ui/00_Common/Bars/Gold_HUD_Bar_Frame.png" id="7_gold_bar"]
 [ext_resource type="Texture2D" uid="uid://cdrlw2p3grs0y" path="res://assets/sprites/collectibles/level_1_campus_items/Collectible_Notebook.png" id="8_notebook"]
 [ext_resource type="Texture2D" uid="uid://djrn1qpj0y31p" path="res://assets/sprites/collectibles/level_1_campus_items/Collectible_Student_ID.png" id="9_student_id"]
 [ext_resource type="Texture2D" uid="uid://c6q8qqfgegpwk" path="res://assets/sprites/collectibles/level_1_campus_items/Collectible_Assignment_Folder.png" id="10_folder"]
 [ext_resource type="FontFile" uid="uid://dgs03ratab5h6" path="res://assets/fonts/Lilita_One/LilitaOne-Regular.ttf" id="11_font"]
+[ext_resource type="PackedScene" uid="uid://n6nnnjexfhb4" path="res://scenes/ui/popups/pause_menu.tscn" id="12_pause_menu"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_item_count"]
 font = ExtResource("11_font")
@@ -23,7 +24,7 @@ outline_color = Color(0.24, 0.11, 0.04, 1)
 layer = 10
 script = ExtResource("6_hud_script")
 
-[node name="Root" type="Control" parent="."]
+[node name="Root" type="Control" parent="." unique_id=1935563851]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -32,7 +33,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="TopLeft" type="Control" parent="Root"]
+[node name="TopLeft" type="Control" parent="Root" unique_id=446268974]
 layout_mode = 1
 anchors_preset = 0
 mouse_filter = 2
@@ -52,31 +53,31 @@ position = Vector2(213, 39)
 scale = Vector2(0.4479166, 0.4479166)
 texture = ExtResource("5_6l1in")
 
-[node name="ItemTracker" type="Node2D" parent="Root/TopLeft"]
+[node name="ItemTracker" type="Node2D" parent="Root/TopLeft" unique_id=1037846112]
 position = Vector2(345, 39)
 
-[node name="Frame" type="Sprite2D" parent="Root/TopLeft/ItemTracker"]
+[node name="Frame" type="Sprite2D" parent="Root/TopLeft/ItemTracker" unique_id=1878131490]
 scale = Vector2(0.28, 0.52)
 texture = ExtResource("7_gold_bar")
 
-[node name="SlotNotebook" type="Sprite2D" parent="Root/TopLeft/ItemTracker"]
+[node name="SlotNotebook" type="Sprite2D" parent="Root/TopLeft/ItemTracker" unique_id=386329104]
 modulate = Color(0.12, 0.08, 0.18, 0.55)
 position = Vector2(-48, 0)
 scale = Vector2(0.16, 0.16)
 texture = ExtResource("8_notebook")
 
-[node name="SlotStudentID" type="Sprite2D" parent="Root/TopLeft/ItemTracker"]
+[node name="SlotStudentID" type="Sprite2D" parent="Root/TopLeft/ItemTracker" unique_id=2021367613]
 modulate = Color(0.12, 0.08, 0.18, 0.55)
 scale = Vector2(0.16, 0.16)
 texture = ExtResource("9_student_id")
 
-[node name="SlotFolder" type="Sprite2D" parent="Root/TopLeft/ItemTracker"]
+[node name="SlotFolder" type="Sprite2D" parent="Root/TopLeft/ItemTracker" unique_id=308589250]
 modulate = Color(0.12, 0.08, 0.18, 0.55)
 position = Vector2(48, 0)
 scale = Vector2(0.16, 0.16)
 texture = ExtResource("10_folder")
 
-[node name="ItemCountLabel" type="Label" parent="Root/TopLeft/ItemTracker"]
+[node name="ItemCountLabel" type="Label" parent="Root/TopLeft/ItemTracker" unique_id=572799902]
 offset_left = -84.0
 offset_top = 30.0
 offset_right = 84.0
@@ -86,7 +87,7 @@ label_settings = SubResource("LabelSettings_item_count")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TopRight" type="Control" parent="Root"]
+[node name="TopRight" type="Control" parent="Root" unique_id=123151427]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -95,11 +96,11 @@ grow_horizontal = 0
 mouse_filter = 2
 
 [node name="PauseButton" type="Sprite2D" parent="Root/TopRight" unique_id=429429492]
-position = Vector2(-62, 30)
+position = Vector2(-54, 46)
 scale = Vector2(0.36445755, 0.36445755)
 texture = ExtResource("1_q87xs")
 
-[node name="BottomLeft" type="Control" parent="Root"]
+[node name="BottomLeft" type="Control" parent="Root" unique_id=510161713]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -117,7 +118,7 @@ position = Vector2(292.75, -105.25)
 scale = Vector2(0.61011904, 0.61011904)
 texture = ExtResource("3_nnm3l")
 
-[node name="BottomRight" type="Control" parent="Root"]
+[node name="BottomRight" type="Control" parent="Root" unique_id=887324776]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -132,3 +133,6 @@ mouse_filter = 2
 position = Vector2(-129, -106)
 scale = Vector2(0.6130952, 0.6130952)
 texture = ExtResource("4_ik0s6")
+
+[node name="PauseMenu" parent="." instance=ExtResource("12_pause_menu")]
+start_hidden = true
