@@ -32,6 +32,7 @@ var _fog_bases: Array[Vector2] = []
 func _ready() -> void:
 	_setup_collectibles()
 	_sync_hud()
+	AudioManager.play_bgm_named(&"haunted", -10.5, 0.65)
 
 	if status_panel:
 		status_panel.modulate.a = 0.0
@@ -151,6 +152,7 @@ func _on_portal_entered() -> void:
 	if hud and hud.has_method("_clear_controls"):
 		hud.call("_clear_controls")
 
+	AudioManager.stop_bgm(0.45)
 	AudioManager.play_sfx(&"level_complete", -1.0, 0.0)
 
 	if ending_overlay:
@@ -171,6 +173,7 @@ func _on_player_died() -> void:
 	if _is_restarting:
 		return
 	_is_restarting = true
+	AudioManager.stop_bgm(0.35)
 
 	var sfx_timer := get_tree().create_timer(0.55)
 	sfx_timer.timeout.connect(func() -> void:

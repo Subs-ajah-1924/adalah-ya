@@ -38,6 +38,7 @@ var _hint_chicken_shown: bool = false
 func _ready() -> void:
 	_setup_collectibles()
 	_sync_hud()
+	AudioManager.play_bgm_named(&"village", -11.0, 0.45)
 
 	if finish_gate:
 		finish_gate.body_entered.connect(_on_finish_gate_entered)
@@ -225,6 +226,7 @@ func _on_player_died() -> void:
 	if _is_restarting:
 		return
 	_is_restarting = true
+	AudioManager.stop_bgm(0.35)
 
 	var sfx_timer := get_tree().create_timer(0.55)
 	sfx_timer.timeout.connect(func() -> void:

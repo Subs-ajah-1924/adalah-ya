@@ -73,6 +73,7 @@ func _ready() -> void:
 		trigger_kidnap.body_entered.connect(_on_kidnap_entered)
 
 	call_deferred("_sync_hud")
+	AudioManager.play_bgm_named(&"dusk", -9.5, 0.65)
 
 	# Tampilkan narasi pembuka singkat setelah scene siap
 	var start_timer := get_tree().create_timer(0.35)
@@ -156,6 +157,7 @@ func _run_kidnap_sequence() -> void:
 	if hud and hud.has_method("_clear_controls"):
 		hud.call("_clear_controls")
 
+	AudioManager.stop_bgm(1.1)
 	AudioManager.play_sfx(&"ghost_whisper", 0.0, 0.02)
 	AudioManager.play_sfx(&"portal_open", -2.0, 0.0)
 	_show_narration("Lho?! Kabut apa ini—?! Tubuhku tertarik masuk!!", 2.4)

@@ -10,7 +10,6 @@
 [ext_resource type="Texture2D" uid="uid://bgc62jar8ssrj" path="res://assets/sprites/ui/00_Common/Buttons/Sound_Off_Button.png" id="8_hurvi"]
 [ext_resource type="Texture2D" uid="uid://dka1yjg5lsoph" path="res://assets/sprites/ui/00_Common/Buttons/Sound_On_Button.png" id="9_qen5b"]
 [ext_resource type="Script" uid="uid://dhut207h5mswr" path="res://scripts/ui/curved_text.gd" id="10_curved_text"]
-[ext_resource type="Texture2D" uid="uid://dwxynd351e4r0" path="res://assets/sprites/ui/00_Common/Buttons/Close_Button.png" id="11_qen5b"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_desc_title"]
 font = ExtResource("3_1piph")
@@ -185,8 +184,3 @@ offset_bottom = 519.0
 text = "Aktifkan audio game"
 label_settings = SubResource("LabelSettings_desc_sub")
 vertical_alignment = 1
-
-[node name="CloseButton" type="Sprite2D" parent="." unique_id=1431193509]
-position = Vector2(1086.0001, 60.999992)
-scale = Vector2(0.5322581, 0.53225803)
-texture = ExtResource("11_qen5b")

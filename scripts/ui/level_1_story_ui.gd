@@ -138,12 +138,16 @@ func _on_continue_pressed() -> void:
 
 func _setup_button_feedback(btn: TextureButton) -> void:
 	btn.pivot_offset = btn.size * 0.5
+	btn.mouse_entered.connect(func() -> void:
+		btn.scale = Vector2(1.05, 1.05)
+		AudioManager.play_sfx(&"ui_hover", -8.0, 0.06)
+	)
 	btn.button_down.connect(func() -> void:
 		btn.scale = Vector2(0.90, 0.90)
 		btn.modulate = Color(0.88, 0.88, 0.88, 1.0)
 	)
 	btn.button_up.connect(func() -> void:
-		btn.scale = Vector2.ONE
+		btn.scale = Vector2(1.05, 1.05) if btn.is_hovered() else Vector2.ONE
 		btn.modulate = Color.WHITE
 	)
 	btn.mouse_exited.connect(func() -> void:

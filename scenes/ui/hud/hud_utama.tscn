@@ -136,3 +136,4 @@ texture = ExtResource("4_ik0s6")
 
 [node name="PauseMenu" parent="." instance=ExtResource("12_pause_menu")]
 start_hidden = true
+main_menu_scene_path = "res://scenes/ui/menus/main_menu.tscn"
