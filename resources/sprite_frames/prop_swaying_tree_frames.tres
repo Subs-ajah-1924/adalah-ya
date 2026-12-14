@@ -1,0 +1,58 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/level_1/04_Environment_Props/Tree_Sway/tree_sway_01.png" id="1_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/level_1/04_Environment_Props/Tree_Sway/tree_sway_02.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/level_1/04_Environment_Props/Tree_Sway/tree_sway_03.png" id="3_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/level_1/04_Environment_Props/Tree_Sway/tree_sway_04.png" id="4_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/level_1/04_Environment_Props/Tree_Sway/tree_sway_05.png" id="5_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/level_1/04_Environment_Props/Tree_Sway/tree_sway_06.png" id="6_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/level_1/04_Environment_Props/Tree_Sway/tree_sway_07.png" id="7_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/level_1/04_Environment_Props/Tree_Sway/tree_sway_08.png" id="8_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/level_1/04_Environment_Props/Tree_Sway/tree_sway_09.png" id="9_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/level_1/04_Environment_Props/Tree_Sway/tree_sway_10.png" id="10_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/level_1/04_Environment_Props/Tree_Sway/tree_sway_11.png" id="11_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/level_1/04_Environment_Props/Tree_Sway/tree_sway_12.png" id="12_tex"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_tex")
+}],
+"loop": true,
+"name": &"sway",
+"speed": 10.0
+}]

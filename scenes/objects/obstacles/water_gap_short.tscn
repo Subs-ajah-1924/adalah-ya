@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://pc75chablrpv"]
+
+[ext_resource type="Script" uid="uid://14bc4k88epor" path="res://scripts/objects/water_hazard.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://resources/sprite_frames/water_short_frames.tres" id="2_frames"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_water_short"]
+size = Vector2(256, 128)
+
+[node name="WaterGapShort" type="Area2D" unique_id=1590403695]
+z_index = -5
+z_as_relative = false
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1989993226]
+sprite_frames = ExtResource("2_frames")
+animation = &"flow"
+autoplay = "flow"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2127773382]
+position = Vector2(0, 14)
+shape = SubResource("RectangleShape2D_water_short")

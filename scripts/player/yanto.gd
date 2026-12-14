@@ -17,7 +17,12 @@ signal died
 @export var invulnerable_duration: float = 1.5
 @export var hurt_lock_duration: float = 0.42
 
+@export_group("Camera Limits")
+@export var camera_limit_left: int = 0
+@export var camera_limit_right: int = 10000000
+
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+@onready var camera: Camera2D = get_node_or_null("Camera2D")
 
 var lives: int = 3
 var is_dead: bool = false
@@ -35,10 +40,14 @@ var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
 var _was_on_floor: bool = true
 var _is_landing: bool = false
+var _w_was_pressed: bool = false
 
 
 func _ready() -> void:
 	lives = max_lives
+	if camera:
+		camera.limit_left = camera_limit_left
+		camera.limit_right = camera_limit_right
 	anim.animation_finished.connect(_on_animation_finished)
 	if not anim.is_playing():
 		anim.play(&"idle")
@@ -109,10 +118,13 @@ func _get_move_direction() -> float:
 
 
 func _consume_jump_pressed() -> bool:
+	var w_now := Input.is_key_pressed(KEY_W)
+	var w_just_pressed := w_now and not _w_was_pressed
+	_w_was_pressed = w_now
 	var pressed := (
 		Input.is_action_just_pressed("ui_accept")
 		or Input.is_action_just_pressed("ui_up")
-		or Input.is_key_pressed(KEY_W)
+		or w_just_pressed
 		or _touch_jump_queued
 	)
 	_touch_jump_queued = false
@@ -135,10 +147,13 @@ func _update_timers(delta: float) -> void:
 	if _invuln_timer > 0.0:
 		_invuln_timer = maxf(0.0, _invuln_timer - delta)
 		_flash_accum += delta
-		anim.modulate.a = 0.35 if int(_flash_accum * 16.0) % 2 == 0 else 1.0
+		var alpha := 0.35 if int(_flash_accum * 16.0) % 2 == 0 else 1.0
+		anim.modulate = Color(0.74, 0.90, 1.0, alpha) if slow_timer > 0.0 else Color(1.0, 1.0, 1.0, alpha)
 		if _invuln_timer == 0.0:
 			is_invulnerable = false
-			anim.modulate.a = 1.0
+			anim.modulate = Color(0.74, 0.90, 1.0, 1.0) if slow_timer > 0.0 else Color(1.0, 1.0, 1.0, 1.0)
+	else:
+		anim.modulate = Color(0.74, 0.90, 1.0, 1.0) if slow_timer > 0.0 else Color(1.0, 1.0, 1.0, 1.0)
 
 
 func _update_animation() -> void:

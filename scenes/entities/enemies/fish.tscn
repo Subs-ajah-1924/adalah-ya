@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://bpewy7cpsx0cp"]
+
+[ext_resource type="Texture2D" uid="uid://dytptwrfxj0c2" path="res://assets/sprites/enemies/06_Jumping_Fish/Swim/fish_swim_01.png" id="1_aghlg"]
+[ext_resource type="Texture2D" uid="uid://vw70e2y1isjw" path="res://assets/sprites/enemies/06_Jumping_Fish/Swim/fish_swim_02.png" id="2_3loda"]
+[ext_resource type="Texture2D" uid="uid://g75q81b3xe68" path="res://assets/sprites/enemies/06_Jumping_Fish/Swim/fish_swim_03.png" id="3_vnccb"]
+[ext_resource type="Texture2D" uid="uid://b4tb3bgs20isq" path="res://assets/sprites/enemies/06_Jumping_Fish/Swim/fish_swim_04.png" id="4_3lglo"]
+[ext_resource type="Texture2D" uid="uid://43uhgj408ecc" path="res://assets/sprites/enemies/06_Jumping_Fish/Swim/fish_swim_05.png" id="5_6we6u"]
+[ext_resource type="Texture2D" uid="uid://btuhlr8w1kxyn" path="res://assets/sprites/enemies/06_Jumping_Fish/Swim/fish_swim_06.png" id="6_f6khp"]
+[ext_resource type="Texture2D" uid="uid://cg3pal02sh1vf" path="res://assets/sprites/enemies/06_Jumping_Fish/Swim/fish_swim_07.png" id="7_sj3l7"]
+[ext_resource type="Texture2D" uid="uid://bhwnbr1j5mdug" path="res://assets/sprites/enemies/06_Jumping_Fish/Swim/fish_swim_08.png" id="8_rkb3s"]
+[ext_resource type="Texture2D" uid="uid://bsswhbdof78u2" path="res://assets/sprites/enemies/06_Jumping_Fish/Fall/fish_fall_01.png" id="9_vfj3s"]
+[ext_resource type="Texture2D" uid="uid://ud8wl3scdlxt" path="res://assets/sprites/enemies/06_Jumping_Fish/Fall/fish_fall_02.png" id="10_l6e55"]
+[ext_resource type="Texture2D" uid="uid://b35k0qbqc6ex" path="res://assets/sprites/enemies/06_Jumping_Fish/Fall/fish_fall_03.png" id="11_ritai"]
+[ext_resource type="Texture2D" uid="uid://do27so7tsgx3n" path="res://assets/sprites/enemies/06_Jumping_Fish/Fall/fish_fall_04.png" id="12_iq4a0"]
+[ext_resource type="Texture2D" uid="uid://bdj7r05iy5a4k" path="res://assets/sprites/enemies/06_Jumping_Fish/Fall/fish_fall_05.png" id="13_mpgrf"]
+[ext_resource type="Texture2D" uid="uid://k5uhgks1u2ge" path="res://assets/sprites/enemies/06_Jumping_Fish/Fall/fish_fall_06.png" id="14_jm4t3"]
+[ext_resource type="Texture2D" uid="uid://djr650ofh0678" path="res://assets/sprites/enemies/06_Jumping_Fish/Fall/fish_fall_07.png" id="15_dub5c"]
+[ext_resource type="Texture2D" uid="uid://bpqjbpvwsqbjs" path="res://assets/sprites/enemies/06_Jumping_Fish/Fall/fish_fall_08.png" id="16_h3tkv"]
+[ext_resource type="Texture2D" uid="uid://n2r145i6t7yf" path="res://assets/sprites/enemies/06_Jumping_Fish/Turn/fish_turn_01.png" id="17_sm50e"]
+[ext_resource type="Texture2D" uid="uid://beeb6scw7duco" path="res://assets/sprites/enemies/06_Jumping_Fish/Turn/fish_turn_02.png" id="18_4tpmb"]
+[ext_resource type="Texture2D" uid="uid://gkkl1dyhfpmf" path="res://assets/sprites/enemies/06_Jumping_Fish/Turn/fish_turn_03.png" id="19_qxql5"]
+[ext_resource type="Texture2D" uid="uid://kfj87op3u3ra" path="res://assets/sprites/enemies/06_Jumping_Fish/Turn/fish_turn_04.png" id="20_etf61"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s0qkp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_aghlg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_3loda")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_vnccb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_3lglo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_6we6u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_f6khp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_sj3l7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_rkb3s")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 11.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_vfj3s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_l6e55")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_ritai")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_iq4a0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_mpgrf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_jm4t3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_dub5c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_h3tkv")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_sm50e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_4tpmb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_qxql5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_etf61")
+}],
+"loop": 1,
+"name": &"turn",
+"speed": 6.0
+}]
+
+[node name="Fish" type="Node2D" unique_id=1658415407]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1355765204]
+position = Vector2(0.9999962, -2.9999962)
+scale = Vector2(0.42647058, 0.42647058)
+sprite_frames = SubResource("SpriteFrames_s0qkp")
+animation = &"fall"
+frame = 7
+frame_progress = 0.72388166

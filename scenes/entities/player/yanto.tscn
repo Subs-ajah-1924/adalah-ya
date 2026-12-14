@@ -22,9 +22,9 @@ position = Vector2(0, -54)
 shape = SubResource("CapsuleShape2D_yanto")
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(0, -100)
+position = Vector2(0, -150)
 limit_left = 0
-limit_top = 0
-limit_bottom = 648
+limit_top = -200
+limit_bottom = 616
 position_smoothing_enabled = true
 position_smoothing_speed = 6.0

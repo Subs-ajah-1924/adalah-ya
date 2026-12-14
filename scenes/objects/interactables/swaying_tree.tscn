@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/swaying_tree.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://resources/sprite_frames/prop_swaying_tree_frames.tres" id="2_frames"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_canopy"]
+size = Vector2(220, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_branch"]
+size = Vector2(64, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_land_detect"]
+size = Vector2(216, 16)
+
+[node name="SwayingTree" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -142)
+sprite_frames = ExtResource("2_frames")
+animation = &"sway"
+autoplay = "sway"
+
+[node name="CanopyPlatform" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanopyPlatform"]
+position = Vector2(0, -216)
+shape = SubResource("RectangleShape2D_canopy")
+one_way_collision = true
+
+[node name="BranchPlatform" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BranchPlatform"]
+position = Vector2(-70, -102)
+shape = SubResource("RectangleShape2D_branch")
+one_way_collision = true
+
+[node name="LandingDetector" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LandingDetector"]
+position = Vector2(0, -230)
+shape = SubResource("RectangleShape2D_land_detect")
+
+[node name="ItemSlot" type="Marker2D" parent="."]
+position = Vector2(0, -264)

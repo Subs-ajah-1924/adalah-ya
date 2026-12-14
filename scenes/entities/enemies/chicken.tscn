@@ -1,17 +1,14 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/enemies/patrol_enemy.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/enemies/chicken_chaser.gd" id="1_script"]
 [ext_resource type="SpriteFrames" path="res://resources/sprite_frames/enemy_chicken_frames.tres" id="2_frames"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_chicken"]
 radius = 22.0
 
 [node name="Chicken" type="Area2D"]
+z_index = 1
 script = ExtResource("1_script")
-move_speed = 95.0
-patrol_distance = 200.0
-move_animation = &"walk"
-idle_animation = &"walk"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -30)

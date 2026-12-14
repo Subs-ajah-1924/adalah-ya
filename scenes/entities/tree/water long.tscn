@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cl0dy4ck1hlp"]
+
+[ext_resource type="Texture2D" uid="uid://cuwtb4pho5yde" path="res://assets/sprites/tiles/level_1/03_Ground_and_Gaps/Water_Long_Anim/water_long_01.png" id="1_32fc8"]
+[ext_resource type="Texture2D" uid="uid://c18n5s3kpycb7" path="res://assets/sprites/tiles/level_1/03_Ground_and_Gaps/Water_Long_Anim/water_long_02.png" id="2_e1li1"]
+[ext_resource type="Texture2D" uid="uid://do2aex8307sy1" path="res://assets/sprites/tiles/level_1/03_Ground_and_Gaps/Water_Long_Anim/water_long_03.png" id="3_s6jw7"]
+[ext_resource type="Texture2D" uid="uid://lm87w6vabmo5" path="res://assets/sprites/tiles/level_1/03_Ground_and_Gaps/Water_Long_Anim/water_long_04.png" id="4_y5ii8"]
+[ext_resource type="Texture2D" uid="uid://bw67fxa6nhu4b" path="res://assets/sprites/tiles/level_1/03_Ground_and_Gaps/Water_Long_Anim/water_long_05.png" id="5_rmkr3"]
+[ext_resource type="Texture2D" uid="uid://26wqskn6cn37" path="res://assets/sprites/tiles/level_1/03_Ground_and_Gaps/Water_Long_Anim/water_long_06.png" id="6_th3dk"]
+[ext_resource type="Texture2D" uid="uid://dvjn1417mqi0c" path="res://assets/sprites/tiles/level_1/03_Ground_and_Gaps/Water_Long_Anim/water_long_07.png" id="7_8oi1k"]
+[ext_resource type="Texture2D" uid="uid://cjwdlkwrrukxt" path="res://assets/sprites/tiles/level_1/03_Ground_and_Gaps/Water_Long_Anim/water_long_08.png" id="8_ttxyt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s0qkp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_32fc8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_e1li1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_s6jw7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_y5ii8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_rmkr3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_th3dk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_8oi1k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ttxyt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Water" type="Node2D" unique_id=849371994]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1075123126]
+sprite_frames = SubResource("SpriteFrames_s0qkp")
+frame_progress = 0.75211006
