@@ -86,6 +86,8 @@ func play_death() -> void:
 
 func _on_body_entered(body: Node) -> void:
 	if body is PlayerYanto:
+		if not body.is_dead and not body.is_invulnerable:
+			AudioManager.play_sfx(&"ghost_attack", -1.5, 0.06)
 		hit_player.emit(body)
 		var knock_dir := signf(body.global_position.x - global_position.x)
 		body.take_damage(1, knock_dir)

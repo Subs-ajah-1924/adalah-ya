@@ -130,6 +130,7 @@ func start_chase() -> void:
 	state = State.CHASE
 	_alert_hop_timer = 0.22
 	anim.speed_scale = 1.9
+	AudioManager.play_sfx(&"chicken_alert", -1.0, 0.06)
 	chase_started.emit()
 
 

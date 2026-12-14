@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://b3pvf7nvx2ujg"]
+
+[ext_resource type="Texture2D" uid="uid://f2f5ajq6fvk3" path="res://assets/sprites/ui/00_Common/Panels/Wooden_Info_Panel.png" id="1_cwyul"]
+[ext_resource type="Texture2D" uid="uid://oo1rr41hif7b" path="res://assets/sprites/ui/00_Common/Panels/Gold_Title_Banner.png" id="2_pb3f2"]
+[ext_resource type="FontFile" uid="uid://dgs03ratab5h6" path="res://assets/fonts/Lilita_One/LilitaOne-Regular.ttf" id="3_1piph"]
+[ext_resource type="Texture2D" uid="uid://dgyhbsndnfjt2" path="res://assets/sprites/ui/01_Level1_HUD/Control_Jump.png" id="4_1rdo2"]
+[ext_resource type="Texture2D" uid="uid://c64shfx05pmuu" path="res://assets/sprites/ui/01_Level1_HUD/Control_Left.png" id="5_ffveg"]
+[ext_resource type="Texture2D" uid="uid://c2go0iha3kx7g" path="res://assets/sprites/ui/01_Level1_HUD/Control_Right.png" id="6_l5xtq"]
+[ext_resource type="Texture2D" uid="uid://bho11unbtah3" path="res://assets/sprites/ui/00_Common/Buttons/Pause_Button.png" id="7_8gehk"]
+[ext_resource type="Texture2D" uid="uid://bgc62jar8ssrj" path="res://assets/sprites/ui/00_Common/Buttons/Sound_Off_Button.png" id="8_hurvi"]
+[ext_resource type="Texture2D" uid="uid://dka1yjg5lsoph" path="res://assets/sprites/ui/00_Common/Buttons/Sound_On_Button.png" id="9_qen5b"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_s0qkp"]
+font = ExtResource("3_1piph")
+font_size = 40
+
+[node name="HowToPlay" type="Node2D" unique_id=1415939013]
+
+[node name="WoodenInfoPanel" type="Sprite2D" parent="." unique_id=2004383699]
+position = Vector2(559, 385)
+rotation = -0.01014165
+scale = Vector2(2.621468, 2.6214683)
+texture = ExtResource("1_cwyul")
+
+[node name="GoldTitleBanner" type="Sprite2D" parent="." unique_id=847299322]
+position = Vector2(551, 86.00001)
+scale = Vector2(1.3229167, 1.3229166)
+texture = ExtResource("2_pb3f2")
+
+[node name="Label" type="Label" parent="." unique_id=1231795535]
+offset_left = 465.0
+offset_top = 48.0
+offset_right = 642.0
+offset_bottom = 94.0
+text = "Cara Main"
+label_settings = SubResource("LabelSettings_s0qkp")
+
+[node name="ControlJump" type="Sprite2D" parent="." unique_id=1371812438]
+position = Vector2(288.5, 308.5)
+scale = Vector2(0.5178572, 0.5178572)
+texture = ExtResource("4_1rdo2")
+
+[node name="ControlLeft" type="Sprite2D" parent="." unique_id=1587258614]
+position = Vector2(288.99997, 403)
+scale = Vector2(0.52380955, 0.52380955)
+texture = ExtResource("5_ffveg")
+
+[node name="ControlRight" type="Sprite2D" parent="." unique_id=996768439]
+position = Vector2(290.00003, 497)
+scale = Vector2(0.5416667, 0.5416667)
+texture = ExtResource("6_l5xtq")
+
+[node name="PauseButton" type="Sprite2D" parent="." unique_id=1114042777]
+position = Vector2(288, 306)
+scale = Vector2(0.58132523, 0.58132523)
+texture = ExtResource("7_8gehk")
+
+[node name="SoundOffButton" type="Sprite2D" parent="." unique_id=1096072195]
+position = Vector2(647, 461)
+texture = ExtResource("8_hurvi")
+
+[node name="SoundOnButton" type="Sprite2D" parent="." unique_id=680205022]
+position = Vector2(725, 580)
+texture = ExtResource("9_qen5b")

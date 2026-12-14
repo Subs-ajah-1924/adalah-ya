@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://cjl2v3xputa6m"]
+
+[ext_resource type="Texture2D" uid="uid://f2f5ajq6fvk3" path="res://assets/sprites/ui/00_Common/Panels/Wooden_Info_Panel.png" id="1_jx6xv"]
+[ext_resource type="Texture2D" uid="uid://oo1rr41hif7b" path="res://assets/sprites/ui/00_Common/Panels/Gold_Title_Banner.png" id="2_aadvs"]
+[ext_resource type="FontFile" uid="uid://dgs03ratab5h6" path="res://assets/fonts/Lilita_One/LilitaOne-Regular.ttf" id="3_xxq2h"]
+[ext_resource type="Script" path="res://scripts/ui/curved_text.gd" id="4_curved_text"]
+[ext_resource type="Script" path="res://scripts/ui/item_popup.gd" id="5_item_popup"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_item_name"]
+font = ExtResource("3_xxq2h")
+font_size = 24
+font_color = Color(1, 0.976471, 0.901961, 1)
+outline_size = 6
+outline_color = Color(0.32, 0.14, 0.05, 1)
+
+[node name="ItemPopup" type="CanvasLayer" unique_id=795318233]
+layer = 20
+script = ExtResource("5_item_popup")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopCenter" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="PopupCard" type="Node2D" parent="Root/TopCenter"]
+position = Vector2(0, 114)
+scale = Vector2(0.72, 0.72)
+
+[node name="WoodenInfoPanel" type="Sprite2D" parent="Root/TopCenter/PopupCard" unique_id=337502972]
+position = Vector2(0, 62)
+scale = Vector2(0.63850415, 1)
+texture = ExtResource("1_jx6xv")
+
+[node name="ItemIcon" type="Sprite2D" parent="Root/TopCenter/PopupCard"]
+position = Vector2(0, 68)
+scale = Vector2(0.38, 0.38)
+
+[node name="GoldTitleBanner" type="Sprite2D" parent="Root/TopCenter/PopupCard" unique_id=1160385176]
+position = Vector2(-4, -80)
+texture = ExtResource("2_aadvs")
+
+[node name="TitleCurvedText" type="Node2D" parent="Root/TopCenter/PopupCard/GoldTitleBanner"]
+position = Vector2(0, -14)
+script = ExtResource("4_curved_text")
+text = "Item Didapatkan"
+font = ExtResource("3_xxq2h")
+font_size = 30
+arc_radius = 620.0
+letter_spacing = 1.0
+font_color = Color(1, 1, 1, 1)
+outline_color = Color(0.32, 0.14, 0.05, 1)
+outline_size = 6
+
+[node name="ItemNameLabel" type="Label" parent="Root/TopCenter/PopupCard"]
+offset_left = -200.0
+offset_top = 160.0
+offset_right = 200.0
+offset_bottom = 198.0
+text = ""
+label_settings = SubResource("LabelSettings_item_name")
+horizontal_alignment = 1
+vertical_alignment = 1

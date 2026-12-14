@@ -41,6 +41,7 @@ var _jump_buffer_timer: float = 0.0
 var _was_on_floor: bool = true
 var _is_landing: bool = false
 var _w_was_pressed: bool = false
+var _step_timer: float = 0.0
 
 
 func _ready() -> void:
@@ -92,16 +93,27 @@ func _physics_process(delta: float) -> void:
 		_coyote_timer = 0.0
 		_is_landing = false
 		anim.play(&"jump")
+		AudioManager.play_sfx(&"jump", -2.0, 0.06)
 
 	move_and_slide()
 
 	# Deteksi momen mendarat dari udara
 	var on_floor_now := is_on_floor()
 	if on_floor_now and not _was_on_floor and not is_hurt:
+		AudioManager.play_sfx(&"land", -3.0, 0.08)
 		if absf(velocity.x) <= 10.0 and anim.sprite_frames.has_animation(&"land"):
 			_is_landing = true
 			anim.play(&"land")
 	_was_on_floor = on_floor_now
+
+	# Suara langkah kaki ritmis saat berjalan di tanah
+	if on_floor_now and absf(velocity.x) > 30.0 and not is_hurt:
+		_step_timer -= delta
+		if _step_timer <= 0.0:
+			AudioManager.play_sfx(&"footstep_grass", -7.0, 0.12)
+			_step_timer = 0.40 if slow_timer > 0.0 else 0.27
+	else:
+		_step_timer = 0.06
 
 	_update_animation()
 
@@ -221,6 +233,7 @@ func take_damage(amount: int = 1, knockback_dir: float = 0.0) -> void:
 		_is_landing = false
 		anim.modulate.a = 1.0
 		anim.play(&"death")
+		AudioManager.play_sfx(&"death", 0.0, 0.0)
 		died.emit()
 		return
 
@@ -234,6 +247,7 @@ func take_damage(amount: int = 1, knockback_dir: float = 0.0) -> void:
 		velocity.x = signf(knockback_dir) * 180.0
 		velocity.y = -220.0
 	anim.play(&"hurt")
+	AudioManager.play_sfx(&"hurt", -1.0, 0.05)
 
 
 func respawn_at(target_position: Vector2) -> void:
@@ -244,3 +258,4 @@ func respawn_at(target_position: Vector2) -> void:
 		is_invulnerable = true
 		_invuln_timer = invulnerable_duration
 		_flash_accum = 0.0
+		AudioManager.play_sfx(&"respawn", -3.0, 0.04)

@@ -32,6 +32,7 @@ func _on_landing_detected(body: Node) -> void:
 
 
 func trigger_bounce() -> void:
+	AudioManager.play_sfx(&"tree_bounce", -3.0, 0.08)
 	if _bounce_tween and _bounce_tween.is_running():
 		_bounce_tween.kill()
 	_bounce_tween = create_tween()

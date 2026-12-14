@@ -30,6 +30,9 @@
 [ext_resource type="PackedScene" path="res://scenes/entities/enemies/jumping_fish.tscn" id="28_jumping_fish"]
 [ext_resource type="Script" uid="uid://bvxs2qu3tcets" path="res://scripts/objects/collectible_item.gd" id="29_collectible_script"]
 [ext_resource type="Script" uid="uid://dobdx3vplsiph" path="res://scripts/objects/water_puddle.gd" id="30_puddle_script"]
+[ext_resource type="Texture2D" uid="uid://cjyb4pbvan45d" path="res://assets/sprites/ui/01_Level1_HUD/Checkpoint_Flag.png" id="31_8h7s4"]
+[ext_resource type="Script" path="res://scripts/levels/level_1_controller.gd" id="32_lvl1_controller"]
+[ext_resource type="PackedScene" uid="uid://cjl2v3xputa6m" path="res://scenes/ui/popups/item.tscn" id="33_item_popup"]
 
 [sub_resource type="Gradient" id="Gradient_sky"]
 colors = PackedColorArray(0.45098, 0.772549, 0.960784, 1, 0.847059, 0.952941, 0.996078, 1)
@@ -102,6 +105,7 @@ size = Vector2(160, 220)
 size = Vector2(10400, 64)
 
 [node name="Lvl1" type="Node2D" unique_id=291304982]
+script = ExtResource("32_lvl1_controller")
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=1751628215]
 layer = -10
@@ -651,7 +655,7 @@ position = Vector2(3340, 320)
 position = Vector2(5080, 320)
 
 [node name="Respawn_Bridge2" type="Marker2D" parent="Zones" unique_id=147402614]
-position = Vector2(5850, 465)
+position = Vector2(5920, 447)
 
 [node name="PitFallZone" type="Area2D" parent="Zones" unique_id=2099004060]
 position = Vector2(4800, 760)
@@ -662,3 +666,20 @@ shape = SubResource("RectangleShape2D_pit")
 [node name="Yanto" parent="." unique_id=1761486507 instance=ExtResource("14_yanto")]
 position = Vector2(53, 496)
 camera_limit_right = 9560
+
+[node name="CheckpointFlag" type="Sprite2D" parent="." unique_id=1644127937]
+position = Vector2(5966, 454)
+scale = Vector2(0.52528244, 0.5252825)
+texture = ExtResource("31_8h7s4")
+
+[node name="CheckpointFlag2" type="Sprite2D" parent="." unique_id=1480517850]
+position = Vector2(3340.0002, 297)
+scale = Vector2(0.52528244, 0.5252825)
+texture = ExtResource("31_8h7s4")
+
+[node name="CheckpointFlag3" type="Sprite2D" parent="." unique_id=1080050410]
+position = Vector2(1775, 478)
+scale = Vector2(0.52528244, 0.5252825)
+texture = ExtResource("31_8h7s4")
+
+[node name="ItemPopup" parent="." instance=ExtResource("33_item_popup")]

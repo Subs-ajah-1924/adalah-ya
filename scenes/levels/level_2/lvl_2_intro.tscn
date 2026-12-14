@@ -1,0 +1,332 @@
+[gd_scene format=3 uid="uid://dlkhe02k1stw2"]
+
+[ext_resource type="Texture2D" uid="uid://bvanplukcj2a3" path="res://assets/sprites/tiles/level_1/03_Ground_and_Gaps/Ground_Seamless.png" id="1_4xd81"]
+[ext_resource type="Texture2D" uid="uid://dkk32vq737q8l" path="res://assets/sprites/interactables/level_1_finish_gate/Gerbang_Kampus_Uninu.png" id="2_gate"]
+[ext_resource type="Texture2D" uid="uid://cf08wny8hehdh" path="res://assets/sprites/tiles/level_1/04_Environment_Props/Prop_Flower_Bush.png" id="3_bush"]
+[ext_resource type="PackedScene" uid="uid://pampni5147v8" path="res://scenes/entities/tree/tree.tscn" id="4_tree"]
+[ext_resource type="PackedScene" path="res://scenes/entities/player/yanto.tscn" id="5_yanto"]
+[ext_resource type="Texture2D" uid="uid://buxn2ri310ld0" path="res://assets/sprites/tiles/level_2/08_Props_Gameplay/Lampu_Jalan.png" id="6_lamp"]
+[ext_resource type="Texture2D" uid="uid://dsri047swfq7b" path="res://assets/sprites/tiles/level_2/06_Environment_Props/Pohon_Kering.png" id="7_dead_tree"]
+[ext_resource type="Texture2D" uid="uid://cxehhs1hpbvvc" path="res://assets/sprites/tiles/level_2/06_Environment_Props/Rumput_Hantu_01.png" id="8_ghost_grass"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/level_2_fog/Kabut_Swirl_Cloud.png" id="9_fog_cloud"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/level_2_fog/Kabut_Vortex_Ring.png" id="10_fog_vortex"]
+[ext_resource type="FontFile" uid="uid://dgs03ratab5h6" path="res://assets/fonts/Lilita_One/LilitaOne-Regular.ttf" id="11_font"]
+[ext_resource type="Script" path="res://scripts/levels/level_2_intro.gd" id="12_intro_script"]
+
+[sub_resource type="Gradient" id="Gradient_dusk"]
+offsets = PackedFloat32Array(0, 0.52, 1)
+colors = PackedColorArray(0.113725, 0.0901961, 0.219608, 1, 0.301961, 0.172549, 0.321569, 1, 0.745098, 0.423529, 0.329412, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dusk"]
+gradient = SubResource("Gradient_dusk")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(2764, 116)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(32, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
+size = Vector2(64, 420)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_narration"]
+bg_color = Color(0.0901961, 0.0509804, 0.168627, 0.84)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.690196, 0.494118, 0.901961, 0.75)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="LabelSettings" id="LabelSettings_narration"]
+font = ExtResource("11_font")
+font_size = 22
+font_color = Color(0.980392, 0.956863, 1, 1)
+outline_size = 5
+outline_color = Color(0.12, 0.05, 0.2, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_transition"]
+font = ExtResource("11_font")
+font_size = 30
+font_color = Color(0.92549, 0.835294, 1, 1)
+outline_size = 6
+outline_color = Color(0.14, 0.04, 0.25, 1)
+
+[node name="Lvl2Intro" type="Node2D" unique_id=147735924]
+script = ExtResource("12_intro_script")
+
+[node name="WorldTint" type="CanvasModulate" parent="."]
+color = Color(0.84, 0.74, 0.78, 1)
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="SkyGradient" type="TextureRect" parent="Background"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_dusk")
+
+[node name="DarkSkyOverlay" type="ColorRect" parent="Background"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0666667, 0.0313726, 0.12549, 1)
+
+[node name="Decorations" type="Node2D" parent="."]
+z_index = -1
+
+[node name="GerbangKampus" type="Sprite2D" parent="Decorations"]
+position = Vector2(310, 355)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_gate")
+
+[node name="Bush_01" type="Sprite2D" parent="Decorations"]
+position = Vector2(126, 488)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_bush")
+
+[node name="Bush_02" type="Sprite2D" parent="Decorations"]
+position = Vector2(564, 488)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("3_bush")
+
+[node name="Bush_03" type="Sprite2D" parent="Decorations"]
+position = Vector2(930, 490)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("3_bush")
+
+[node name="Tree_01" parent="Decorations" instance=ExtResource("4_tree")]
+position = Vector2(618, 305)
+
+[node name="LampuJalan_01" type="Sprite2D" parent="Decorations"]
+position = Vector2(1176, 386)
+scale = Vector2(1.9, 1.9)
+texture = ExtResource("6_lamp")
+
+[node name="PohonKering_01" type="Sprite2D" parent="Decorations"]
+position = Vector2(1650, 384)
+scale = Vector2(2.2, 2.2)
+texture = ExtResource("7_dead_tree")
+
+[node name="PohonKering_02" type="Sprite2D" parent="Decorations"]
+position = Vector2(2110, 376)
+scale = Vector2(2.35, 2.35)
+texture = ExtResource("7_dead_tree")
+flip_h = true
+
+[node name="RumputHantu_01" type="Sprite2D" parent="Decorations"]
+position = Vector2(1430, 490)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("8_ghost_grass")
+
+[node name="RumputHantu_02" type="Sprite2D" parent="Decorations"]
+position = Vector2(1825, 490)
+scale = Vector2(1.35, 1.35)
+texture = ExtResource("8_ghost_grass")
+flip_h = true
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="Ground" type="StaticBody2D" parent="Terrain"]
+
+[node name="GroundSeamless2" type="Sprite2D" parent="Terrain/Ground" unique_id=1540133873]
+position = Vector2(462, 562.5)
+texture = ExtResource("1_4xd81")
+
+[node name="GroundSeamless" type="Sprite2D" parent="Terrain/Ground" unique_id=2052801028]
+position = Vector2(1382, 562.5)
+texture = ExtResource("1_4xd81")
+
+[node name="GroundSeamless3" type="Sprite2D" parent="Terrain/Ground" unique_id=612990010]
+position = Vector2(2302, 563)
+texture = ExtResource("1_4xd81")
+
+[node name="FloorCollision" type="CollisionShape2D" parent="Terrain/Ground"]
+position = Vector2(1382, 582)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="WorldBoundLeft" type="StaticBody2D" parent="Terrain"]
+position = Vector2(-16, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/WorldBoundLeft"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="WorldBoundRight" type="StaticBody2D" parent="Terrain"]
+position = Vector2(2740, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/WorldBoundRight"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Yanto" parent="." instance=ExtResource("5_yanto")]
+position = Vector2(310, 488)
+camera_limit_right = 2720
+
+[node name="FogWorld" type="Node2D" parent="."]
+z_index = 5
+
+[node name="AmbientClouds" type="Node2D" parent="FogWorld"]
+
+[node name="Cloud_01" type="Sprite2D" parent="FogWorld/AmbientClouds"]
+modulate = Color(1, 1, 1, 0.72)
+position = Vector2(1740, 440)
+scale = Vector2(1.35, 1.25)
+texture = ExtResource("9_fog_cloud")
+
+[node name="Cloud_02" type="Sprite2D" parent="FogWorld/AmbientClouds"]
+modulate = Color(1, 1, 1, 0.82)
+position = Vector2(1980, 365)
+scale = Vector2(1.65, 1.5)
+texture = ExtResource("9_fog_cloud")
+flip_h = true
+
+[node name="Cloud_03" type="Sprite2D" parent="FogWorld/AmbientClouds"]
+modulate = Color(1, 1, 1, 0.88)
+position = Vector2(2240, 430)
+scale = Vector2(1.85, 1.6)
+texture = ExtResource("9_fog_cloud")
+
+[node name="Cloud_04" type="Sprite2D" parent="FogWorld/AmbientClouds"]
+modulate = Color(1, 1, 1, 0.6)
+position = Vector2(1540, 475)
+scale = Vector2(0.95, 0.85)
+texture = ExtResource("9_fog_cloud")
+
+[node name="KidnapVortex" type="Sprite2D" parent="FogWorld"]
+visible = false
+z_index = 6
+position = Vector2(1480, 460)
+texture = ExtResource("10_fog_vortex")
+
+[node name="FogSurgeLeft" type="Sprite2D" parent="FogWorld"]
+visible = false
+z_index = 7
+position = Vector2(1020, 440)
+scale = Vector2(2.3, 2.2)
+texture = ExtResource("9_fog_cloud")
+
+[node name="FogSurgeRight" type="Sprite2D" parent="FogWorld"]
+visible = false
+z_index = 7
+position = Vector2(1940, 440)
+scale = Vector2(2.3, 2.2)
+texture = ExtResource("9_fog_cloud")
+flip_h = true
+
+[node name="Triggers" type="Node2D" parent="."]
+
+[node name="TriggerFogWarning" type="Area2D" parent="Triggers"]
+position = Vector2(980, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerFogWarning"]
+shape = SubResource("RectangleShape2D_trigger")
+
+[node name="TriggerFogKidnap" type="Area2D" parent="Triggers"]
+position = Vector2(1480, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerFogKidnap"]
+shape = SubResource("RectangleShape2D_trigger")
+
+[node name="StoryUI" type="CanvasLayer" parent="."]
+layer = 25
+
+[node name="NarrationPanel" type="PanelContainer" parent="StoryUI"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -360.0
+offset_top = 86.0
+offset_right = 360.0
+offset_bottom = 148.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_narration")
+
+[node name="Margin" type="MarginContainer" parent="StoryUI/NarrationPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="NarrationLabel" type="Label" parent="StoryUI/NarrationPanel/Margin"]
+layout_mode = 2
+text = "Kuliah sudah selesai... Hari mulai gelap, lebih baik segera pulang."
+label_settings = SubResource("LabelSettings_narration")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TransitionFogUI" type="CanvasLayer" parent="."]
+layer = 30
+
+[node name="ScreenFogA" type="TextureRect" parent="TransitionFogUI"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -120.0
+offset_right = 180.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_fog_cloud")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ScreenFogB" type="TextureRect" parent="TransitionFogUI"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -80.0
+offset_right = 120.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("10_fog_vortex")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="FadeRect" type="ColorRect" parent="TransitionFogUI"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0666667, 0.027451, 0.133333, 1)
+
+[node name="CenterText" type="Label" parent="TransitionFogUI"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -420.0
+offset_top = -40.0
+offset_right = 420.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "Yanto terseret oleh kabut misterius menuju Dunia Hantu..."
+label_settings = SubResource("LabelSettings_transition")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

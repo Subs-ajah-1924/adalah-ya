@@ -47,6 +47,7 @@ func _process(delta: float) -> void:
 			_timer = 0.0
 			_in_pause = false
 			visible = true
+			AudioManager.play_sfx_at(&"fish_leap", global_position, -4.0, 0.10)
 		return
 
 	var t := clampf(_timer / maxf(0.1, jump_duration), 0.0, 1.0)
@@ -70,6 +71,7 @@ func _process(delta: float) -> void:
 		_in_pause = true
 		global_position = _origin
 		_play_anim(&"swim")
+		AudioManager.play_sfx_at(&"water_splash", global_position, -7.0, 0.10)
 
 
 func _play_anim(anim_name: StringName) -> void:

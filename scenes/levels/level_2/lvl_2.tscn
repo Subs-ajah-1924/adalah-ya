@@ -1,0 +1,812 @@
+[gd_scene format=3 uid="uid://le4mjgjr2o1b"]
+
+[ext_resource type="Script" uid="uid://cbm7o3yhmcmcb" path="res://scripts/levels/level_2_controller.gd" id="1_lvl2_ctrl"]
+[ext_resource type="Texture2D" uid="uid://dn43enon3ibxm" path="res://assets/sprites/tiles/level_2/00_Background/Background_Dunia_Hantu_Panorama.png" id="2_bg_panorama"]
+[ext_resource type="Texture2D" uid="uid://dt8cs2nqsxtdt" path="res://assets/sprites/tiles/level_2/01_Terrain_Tiles/Terrain_Datar_Pendek.png" id="3_datar_pendek"]
+[ext_resource type="Texture2D" uid="uid://xvr08iqjhpew" path="res://assets/sprites/tiles/level_2/01_Terrain_Tiles/Terrain_Datar_Panjang.png" id="4_datar_panjang"]
+[ext_resource type="Texture2D" uid="uid://j5kejl82wl43" path="res://assets/sprites/tiles/level_2/01_Terrain_Tiles/Terrain_Datar_Cap_Left.png" id="5_cap_left"]
+[ext_resource type="Texture2D" uid="uid://ctdnjke5bnrx7" path="res://assets/sprites/tiles/level_2/01_Terrain_Tiles/Terrain_Datar_Cap_Right.png" id="6_cap_right"]
+[ext_resource type="Texture2D" uid="uid://cnfx6ejijkhph" path="res://assets/sprites/tiles/level_2/01_Terrain_Tiles/Terrain_Tanjakan.png" id="7_tanjakan"]
+[ext_resource type="Texture2D" uid="uid://l8lfcild1xq4" path="res://assets/sprites/tiles/level_2/01_Terrain_Tiles/Terrain_Turunan.png" id="8_turunan"]
+[ext_resource type="Texture2D" uid="uid://binv5kg0ywfla" path="res://assets/sprites/tiles/level_2/02_Platforms/Platform_Melayang_Pendek.png" id="9_plat_pendek"]
+[ext_resource type="Texture2D" uid="uid://nanc7bihym4w" path="res://assets/sprites/tiles/level_2/02_Platforms/Platform_Melayang_Panjang.png" id="10_plat_panjang"]
+[ext_resource type="Texture2D" uid="uid://olv8nrda4pmi" path="res://assets/sprites/tiles/level_2/02_Platforms/Platform_Kayu.png" id="11_plat_kayu"]
+[ext_resource type="Texture2D" uid="uid://bflec1f8ybcm4" path="res://assets/sprites/tiles/level_2/03_Stone_Tiles/Tile_Batu_Gelap.png" id="12_batu_gelap"]
+[ext_resource type="Texture2D" uid="uid://blk8rhdf30082" path="res://assets/sprites/tiles/level_2/04_Hazards_Ruins/Akar_Berduri.png" id="13_akar_duri"]
+[ext_resource type="Texture2D" uid="uid://b8ehcicc0eoi0" path="res://assets/sprites/tiles/level_2/04_Hazards_Ruins/Pilar_Runtuh_Berlumut.png" id="14_pilar_lumut"]
+[ext_resource type="Texture2D" uid="uid://cm7wegb1jf2sl" path="res://assets/sprites/tiles/level_2/04_Hazards_Ruins/Tumpukan_Reruntuhan.png" id="15_reruntuhan"]
+[ext_resource type="Texture2D" uid="uid://dsri047swfq7b" path="res://assets/sprites/tiles/level_2/06_Environment_Props/Pohon_Kering.png" id="16_pohon_kering"]
+[ext_resource type="Texture2D" uid="uid://b7g0e8n0thu78" path="res://assets/sprites/tiles/level_2/06_Environment_Props/Pohon_Berdaun_Ungu.png" id="17_pohon_ungu"]
+[ext_resource type="Texture2D" uid="uid://dd75gcdjpddcd" path="res://assets/sprites/tiles/level_2/06_Environment_Props/Jamur_Bercahaya_01.png" id="19_jamur_1"]
+[ext_resource type="Texture2D" uid="uid://drml16v17u0a2" path="res://assets/sprites/tiles/level_2/06_Environment_Props/Jamur_Bercahaya_02.png" id="20_jamur_2"]
+[ext_resource type="Texture2D" uid="uid://n50n0a44pocx" path="res://assets/sprites/tiles/level_2/06_Environment_Props/Batu_Berlumut.png" id="21_batu_lumut"]
+[ext_resource type="Texture2D" uid="uid://bwtpsf1hok7jo" path="res://assets/sprites/tiles/level_2/06_Environment_Props/Batu_Besar.png" id="22_batu_besar"]
+[ext_resource type="Texture2D" uid="uid://d0q4v5n8tmrde" path="res://assets/sprites/tiles/level_2/06_Environment_Props/Semak_Ungu_01.png" id="23_semak_ungu"]
+[ext_resource type="Texture2D" uid="uid://dmdhejvumqcju" path="res://assets/sprites/tiles/level_2/07_Cemetery_Ruins/Gerbang_Makam.png" id="24_gerbang_makam"]
+[ext_resource type="Texture2D" uid="uid://br7vpstddymy6" path="res://assets/sprites/tiles/level_2/07_Cemetery_Ruins/Pagar_Makam.png" id="25_pagar_makam"]
+[ext_resource type="Texture2D" uid="uid://cnd6u0rebkfno" path="res://assets/sprites/tiles/level_2/07_Cemetery_Ruins/Batu_Nisan_A.png" id="26_nisan_a"]
+[ext_resource type="Texture2D" uid="uid://cawikve7n5t4p" path="res://assets/sprites/tiles/level_2/07_Cemetery_Ruins/Batu_Nisan_RIP.png" id="27_nisan_rip"]
+[ext_resource type="Texture2D" uid="uid://dsguu750wuvuy" path="res://assets/sprites/tiles/level_2/07_Cemetery_Ruins/Peti_Mati.png" id="28_peti_mati"]
+[ext_resource type="Texture2D" uid="uid://bgu4enwwxeuse" path="res://assets/sprites/tiles/level_2/07_Cemetery_Ruins/Lengkung_Reruntuhan.png" id="29_lengkung"]
+[ext_resource type="Texture2D" uid="uid://ce36oou0jcvmg" path="res://assets/sprites/tiles/level_2/07_Cemetery_Ruins/Pilar_Reruntuhan.png" id="30_pilar"]
+[ext_resource type="Texture2D" uid="uid://o4he3vlu3uvm" path="res://assets/sprites/tiles/level_2/08_Props_Gameplay/Lentera_Gantung.png" id="31_lentera"]
+[ext_resource type="Texture2D" uid="uid://buxn2ri310ld0" path="res://assets/sprites/tiles/level_2/08_Props_Gameplay/Lampu_Jalan.png" id="32_lampu_jalan"]
+[ext_resource type="Texture2D" uid="uid://cocgp1xgdjb4b" path="res://assets/sprites/tiles/level_2/08_Props_Gameplay/Api_Roh_Varian_01.png" id="33_api_roh"]
+[ext_resource type="Texture2D" uid="uid://v67jjcycbrv8" path="res://assets/sprites/effects/level_2_fog/Kabut_Swirl_Cloud.png" id="34_fog_cloud"]
+[ext_resource type="Script" uid="uid://bnjt5v346akc2" path="res://scripts/objects/spike_hazard.gd" id="35_spike_script"]
+[ext_resource type="PackedScene" path="res://scenes/entities/player/yanto.tscn" id="36_yanto"]
+[ext_resource type="PackedScene" path="res://scenes/entities/enemies/tuyul.tscn" id="37_tuyul"]
+[ext_resource type="PackedScene" path="res://scenes/entities/enemies/kuntilanak.tscn" id="38_kuntilanak"]
+[ext_resource type="PackedScene" path="res://scenes/entities/enemies/pocong.tscn" id="39_pocong"]
+[ext_resource type="PackedScene" path="res://scenes/entities/enemies/hantu_api.tscn" id="40_hantu_api"]
+[ext_resource type="PackedScene" path="res://scenes/objects/obstacles/grave_hands.tscn" id="41_grave_hands"]
+[ext_resource type="PackedScene" path="res://scenes/objects/obstacles/skull_spikes.tscn" id="42_skull_spikes"]
+[ext_resource type="PackedScene" path="res://scenes/objects/collectibles/spirit_item.tscn" id="43_spirit_item"]
+[ext_resource type="PackedScene" path="res://scenes/objects/interactables/portal_level_2.tscn" id="44_portal"]
+[ext_resource type="PackedScene" uid="uid://cjl2v3xputa6m" path="res://scenes/ui/popups/item.tscn" id="45_item_popup"]
+[ext_resource type="FontFile" uid="uid://dgs03ratab5h6" path="res://assets/fonts/Lilita_One/LilitaOne-Regular.ttf" id="46_font"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat_pendek"]
+size = Vector2(188, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat_panjang"]
+size = Vector2(352, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat_kayu"]
+size = Vector2(262, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat_kayu_sm"]
+size = Vector2(236, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_zone3_floor"]
+size = Vector2(2672, 124)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_zone4_altar"]
+size = Vector2(880, 148)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(32, 820)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock_small"]
+size = Vector2(90, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock_big"]
+size = Vector2(118, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_akar_duri"]
+size = Vector2(154, 42)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pit"]
+size = Vector2(10200, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cemetery_trigger"]
+size = Vector2(64, 480)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_status"]
+bg_color = Color(0.0862745, 0.0431373, 0.160784, 0.86)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.713726, 0.486275, 0.945098, 0.85)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="LabelSettings" id="LabelSettings_status"]
+font = ExtResource("46_font")
+font_size = 21
+font_color = Color(0.968627, 0.937255, 1, 1)
+outline_size = 5
+outline_color = Color(0.12, 0.04, 0.22, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ending_title"]
+font = ExtResource("46_font")
+font_size = 54
+font_color = Color(1, 0.894118, 0.454902, 1)
+outline_size = 10
+outline_color = Color(0.18, 0.06, 0.3, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ending_body"]
+font = ExtResource("46_font")
+font_size = 24
+font_color = Color(0.96, 0.94, 1, 1)
+outline_size = 5
+outline_color = Color(0.12, 0.04, 0.22, 1)
+
+[node name="Lvl2" type="Node2D" unique_id=1406873010]
+script = ExtResource("1_lvl2_ctrl")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=48104648]
+layer = -10
+
+[node name="BackdropColor" type="ParallaxLayer" parent="ParallaxBackground" unique_id=236280011]
+motion_scale = Vector2(0, 0)
+
+[node name="DarkFill" type="ColorRect" parent="ParallaxBackground/BackdropColor" unique_id=302089833]
+offset_left = -200.0
+offset_top = -300.0
+offset_right = 1800.0
+offset_bottom = 900.0
+color = Color(0.0666667, 0.0313726, 0.129412, 1)
+
+[node name="HauntedPanorama" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1985788207]
+motion_scale = Vector2(0.22, 0.05)
+motion_mirroring = Vector2(2172, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/HauntedPanorama" unique_id=872195164]
+position = Vector2(0, -64)
+texture = ExtResource("2_bg_panorama")
+centered = false
+
+[node name="Decorations" type="Node2D" parent="." unique_id=385424960]
+z_index = -1
+
+[node name="Zone1_Forest" type="Node2D" parent="Decorations" unique_id=1227250998]
+
+[node name="Lentera_01" type="Sprite2D" parent="Decorations/Zone1_Forest" unique_id=1176418240]
+position = Vector2(368, 467.99997)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("31_lentera")
+
+[node name="Jamur_01" type="Sprite2D" parent="Decorations/Zone1_Forest" unique_id=2080185036]
+position = Vector2(442, 499)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("19_jamur_1")
+
+[node name="Semak_01" type="Sprite2D" parent="Decorations/Zone1_Forest" unique_id=366631959]
+position = Vector2(692, 502)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("23_semak_ungu")
+
+[node name="PohonUngu_01" type="Sprite2D" parent="Decorations/Zone1_Forest" unique_id=145334597]
+position = Vector2(860, 396)
+scale = Vector2(2.35, 2.35)
+texture = ExtResource("17_pohon_ungu")
+
+[node name="Lentera_02" type="Sprite2D" parent="Decorations/Zone1_Forest" unique_id=2139231726]
+position = Vector2(950, 475)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("31_lentera")
+
+[node name="Jamur_02" type="Sprite2D" parent="Decorations/Zone1_Forest" unique_id=1194923110]
+position = Vector2(1176, 500)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("20_jamur_2")
+
+[node name="PohonKering_01" type="Sprite2D" parent="Decorations/Zone1_Forest" unique_id=549455968]
+position = Vector2(1476, 386)
+scale = Vector2(2.35, 2.35)
+texture = ExtResource("16_pohon_kering")
+
+[node name="PohonKering_02" type="Sprite2D" parent="Decorations/Zone1_Forest" unique_id=1097232216]
+position = Vector2(259.99997, 378)
+scale = Vector2(2.35, 2.35)
+texture = ExtResource("16_pohon_kering")
+
+[node name="PohonUngu_Hill" type="Sprite2D" parent="Decorations/Zone1_Forest" unique_id=890971771]
+position = Vector2(1978, 342)
+scale = Vector2(2.15, 2.15)
+texture = ExtResource("17_pohon_ungu")
+flip_h = true
+
+[node name="Jamur_Hill" type="Sprite2D" parent="Decorations/Zone1_Forest" unique_id=1610472889]
+position = Vector2(1896, 440)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("19_jamur_1")
+
+[node name="LampuJalan_Zone1End" type="Sprite2D" parent="Decorations/Zone1_Forest" unique_id=1131491839]
+position = Vector2(2491, 441)
+scale = Vector2(1.65, 1.65)
+texture = ExtResource("32_lampu_jalan")
+
+[node name="Zone2_Ruins" type="Node2D" parent="Decorations" unique_id=562129455]
+
+[node name="PilarLumut_01" type="Sprite2D" parent="Decorations/Zone2_Ruins" unique_id=669861575]
+position = Vector2(3256, 366)
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("14_pilar_lumut")
+
+[node name="TumpukanReruntuhan_01" type="Sprite2D" parent="Decorations/Zone2_Ruins" unique_id=1803834565]
+position = Vector2(3484, 414)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("15_reruntuhan")
+
+[node name="Lengkung_Ruins" type="Sprite2D" parent="Decorations/Zone2_Ruins" unique_id=320902747]
+position = Vector2(4420, 368)
+scale = Vector2(1.45, 1.45)
+texture = ExtResource("29_lengkung")
+
+[node name="PilarLumut_02" type="Sprite2D" parent="Decorations/Zone2_Ruins" unique_id=1963663788]
+position = Vector2(4670, 372)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("14_pilar_lumut")
+flip_h = true
+
+[node name="Zone3_Cemetery" type="Node2D" parent="Decorations" unique_id=17257559]
+
+[node name="GerbangMakam" type="Sprite2D" parent="Decorations/Zone3_Cemetery" unique_id=800703434]
+position = Vector2(5410, 424)
+scale = Vector2(2.05, 2.05)
+texture = ExtResource("24_gerbang_makam")
+
+[node name="Pagar_01" type="Sprite2D" parent="Decorations/Zone3_Cemetery" unique_id=849438058]
+position = Vector2(5638, 464)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("25_pagar_makam")
+
+[node name="Pagar_02" type="Sprite2D" parent="Decorations/Zone3_Cemetery" unique_id=1046871352]
+position = Vector2(5824, 464)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("25_pagar_makam")
+
+[node name="BatuNisan_01" type="Sprite2D" parent="Decorations/Zone3_Cemetery" unique_id=1230254183]
+position = Vector2(5976, 472)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("26_nisan_a")
+
+[node name="PohonKering_02" type="Sprite2D" parent="Decorations/Zone3_Cemetery" unique_id=1263747056]
+position = Vector2(6140, 386)
+scale = Vector2(2.35, 2.35)
+texture = ExtResource("16_pohon_kering")
+
+[node name="Pagar_03" type="Sprite2D" parent="Decorations/Zone3_Cemetery" unique_id=117965148]
+position = Vector2(6338, 464)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("25_pagar_makam")
+
+[node name="BatuNisanRIP_01" type="Sprite2D" parent="Decorations/Zone3_Cemetery" unique_id=40125576]
+position = Vector2(6474, 476)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("27_nisan_rip")
+
+[node name="PetiMati_01" type="Sprite2D" parent="Decorations/Zone3_Cemetery" unique_id=775700652]
+position = Vector2(6695, 480)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("28_peti_mati")
+
+[node name="LampuJalan_Cemetery" type="Sprite2D" parent="Decorations/Zone3_Cemetery" unique_id=1399760317]
+position = Vector2(6816, 412)
+scale = Vector2(1.65, 1.65)
+texture = ExtResource("32_lampu_jalan")
+
+[node name="Pagar_04" type="Sprite2D" parent="Decorations/Zone3_Cemetery" unique_id=1991157381]
+position = Vector2(7024, 464)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("25_pagar_makam")
+
+[node name="BatuNisan_02" type="Sprite2D" parent="Decorations/Zone3_Cemetery" unique_id=1833402104]
+position = Vector2(7140, 472)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("26_nisan_a")
+flip_h = true
+
+[node name="PohonKering_03" type="Sprite2D" parent="Decorations/Zone3_Cemetery" unique_id=1154509625]
+position = Vector2(7690, 386)
+scale = Vector2(2.3, 2.3)
+texture = ExtResource("16_pohon_kering")
+flip_h = true
+
+[node name="ApiRoh_01" type="Sprite2D" parent="Decorations/Zone3_Cemetery" unique_id=295614758]
+position = Vector2(5490, 480)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("33_api_roh")
+
+[node name="ApiRoh_02" type="Sprite2D" parent="Decorations/Zone3_Cemetery" unique_id=773121851]
+position = Vector2(7792, 482)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("33_api_roh")
+
+[node name="Zone4_PortalAltar" type="Node2D" parent="Decorations" unique_id=715391938]
+
+[node name="PilarAltar_Left" type="Sprite2D" parent="Decorations/Zone4_PortalAltar" unique_id=2096724787]
+position = Vector2(8220, 396)
+scale = Vector2(1.65, 1.65)
+texture = ExtResource("30_pilar")
+
+[node name="LengkungAltar" type="Sprite2D" parent="Decorations/Zone4_PortalAltar" unique_id=156056025]
+position = Vector2(8560, 366)
+scale = Vector2(2.25, 2.25)
+texture = ExtResource("29_lengkung")
+
+[node name="PilarAltar_Right" type="Sprite2D" parent="Decorations/Zone4_PortalAltar" unique_id=1557976638]
+position = Vector2(8788, 396)
+scale = Vector2(1.65, 1.65)
+texture = ExtResource("30_pilar")
+flip_h = true
+
+[node name="ApiRoh_Altar1" type="Sprite2D" parent="Decorations/Zone4_PortalAltar" unique_id=966342822]
+position = Vector2(8344, 444)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("33_api_roh")
+
+[node name="ApiRoh_Altar2" type="Sprite2D" parent="Decorations/Zone4_PortalAltar" unique_id=207948387]
+position = Vector2(8730, 444)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("33_api_roh")
+
+[node name="Terrain" type="Node2D" parent="." unique_id=1873730163]
+
+[node name="Zone1_Ground" type="StaticBody2D" parent="Terrain" unique_id=2081847205]
+
+[node name="HillUnderfill_1" type="Sprite2D" parent="Terrain/Zone1_Ground" unique_id=609625876]
+z_index = -1
+position = Vector2(1840, 588)
+scale = Vector2(1.05, 0.72)
+texture = ExtResource("12_batu_gelap")
+
+[node name="HillUnderfill_2" type="Sprite2D" parent="Terrain/Zone1_Ground" unique_id=1560024124]
+z_index = -1
+position = Vector2(2110, 588)
+scale = Vector2(1.05, 0.72)
+texture = ExtResource("12_batu_gelap")
+
+[node name="HillUnderfill_3" type="Sprite2D" parent="Terrain/Zone1_Ground" unique_id=66580246]
+z_index = -1
+position = Vector2(2242, 653)
+scale = Vector2(1.05, 0.72)
+texture = ExtResource("12_batu_gelap")
+
+[node name="CapLeft_1" type="Sprite2D" parent="Terrain/Zone1_Ground" unique_id=1168201848]
+position = Vector2(28, 564)
+texture = ExtResource("5_cap_left")
+
+[node name="DatarPanjang_1A" type="Sprite2D" parent="Terrain/Zone1_Ground" unique_id=331408306]
+position = Vector2(440, 564)
+texture = ExtResource("4_datar_panjang")
+
+[node name="DatarPanjang_1B" type="Sprite2D" parent="Terrain/Zone1_Ground" unique_id=1055316922]
+position = Vector2(1208, 564)
+texture = ExtResource("4_datar_panjang")
+
+[node name="SlopeUp_1" type="Sprite2D" parent="Terrain/Zone1_Ground" unique_id=106701140]
+position = Vector2(1720, 532)
+texture = ExtResource("7_tanjakan")
+
+[node name="HillTop_1" type="Sprite2D" parent="Terrain/Zone1_Ground" unique_id=1194023586]
+position = Vector2(1978, 500)
+texture = ExtResource("3_datar_pendek")
+
+[node name="SlopeDown_1" type="Sprite2D" parent="Terrain/Zone1_Ground" unique_id=299428134]
+position = Vector2(2240, 536)
+texture = ExtResource("8_turunan")
+
+[node name="DatarPendek_1C" type="Sprite2D" parent="Terrain/Zone1_Ground" unique_id=728254658]
+position = Vector2(2503, 599)
+texture = ExtResource("3_datar_pendek")
+
+[node name="CapRight_1" type="Sprite2D" parent="Terrain/Zone1_Ground" unique_id=1335161654]
+position = Vector2(2658, 599)
+texture = ExtResource("6_cap_right")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Terrain/Zone1_Ground" unique_id=694714242]
+position = Vector2(-3, 7)
+polygon = PackedVector2Array(0, 528, 1604, 533, 1821, 463, 2108, 459, 2381, 553, 2684, 560, 2684, 650, 0, 650)
+
+[node name="Zone2_Platforms" type="Node2D" parent="Terrain" unique_id=696856889]
+
+[node name="Platform_Floating_01" type="StaticBody2D" parent="Terrain/Zone2_Platforms" unique_id=831253856]
+position = Vector2(2930, 515)
+
+[node name="Sprite2D" type="Sprite2D" parent="Terrain/Zone2_Platforms/Platform_Floating_01" unique_id=1983904546]
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("9_plat_pendek")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Zone2_Platforms/Platform_Floating_01" unique_id=1128161503]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_plat_pendek")
+
+[node name="Platform_Floating_02" type="StaticBody2D" parent="Terrain/Zone2_Platforms" unique_id=2018245903]
+position = Vector2(3370, 470)
+
+[node name="Sprite2D" type="Sprite2D" parent="Terrain/Zone2_Platforms/Platform_Floating_02" unique_id=1373813806]
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("10_plat_panjang")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Zone2_Platforms/Platform_Floating_02" unique_id=949984170]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_plat_panjang")
+
+[node name="Platform_Kayu_01" type="StaticBody2D" parent="Terrain/Zone2_Platforms" unique_id=1395894136]
+position = Vector2(3830, 430)
+
+[node name="Sprite2D" type="Sprite2D" parent="Terrain/Zone2_Platforms/Platform_Kayu_01" unique_id=736270295]
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("11_plat_kayu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Zone2_Platforms/Platform_Kayu_01" unique_id=104570813]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_plat_kayu")
+one_way_collision = true
+
+[node name="Platform_Floating_Mid" type="StaticBody2D" parent="Terrain/Zone2_Platforms" unique_id=608206863]
+position = Vector2(4170, 502)
+
+[node name="Sprite2D" type="Sprite2D" parent="Terrain/Zone2_Platforms/Platform_Floating_Mid" unique_id=1410452323]
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("9_plat_pendek")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Zone2_Platforms/Platform_Floating_Mid" unique_id=1475999556]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_plat_pendek")
+
+[node name="Platform_Kayu_High" type="StaticBody2D" parent="Terrain/Zone2_Platforms" unique_id=546800859]
+position = Vector2(4190, 345)
+
+[node name="Sprite2D" type="Sprite2D" parent="Terrain/Zone2_Platforms/Platform_Kayu_High" unique_id=246840221]
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("11_plat_kayu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Zone2_Platforms/Platform_Kayu_High" unique_id=153120514]
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_plat_kayu_sm")
+one_way_collision = true
+
+[node name="Platform_Floating_03" type="StaticBody2D" parent="Terrain/Zone2_Platforms" unique_id=1055552490]
+position = Vector2(4540, 475)
+
+[node name="Sprite2D" type="Sprite2D" parent="Terrain/Zone2_Platforms/Platform_Floating_03" unique_id=1363169781]
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("10_plat_panjang")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Zone2_Platforms/Platform_Floating_03" unique_id=1750770602]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_plat_panjang")
+
+[node name="Platform_Floating_04" type="StaticBody2D" parent="Terrain/Zone2_Platforms" unique_id=776584985]
+position = Vector2(4965, 505)
+
+[node name="Sprite2D" type="Sprite2D" parent="Terrain/Zone2_Platforms/Platform_Floating_04" unique_id=1856039775]
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("9_plat_pendek")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Zone2_Platforms/Platform_Floating_04" unique_id=1504328617]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_plat_pendek")
+
+[node name="Zone3_CemeteryGround" type="StaticBody2D" parent="Terrain" unique_id=466401414]
+
+[node name="CapLeft_3" type="Sprite2D" parent="Terrain/Zone3_CemeteryGround" unique_id=1713334195]
+position = Vector2(5238, 564)
+texture = ExtResource("5_cap_left")
+
+[node name="DatarPanjang_3A" type="Sprite2D" parent="Terrain/Zone3_CemeteryGround" unique_id=1407284515]
+position = Vector2(5650, 564)
+texture = ExtResource("4_datar_panjang")
+
+[node name="DatarPanjang_3B" type="Sprite2D" parent="Terrain/Zone3_CemeteryGround" unique_id=1822110022]
+position = Vector2(6418, 564)
+texture = ExtResource("4_datar_panjang")
+
+[node name="DatarPanjang_3C" type="Sprite2D" parent="Terrain/Zone3_CemeteryGround" unique_id=2137373708]
+position = Vector2(7186, 564)
+texture = ExtResource("4_datar_panjang")
+
+[node name="DatarPendek_3D" type="Sprite2D" parent="Terrain/Zone3_CemeteryGround" unique_id=207477881]
+position = Vector2(7698, 564)
+texture = ExtResource("3_datar_pendek")
+
+[node name="CapRight_3" type="Sprite2D" parent="Terrain/Zone3_CemeteryGround" unique_id=1478169482]
+position = Vector2(7854, 564)
+texture = ExtResource("6_cap_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Zone3_CemeteryGround" unique_id=1660900374]
+position = Vector2(6546, 590)
+shape = SubResource("RectangleShape2D_zone3_floor")
+
+[node name="Platform_Kayu_Grave" type="StaticBody2D" parent="Terrain" unique_id=1294578222]
+position = Vector2(7430, 458)
+
+[node name="Sprite2D" type="Sprite2D" parent="Terrain/Platform_Kayu_Grave" unique_id=1990054848]
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("11_plat_kayu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Platform_Kayu_Grave" unique_id=1701596751]
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_plat_kayu_sm")
+one_way_collision = true
+
+[node name="Zone4_PortalAltar" type="StaticBody2D" parent="Terrain" unique_id=1083201320]
+
+[node name="AltarUnderfill_1" type="Sprite2D" parent="Terrain/Zone4_PortalAltar" unique_id=1879861542]
+z_index = -1
+position = Vector2(8220, 608)
+scale = Vector2(1.4, 0.7)
+texture = ExtResource("12_batu_gelap")
+
+[node name="AltarUnderfill_2" type="Sprite2D" parent="Terrain/Zone4_PortalAltar" unique_id=25814688]
+z_index = -1
+position = Vector2(8600, 608)
+scale = Vector2(1.4, 0.7)
+texture = ExtResource("12_batu_gelap")
+
+[node name="CapLeft_4" type="Sprite2D" parent="Terrain/Zone4_PortalAltar" unique_id=80638019]
+position = Vector2(8048, 524)
+texture = ExtResource("5_cap_left")
+
+[node name="DatarPanjang_4" type="Sprite2D" parent="Terrain/Zone4_PortalAltar" unique_id=400383153]
+position = Vector2(8460, 524)
+texture = ExtResource("4_datar_panjang")
+
+[node name="CapRight_4" type="Sprite2D" parent="Terrain/Zone4_PortalAltar" unique_id=780710683]
+position = Vector2(8872, 524)
+texture = ExtResource("6_cap_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Zone4_PortalAltar" unique_id=1564516546]
+position = Vector2(8460, 562)
+shape = SubResource("RectangleShape2D_zone4_altar")
+
+[node name="WorldBoundLeft" type="StaticBody2D" parent="Terrain" unique_id=1260629369]
+position = Vector2(-16, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/WorldBoundLeft" unique_id=1914981011]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="WorldBoundRight" type="StaticBody2D" parent="Terrain" unique_id=1155328373]
+position = Vector2(8896, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/WorldBoundRight" unique_id=797504763]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Obstacles" type="Node2D" parent="." unique_id=1388147094]
+
+[node name="Rock_Zone1_A" type="StaticBody2D" parent="Obstacles" unique_id=192646383]
+position = Vector2(560, 496)
+
+[node name="Sprite2D" type="Sprite2D" parent="Obstacles/Rock_Zone1_A" unique_id=526327494]
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("21_batu_lumut")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/Rock_Zone1_A" unique_id=1606973977]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_rock_small")
+
+[node name="Rock_Zone1_B" type="StaticBody2D" parent="Obstacles" unique_id=607002482]
+position = Vector2(1040, 492)
+
+[node name="Sprite2D" type="Sprite2D" parent="Obstacles/Rock_Zone1_B" unique_id=1892895551]
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("22_batu_besar")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/Rock_Zone1_B" unique_id=1618555564]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_rock_big")
+
+[node name="SkullSpikes_Ruins1" parent="Obstacles" unique_id=863727573 instance=ExtResource("42_skull_spikes")]
+position = Vector2(3370, 444)
+
+[node name="AkarBerduri_Ruins" type="Area2D" parent="Obstacles" unique_id=815331313]
+position = Vector2(4540, 424)
+script = ExtResource("35_spike_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="Obstacles/AkarBerduri_Ruins" unique_id=201289848]
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("13_akar_duri")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/AkarBerduri_Ruins" unique_id=1634721688]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_akar_duri")
+
+[node name="GraveHands_01" parent="Obstacles" unique_id=1030950178 instance=ExtResource("41_grave_hands")]
+position = Vector2(5810, 528)
+
+[node name="GraveHands_02" parent="Obstacles" unique_id=1849691430 instance=ExtResource("41_grave_hands")]
+position = Vector2(6560, 528)
+
+[node name="SkullSpikes_Cemetery" parent="Obstacles" unique_id=1849938871 instance=ExtResource("42_skull_spikes")]
+position = Vector2(7215, 528)
+
+[node name="Enemies" type="Node2D" parent="." unique_id=992012575]
+
+[node name="Tuyul_01" parent="Enemies" unique_id=45591502 instance=ExtResource("37_tuyul")]
+position = Vector2(1320, 528)
+patrol_distance = 250.0
+
+[node name="Kuntilanak_01" parent="Enemies" unique_id=1426518156 instance=ExtResource("38_kuntilanak")]
+position = Vector2(3633, 397)
+move_speed = 72.0
+patrol_distance = 170.0
+hover_amplitude = 16.0
+
+[node name="Kuntilanak_02" parent="Enemies" unique_id=1283574426 instance=ExtResource("38_kuntilanak")]
+position = Vector2(4798, 454)
+move_speed = 75.0
+patrol_distance = 180.0
+hover_amplitude = 14.0
+
+[node name="Pocong_01" parent="Enemies" unique_id=1215252764 instance=ExtResource("39_pocong")]
+position = Vector2(6180, 528)
+move_speed = 86.0
+patrol_distance = 220.0
+
+[node name="HantuApi_01" parent="Enemies" unique_id=1775315544 instance=ExtResource("40_hantu_api")]
+position = Vector2(6924, 452)
+move_speed = 108.0
+patrol_distance = 250.0
+hover_amplitude = 24.0
+
+[node name="Pocong_02" parent="Enemies" unique_id=44045521 instance=ExtResource("39_pocong")]
+position = Vector2(7480, 528)
+move_speed = 90.0
+patrol_distance = 220.0
+
+[node name="Collectibles" type="Node2D" parent="." unique_id=1366847549]
+
+[node name="SpiritItem_01" parent="Collectibles" unique_id=1294362932 instance=ExtResource("43_spirit_item")]
+position = Vector2(1978, 396)
+item_id = &"spirit_1"
+display_name = "Spirit Item: Roh Hutan"
+
+[node name="SpiritItem_02" parent="Collectibles" unique_id=106409967 instance=ExtResource("43_spirit_item")]
+position = Vector2(4190, 268)
+item_id = &"spirit_2"
+display_name = "Spirit Item: Roh Reruntuhan"
+
+[node name="SpiritItem_03" parent="Collectibles" unique_id=702191199 instance=ExtResource("43_spirit_item")]
+position = Vector2(7430, 370)
+item_id = &"spirit_3"
+display_name = "Spirit Item: Roh Makam"
+
+[node name="Interactables" type="Node2D" parent="." unique_id=1121789088]
+
+[node name="PortalLevel2" parent="Interactables" unique_id=1370015505 instance=ExtResource("44_portal")]
+position = Vector2(8560, 488)
+
+[node name="AmbientFog" type="Node2D" parent="." unique_id=1693900701]
+z_index = 4
+
+[node name="Fog_Zone1A" type="Sprite2D" parent="AmbientFog" unique_id=299670721]
+modulate = Color(1, 1, 1, 0.34)
+position = Vector2(650, 518)
+scale = Vector2(1.4, 0.72)
+texture = ExtResource("34_fog_cloud")
+
+[node name="Fog_Zone1B" type="Sprite2D" parent="AmbientFog" unique_id=1618955109]
+modulate = Color(1, 1, 1, 0.32)
+position = Vector2(2265, 324.00003)
+scale = Vector2(1.5, 0.75)
+texture = ExtResource("34_fog_cloud")
+flip_h = true
+
+[node name="Fog_Zone2" type="Sprite2D" parent="AmbientFog" unique_id=860973012]
+modulate = Color(1, 1, 1, 0.38)
+position = Vector2(3960, 588)
+scale = Vector2(2.4, 0.85)
+texture = ExtResource("34_fog_cloud")
+
+[node name="Fog_Zone3A" type="Sprite2D" parent="AmbientFog" unique_id=1816796876]
+modulate = Color(1, 1, 1, 0.38)
+position = Vector2(6050, 522)
+scale = Vector2(1.7, 0.78)
+texture = ExtResource("34_fog_cloud")
+flip_h = true
+
+[node name="Fog_Zone3B" type="Sprite2D" parent="AmbientFog" unique_id=726491425]
+modulate = Color(1, 1, 1, 0.4)
+position = Vector2(7320, 522)
+scale = Vector2(1.8, 0.8)
+texture = ExtResource("34_fog_cloud")
+
+[node name="Fog_Zone4Portal" type="Sprite2D" parent="AmbientFog" unique_id=1025101902]
+modulate = Color(1, 1, 1, 0.45)
+position = Vector2(8560, 468)
+scale = Vector2(1.4, 0.9)
+texture = ExtResource("34_fog_cloud")
+
+[node name="Zones" type="Node2D" parent="." unique_id=1201306920]
+
+[node name="PlayerSpawn" type="Marker2D" parent="Zones" unique_id=1526662237]
+position = Vector2(150, 488)
+
+[node name="Respawn_Zone1Hill" type="Marker2D" parent="Zones" unique_id=1848699900]
+position = Vector2(1978, 420)
+
+[node name="Respawn_Zone2Start" type="Marker2D" parent="Zones" unique_id=1590698947]
+position = Vector2(2510, 480)
+
+[node name="Respawn_Zone2Mid" type="Marker2D" parent="Zones" unique_id=642285320]
+position = Vector2(3830, 360)
+
+[node name="Respawn_Zone3Start" type="Marker2D" parent="Zones" unique_id=1792152694]
+position = Vector2(5340, 480)
+
+[node name="Respawn_Zone4Altar" type="Marker2D" parent="Zones" unique_id=1986619810]
+position = Vector2(8120, 440)
+
+[node name="PitFallZone" type="Area2D" parent="Zones" unique_id=1350728682]
+position = Vector2(4500, 740)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Zones/PitFallZone" unique_id=1069732886]
+shape = SubResource("RectangleShape2D_pit")
+
+[node name="CemeteryWhisperZone" type="Area2D" parent="Zones" unique_id=1038055883]
+position = Vector2(5410, 380)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Zones/CemeteryWhisperZone" unique_id=786997108]
+shape = SubResource("RectangleShape2D_cemetery_trigger")
+
+[node name="Yanto" parent="." unique_id=26863503 instance=ExtResource("36_yanto")]
+position = Vector2(150, 488)
+camera_limit_right = 8900
+
+[node name="ItemPopup" parent="." unique_id=1992094063 instance=ExtResource("45_item_popup")]
+
+[node name="StatusUI" type="CanvasLayer" parent="." unique_id=1198332721]
+layer = 22
+
+[node name="StatusPanel" type="PanelContainer" parent="StatusUI" unique_id=22016475]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -360.0
+offset_top = 86.0
+offset_right = 360.0
+offset_bottom = 144.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_status")
+
+[node name="Margin" type="MarginContainer" parent="StatusUI/StatusPanel" unique_id=564089412]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="StatusLabel" type="Label" parent="StatusUI/StatusPanel/Margin" unique_id=1907691061]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_status")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="EndingUI" type="CanvasLayer" parent="." unique_id=1683262488]
+layer = 35
+
+[node name="EndingRoot" type="Control" parent="EndingUI" unique_id=484791522]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="EndingUI/EndingRoot" unique_id=2078860718]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0627451, 0.027451, 0.12549, 0.88)
+
+[node name="VBox" type="VBoxContainer" parent="EndingUI/EndingRoot" unique_id=1573865420]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -120.0
+offset_right = 400.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Title" type="Label" parent="EndingUI/EndingRoot/VBox" unique_id=2140787189]
+layout_mode = 2
+text = "YOU ESCAPED!"
+label_settings = SubResource("LabelSettings_ending_title")
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="EndingUI/EndingRoot/VBox" unique_id=63693300]
+layout_mode = 2
+text = "Akhirnya Yanto berhasil keluar dari Dunia Hantu dan kembali ke dunia nyata!"
+label_settings = SubResource("LabelSettings_ending_body")
+horizontal_alignment = 1
+autowrap_mode = 3

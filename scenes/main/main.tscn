@@ -1,12 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://30bpcc5ei3p7"]
 
-[ext_resource type="Script" path="res://scripts/core/main.gd" id="1_main_script"]
+[ext_resource type="Script" uid="uid://s455shb7278x" path="res://scripts/core/main.gd" id="1_main_script"]
 [ext_resource type="PackedScene" uid="uid://dlaoo10xlav53" path="res://scenes/levels/level_1/lvl_1.tscn" id="2_lvl1"]
+[ext_resource type="PackedScene" uid="uid://c6tp2txutccng" path="res://scenes/ui/hud/hud_utama.tscn" id="3_k2fmo"]
 
-[node name="Main" type="Node"]
+[node name="Main" type="Node" unique_id=1862951126]
 script = ExtResource("1_main_script")
 starting_scene = ExtResource("2_lvl1")
 
-[node name="SceneContainer" type="Node" parent="."]
+[node name="SceneContainer" type="Node" parent="." unique_id=801030633]
 
-[node name="Lvl1" parent="SceneContainer" instance=ExtResource("2_lvl1")]
+[node name="Lvl1" parent="SceneContainer" unique_id=189422445 instance=ExtResource("2_lvl1")]
+
+[node name="HudUtama" parent="." unique_id=1634636880 instance=ExtResource("3_k2fmo")]

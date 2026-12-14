@@ -10,6 +10,8 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node) -> void:
 	if body is PlayerYanto:
+		if not body.is_dead and not body.is_invulnerable:
+			AudioManager.play_sfx(&"spike_hit", -2.0, 0.06)
 		var knock_dir := signf(body.global_position.x - global_position.x)
 		if knock_dir == 0.0:
 			knock_dir = -1.0

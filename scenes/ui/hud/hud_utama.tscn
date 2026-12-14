@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://c6tp2txutccng"]
+
+[ext_resource type="Texture2D" uid="uid://bho11unbtah3" path="res://assets/sprites/ui/00_Common/Buttons/Pause_Button.png" id="1_q87xs"]
+[ext_resource type="Texture2D" uid="uid://c64shfx05pmuu" path="res://assets/sprites/ui/01_Level1_HUD/Control_Left.png" id="2_furt7"]
+[ext_resource type="Texture2D" uid="uid://c2go0iha3kx7g" path="res://assets/sprites/ui/01_Level1_HUD/Control_Right.png" id="3_nnm3l"]
+[ext_resource type="Texture2D" uid="uid://dgyhbsndnfjt2" path="res://assets/sprites/ui/01_Level1_HUD/Control_Jump.png" id="4_ik0s6"]
+[ext_resource type="Texture2D" uid="uid://dyxxul807avtn" path="res://assets/sprites/ui/02_Level2_HUD/Heart_Full_Icon.png" id="5_6l1in"]
+[ext_resource type="Script" path="res://scripts/ui/hud_utama.gd" id="6_hud_script"]
+[ext_resource type="Texture2D" uid="uid://dcm2nqkk3elmp" path="res://assets/sprites/ui/00_Common/Bars/Gold_HUD_Bar_Frame.png" id="7_gold_bar"]
+[ext_resource type="Texture2D" uid="uid://cdrlw2p3grs0y" path="res://assets/sprites/collectibles/level_1_campus_items/Collectible_Notebook.png" id="8_notebook"]
+[ext_resource type="Texture2D" uid="uid://djrn1qpj0y31p" path="res://assets/sprites/collectibles/level_1_campus_items/Collectible_Student_ID.png" id="9_student_id"]
+[ext_resource type="Texture2D" uid="uid://c6q8qqfgegpwk" path="res://assets/sprites/collectibles/level_1_campus_items/Collectible_Assignment_Folder.png" id="10_folder"]
+[ext_resource type="FontFile" uid="uid://dgs03ratab5h6" path="res://assets/fonts/Lilita_One/LilitaOne-Regular.ttf" id="11_font"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_item_count"]
+font = ExtResource("11_font")
+font_size = 17
+font_color = Color(1, 0.976471, 0.901961, 1)
+outline_size = 4
+outline_color = Color(0.24, 0.11, 0.04, 1)
+
+[node name="HudUtama" type="CanvasLayer" unique_id=1634636880]
+layer = 10
+script = ExtResource("6_hud_script")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLeft" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Heart1" type="Sprite2D" parent="Root/TopLeft" unique_id=254256234]
+position = Vector2(53, 39)
+scale = Vector2(0.4479166, 0.4479166)
+texture = ExtResource("5_6l1in")
+
+[node name="Heart2" type="Sprite2D" parent="Root/TopLeft" unique_id=1217758908]
+position = Vector2(133, 39)
+scale = Vector2(0.4479166, 0.4479166)
+texture = ExtResource("5_6l1in")
+
+[node name="Heart3" type="Sprite2D" parent="Root/TopLeft" unique_id=907232141]
+position = Vector2(213, 39)
+scale = Vector2(0.4479166, 0.4479166)
+texture = ExtResource("5_6l1in")
+
+[node name="ItemTracker" type="Node2D" parent="Root/TopLeft"]
+position = Vector2(345, 39)
+
+[node name="Frame" type="Sprite2D" parent="Root/TopLeft/ItemTracker"]
+scale = Vector2(0.28, 0.52)
+texture = ExtResource("7_gold_bar")
+
+[node name="SlotNotebook" type="Sprite2D" parent="Root/TopLeft/ItemTracker"]
+modulate = Color(0.12, 0.08, 0.18, 0.55)
+position = Vector2(-48, 0)
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("8_notebook")
+
+[node name="SlotStudentID" type="Sprite2D" parent="Root/TopLeft/ItemTracker"]
+modulate = Color(0.12, 0.08, 0.18, 0.55)
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("9_student_id")
+
+[node name="SlotFolder" type="Sprite2D" parent="Root/TopLeft/ItemTracker"]
+modulate = Color(0.12, 0.08, 0.18, 0.55)
+position = Vector2(48, 0)
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("10_folder")
+
+[node name="ItemCountLabel" type="Label" parent="Root/TopLeft/ItemTracker"]
+offset_left = -84.0
+offset_top = 30.0
+offset_right = 84.0
+offset_bottom = 54.0
+text = "Item: 0/3"
+label_settings = SubResource("LabelSettings_item_count")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TopRight" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="PauseButton" type="Sprite2D" parent="Root/TopRight" unique_id=429429492]
+position = Vector2(-62, 30)
+scale = Vector2(0.36445755, 0.36445755)
+texture = ExtResource("1_q87xs")
+
+[node name="BottomLeft" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="ControlLeft" type="Sprite2D" parent="Root/BottomLeft" unique_id=678164033]
+position = Vector2(131.5, -105.5)
+scale = Vector2(0.6130952, 0.6130952)
+texture = ExtResource("2_furt7")
+
+[node name="ControlRight" type="Sprite2D" parent="Root/BottomLeft" unique_id=608976427]
+position = Vector2(292.75, -105.25)
+scale = Vector2(0.61011904, 0.61011904)
+texture = ExtResource("3_nnm3l")
+
+[node name="BottomRight" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="ControlJump" type="Sprite2D" parent="Root/BottomRight" unique_id=2018322037]
+position = Vector2(-129, -106)
+scale = Vector2(0.6130952, 0.6130952)
+texture = ExtResource("4_ik0s6")

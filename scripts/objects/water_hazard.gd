@@ -18,6 +18,7 @@ func _ready() -> void:
 func _on_body_entered(body: Node) -> void:
 	if not (body is PlayerYanto):
 		return
+	AudioManager.play_sfx(&"water_splash", -1.0, 0.05)
 	player_fell_in_water.emit(body)
 	body.take_damage(damage)
 	if not respawn_marker_path.is_empty():
