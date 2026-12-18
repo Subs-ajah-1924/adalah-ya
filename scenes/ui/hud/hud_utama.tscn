@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://c6q8qqfgegpwk" path="res://assets/sprites/collectibles/level_1_campus_items/Collectible_Assignment_Folder.png" id="10_folder"]
 [ext_resource type="FontFile" uid="uid://dgs03ratab5h6" path="res://assets/fonts/Lilita_One/LilitaOne-Regular.ttf" id="11_font"]
 [ext_resource type="PackedScene" uid="uid://n6nnnjexfhb4" path="res://scenes/ui/popups/pause_menu.tscn" id="12_pause_menu"]
+[ext_resource type="Texture2D" uid="uid://ci1irb2rnoep" path="res://assets/sprites/ui/01_Level1_HUD/Control_Flash.png" id="13_q12hh"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_item_count"]
 font = ExtResource("11_font")
@@ -134,6 +135,12 @@ position = Vector2(-129, -106)
 scale = Vector2(0.6130952, 0.6130952)
 texture = ExtResource("4_ik0s6")
 
-[node name="PauseMenu" parent="." instance=ExtResource("12_pause_menu")]
+[node name="ControlFlash" type="Sprite2D" parent="Root/BottomRight" unique_id=186724350]
+position = Vector2(-266.5, -105.5)
+scale = Vector2(0.6130949, 0.6130949)
+texture = ExtResource("13_q12hh")
+
+[node name="PauseMenu" parent="." unique_id=1912462533 instance=ExtResource("12_pause_menu")]
+visible = false
 start_hidden = true
 main_menu_scene_path = "res://scenes/ui/menus/main_menu.tscn"

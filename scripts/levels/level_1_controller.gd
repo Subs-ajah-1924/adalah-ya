@@ -83,7 +83,7 @@ func _process(delta: float) -> void:
 
 
 func _check_story_milestones(px: float) -> void:
-	if not _hint_bush_shown and px >= 1320.0:
+	if not _hint_bush_shown and px >= 860.0:
 		_hint_bush_shown = true
 		if not _collected_ids.has(&"notebook"):
 			_show_story_banner("Hmm... seperti ada sesuatu yang tersembunyi di balik semak depan!", 3.8)
@@ -92,25 +92,22 @@ func _check_story_milestones(px: float) -> void:
 		_hint_bridge_shown = true
 		_show_story_banner("Hati-hati! Jembatannya rusak dan ada ikan melompat dari sungai!", 3.8)
 
-	if not _hint_tree_shown and px >= 3860.0:
+	if not _hint_tree_shown and px >= 4550.0:
 		_hint_tree_shown = true
 		if not _collected_ids.has(&"student_id"):
-			_show_story_banner("Eh, Kartu Mahasiswa-ku tersangkut menggantung di dahan pohon itu!", 3.8)
+			_show_story_banner("Kartu Mahasiswa-ku ada di atas pohon, tapi dijaga gagak! Gunakan Flash HP untuk membuatnya silau lalu lompat ambil!", 4.5)
 
-	if not _hint_rock_folder_shown and px >= 6820.0:
+	if not _hint_rock_folder_shown and px >= 7250.0:
 		_hint_rock_folder_shown = true
 		if not _collected_ids.has(&"assignment_folder"):
-			_show_story_banner("Itu Map Tugas terakhir di atas batu! Lompat ambil lalu naik ke peti kayu!", 3.8)
+			_show_story_banner("Ada gagak membawa tulang di atas pohon! Gunakan Flash HP untuk menjatuhkannya!", 4.0)
 
 
 func _on_chicken_chase_started() -> void:
 	if _hint_chicken_shown or _level_completed:
 		return
 	_hint_chicken_shown = true
-	if not _collected_ids.has(&"assignment_folder"):
-		_show_story_banner("Waduh! Ayam kampungnya ngamuk!! Ambil Map Tugas di atas batu depan lalu naik ke peti kayu!", 4.2)
-	else:
-		_show_story_banner("Waduh! Ayam kampungnya ngamuk!! Lari & naik ke peti kayu!", 3.8)
+	_show_story_banner("Waduh! Ayam kampungnya ngamuk!! Lari, lompati batu, & naik ke peti kayu!", 4.0)
 
 
 func _setup_collectibles() -> void:

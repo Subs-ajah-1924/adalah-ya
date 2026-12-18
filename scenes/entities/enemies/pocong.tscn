@@ -12,6 +12,9 @@ script = ExtResource("1_script")
 move_speed = 80.0
 patrol_distance = 180.0
 hover_amplitude = 0.0
+max_hp = 4
+hurt_sfx_name = &"pocong_hurt"
+hp_bar_offset_y = -138.0
 move_animation = &"move"
 idle_animation = &"idle"
 

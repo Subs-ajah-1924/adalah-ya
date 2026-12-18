@@ -32,11 +32,18 @@ var _player: PlayerYanto
 var _origin: Vector2
 var _base_y: float = 0.0
 var _alert_hop_timer: float = 0.0
+var _stun_timer: float = 0.0
 
 
 func _ready() -> void:
+	add_to_group(&"flash_stunnable")
 	_origin = global_position
 	_base_y = global_position.y
+	# Pastikan batas chase selalu mencakup posisi awal ayam agar tidak teleport jika dipindah
+	if min_chase_x > _origin.x:
+		min_chase_x = _origin.x - 450.0
+	if max_chase_x < _origin.x:
+		max_chase_x = _origin.x + 900.0
 	body_entered.connect(_on_body_entered)
 
 	# Mulai menghadap ke kiri (arah datangnya Yanto) sambil idle pelan
@@ -79,6 +86,15 @@ func _process(delta: float) -> void:
 		_player = _find_player(get_tree().current_scene)
 		if _player == null:
 			return
+
+	# Jika terkena Flash HP, ayam kaget & berhenti mengejar sebentar
+	if _stun_timer > 0.0:
+		_stun_timer = maxf(0.0, _stun_timer - delta)
+		anim.speed_scale = 0.25
+		global_position.y = _base_y - absf(sin(_stun_timer * 18.0)) * 5.0
+		if _stun_timer == 0.0:
+			anim.modulate = Color.WHITE
+		return
 
 	# Lompatan kecil kaget saat baru mulai mengejar
 	if _alert_hop_timer > 0.0:
@@ -146,16 +162,26 @@ func _on_trigger_item_collected(_item_id: StringName) -> void:
 	start_chase()
 
 
+func apply_flash_stun(duration: float = 1.5) -> void:
+	if state == State.STOPPED:
+		return
+	_stun_timer = maxf(_stun_timer, minf(duration, 1.8))
+	anim.modulate = Color(1.0, 0.96, 0.65, 1.0)
+	AudioManager.play_sfx(&"chicken_alert", -2.5, 0.14)
+
+
 func reset_to_origin() -> void:
 	global_position = _origin
 	state = State.IDLE
 	_alert_hop_timer = 0.0
+	_stun_timer = 0.0
+	anim.modulate = Color.WHITE
 	anim.flip_h = true
 	anim.speed_scale = 0.45
 
 
 func _on_body_entered(body: Node) -> void:
-	if not (body is PlayerYanto):
+	if _stun_timer > 0.0 or not (body is PlayerYanto):
 		return
 	if body.is_dead or body.is_invulnerable:
 		return

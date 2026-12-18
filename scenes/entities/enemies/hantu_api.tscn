@@ -12,6 +12,9 @@ move_speed = 105.0
 patrol_distance = 240.0
 hover_amplitude = 16.0
 hover_speed = 3.5
+max_hp = 3
+hurt_sfx_name = &"hantu_api_hurt"
+hp_bar_offset_y = -74.0
 move_animation = &"move"
 idle_animation = &"idle"
 

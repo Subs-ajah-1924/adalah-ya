@@ -13,6 +13,9 @@ move_speed = 70.0
 patrol_distance = 220.0
 hover_amplitude = 6.0
 hover_speed = 2.2
+max_hp = 3
+hurt_sfx_name = &"kuntilanak_hurt"
+hp_bar_offset_y = -86.0
 move_animation = &"idle"
 idle_animation = &"idle"
 

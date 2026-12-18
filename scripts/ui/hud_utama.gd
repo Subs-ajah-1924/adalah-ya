@@ -28,9 +28,11 @@ const MOUSE_POINTER_ID := -1
 @export var lvl1_btn_left: Texture2D = preload("res://assets/sprites/ui/01_Level1_HUD/Control_Left.png")
 @export var lvl1_btn_right: Texture2D = preload("res://assets/sprites/ui/01_Level1_HUD/Control_Right.png")
 @export var lvl1_btn_jump: Texture2D = preload("res://assets/sprites/ui/01_Level1_HUD/Control_Jump.png")
+@export var lvl1_btn_action: Texture2D = preload("res://assets/sprites/ui/01_Level1_HUD/Control_Flash.png")
 @export var lvl2_btn_left: Texture2D = preload("res://assets/sprites/ui/02_Level2_HUD/Control_Left.png")
 @export var lvl2_btn_right: Texture2D = preload("res://assets/sprites/ui/02_Level2_HUD/Control_Right.png")
 @export var lvl2_btn_jump: Texture2D = preload("res://assets/sprites/ui/02_Level2_HUD/Control_Jump.png")
+@export var lvl2_btn_action: Texture2D = preload("res://assets/sprites/ui/02_Level2_HUD/Control_Attack.png")
 
 @export_group("HUD Controls")
 @export var button_hit_radius: float = 92.0
@@ -50,6 +52,7 @@ const MOUSE_POINTER_ID := -1
 @onready var btn_left: Sprite2D = get_node_or_null("Root/BottomLeft/ControlLeft")
 @onready var btn_right: Sprite2D = get_node_or_null("Root/BottomLeft/ControlRight")
 @onready var btn_jump: Sprite2D = get_node_or_null("Root/BottomRight/ControlJump")
+@onready var btn_action: Sprite2D = get_node_or_null("Root/BottomRight/ControlFlash")
 @onready var pause_menu: Node = get_node_or_null("PauseMenu")
 
 var _hearts: Array[Sprite2D] = []
@@ -69,6 +72,7 @@ var _button_base_scales: Dictionary = {}
 var _active_pointers: Dictionary = {}  # pointer_id (int) -> &"left" | &"right" | &"jump"
 
 var _player: PlayerYanto
+var _use_purple_theme: bool = false
 
 
 func _ready() -> void:
@@ -91,6 +95,7 @@ func _ready() -> void:
 		&"left": btn_left,
 		&"right": btn_right,
 		&"jump": btn_jump,
+		&"action": btn_action,
 		&"pause": btn_pause,
 	}
 	for btn_id in _buttons:
@@ -114,6 +119,7 @@ func bind_player(player: PlayerYanto) -> void:
 	if is_instance_valid(_player):
 		_player.damaged.connect(_on_player_damaged)
 		_player.died.connect(_on_player_died)
+		_player.action_mode = &"attack" if _use_purple_theme else &"flash"
 		update_lives(_player.lives, _player.max_lives, false)
 
 
@@ -192,12 +198,17 @@ func configure_level_2_items() -> void:
 
 
 func _apply_hud_theme(use_purple: bool) -> void:
+	_use_purple_theme = use_purple
 	if btn_left:
 		btn_left.texture = lvl2_btn_left if use_purple else lvl1_btn_left
 	if btn_right:
 		btn_right.texture = lvl2_btn_right if use_purple else lvl1_btn_right
 	if btn_jump:
 		btn_jump.texture = lvl2_btn_jump if use_purple else lvl1_btn_jump
+	if btn_action:
+		btn_action.texture = lvl2_btn_action if use_purple else lvl1_btn_action
+	if is_instance_valid(_player):
+		_player.action_mode = &"attack" if use_purple else &"flash"
 
 	if tracker_frame:
 		tracker_frame.texture = lvl2_bar_frame if use_purple else lvl1_bar_frame
@@ -303,6 +314,10 @@ func _handle_pointer_down(pointer_id: int, pos: Vector2) -> void:
 		var player := _ensure_player()
 		if player:
 			player.trigger_touch_jump()
+	elif hit == &"action":
+		var player := _ensure_player()
+		if player:
+			player.trigger_touch_action()
 	_sync_controls_to_player()
 
 
@@ -334,7 +349,7 @@ func _handle_pointer_up(pointer_id: int) -> void:
 
 
 func _hit_test_button(screen_pos: Vector2) -> StringName:
-	for btn_id in [&"pause", &"left", &"right", &"jump"]:
+	for btn_id in [&"pause", &"left", &"right", &"jump", &"action"]:
 		var sprite: Sprite2D = _buttons.get(btn_id)
 		if sprite == null or not sprite.visible:
 			continue
@@ -351,6 +366,7 @@ func _sync_controls_to_player() -> void:
 	var left_pressed := false
 	var right_pressed := false
 	var jump_pressed := false
+	var action_pressed := false
 
 	for btn_id in _active_pointers.values():
 		match btn_id:
@@ -360,10 +376,13 @@ func _sync_controls_to_player() -> void:
 				right_pressed = true
 			&"jump":
 				jump_pressed = true
+			&"action":
+				action_pressed = true
 
 	_set_button_visual(&"left", left_pressed)
 	_set_button_visual(&"right", right_pressed)
 	_set_button_visual(&"jump", jump_pressed)
+	_set_button_visual(&"action", action_pressed)
 
 	var dir := 0.0
 	if left_pressed:
@@ -390,6 +409,7 @@ func _clear_controls() -> void:
 	_set_button_visual(&"left", false)
 	_set_button_visual(&"right", false)
 	_set_button_visual(&"jump", false)
+	_set_button_visual(&"action", false)
 	if is_instance_valid(_player):
 		_player.set_touch_move(0.0)
 

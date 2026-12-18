@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://0jlpd31hwa38" path="res://assets/sprites/tiles/level_1/01_Modular_Platforms/Floating_Platform_Medium.png" id="1_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_float_med"]
+size = Vector2(102, 18)
+
+[node name="FloatingPlatformMedium" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.60227275, 0.60227275)
+texture = ExtResource("1_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_float_med")
+one_way_collision = true
+one_way_collision_margin = 6.0

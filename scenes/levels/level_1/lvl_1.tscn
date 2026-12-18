@@ -35,23 +35,20 @@
 [ext_resource type="PackedScene" uid="uid://cjl2v3xputa6m" path="res://scenes/ui/popups/item.tscn" id="33_item_popup"]
 [ext_resource type="PackedScene" path="res://scenes/ui/story/level_1_story_ui.tscn" id="34_story_ui"]
 [ext_resource type="Shader" uid="uid://c4brbdncn14l5" path="res://assets/shaders/flag_wave.gdshader" id="35_flag_shader"]
-[ext_resource type="Texture2D" path="res://assets/sprites/backgrounds/Background_Desa_Pagi.png" id="36_bg_village_day"]
-
-[sub_resource type="Gradient" id="Gradient_sky"]
-colors = PackedColorArray(0.45098, 0.772549, 0.960784, 1, 0.847059, 0.952941, 0.996078, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_sky"]
-gradient = SubResource("Gradient_sky")
-fill_to = Vector2(0, 1)
+[ext_resource type="Texture2D" uid="uid://b1ymp5g3rw71y" path="res://assets/sprites/backgrounds/Background_Desa_Pagi.png" id="36_bg_village_day"]
+[ext_resource type="PackedScene" uid="uid://cujnvp0k856g1" path="res://scenes/entities/enemies/crow.tscn" id="37_2gv1u"]
+[ext_resource type="Texture2D" uid="uid://itripjm85ch8" path="res://assets/sprites/collectibles/level_1_campus_items/Collectible_Bone.png" id="38_fmdb1"]
+[ext_resource type="PackedScene" path="res://scenes/entities/enemies/guard_dog.tscn" id="39_x6xs3"]
+[ext_resource type="Script" uid="uid://dpapl70084e8" path="res://scripts/objects/bone_collectible.gd" id="40_bone_script"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_1"]
-size = Vector2(1876, 115)
+size = Vector2(2727, 115)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_elevated_step"]
 size = Vector2(264.5, 108.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_float_small"]
-size = Vector2(151, 76)
+size = Vector2(90.5, 46)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_middle_plateau"]
 size = Vector2(2044, 360)
@@ -76,9 +73,6 @@ size = Vector2(206, 34)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
 size = Vector2(32, 720)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock_small"]
-size = Vector2(104, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_spike_hitbox"]
 size = Vector2(144, 34)
@@ -146,7 +140,7 @@ script = ExtResource("32_lvl1_controller")
 [node name="Background" type="ParallaxBackground" parent="." unique_id=1751628215]
 layer = -10
 
-[node name="SkyFillLayer" type="ParallaxLayer" parent="Background"]
+[node name="SkyFillLayer" type="ParallaxLayer" parent="Background" unique_id=2145916520]
 motion_scale = Vector2(0, 0)
 
 [node name="SkyFill" type="ColorRect" parent="Background/SkyFillLayer" unique_id=1042044182]
@@ -156,11 +150,11 @@ offset_right = 1800.0
 offset_bottom = 900.0
 color = Color(0.45098, 0.772549, 0.960784, 1)
 
-[node name="VillageParallax" type="ParallaxLayer" parent="Background"]
+[node name="VillageParallax" type="ParallaxLayer" parent="Background" unique_id=1521564672]
 motion_scale = Vector2(0.16, 0.03)
 motion_mirroring = Vector2(1472, 0)
 
-[node name="VillageSprite" type="Sprite2D" parent="Background/VillageParallax"]
+[node name="VillageSprite" type="Sprite2D" parent="Background/VillageParallax" unique_id=1833866077]
 position = Vector2(0, -110)
 scale = Vector2(0.92, 0.92)
 texture = ExtResource("36_bg_village_day")
@@ -174,65 +168,58 @@ position = Vector2(260, 492)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_bush")
 
-[node name="Bush_02" type="Sprite2D" parent="Decorations" unique_id=304577092]
-z_index = 1
-z_as_relative = false
-position = Vector2(1636.0001, 492.00003)
-scale = Vector2(0.85, 0.85)
-texture = ExtResource("5_bush")
-
 [node name="Bush_03" type="Sprite2D" parent="Decorations" unique_id=617885355]
-position = Vector2(2532, 314)
+position = Vector2(3381.0002, 314)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_bush")
 
 [node name="Bush_04" type="Sprite2D" parent="Decorations" unique_id=1371144159]
-position = Vector2(3245, 310)
+position = Vector2(4094.0002, 310)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_bush")
 
 [node name="Bush_05" type="Sprite2D" parent="Decorations" unique_id=50467753]
-position = Vector2(4045, 321)
+position = Vector2(4894, 321)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_bush")
 
 [node name="Bush_06" type="Sprite2D" parent="Decorations" unique_id=616073039]
-position = Vector2(4213, 321)
+position = Vector2(5062, 321)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_bush")
 
 [node name="Bush_07" type="Sprite2D" parent="Decorations" unique_id=1932563857]
-position = Vector2(5189, 309)
+position = Vector2(6038, 309)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_bush")
 
 [node name="Bush_08" type="Sprite2D" parent="Decorations" unique_id=1548617921]
-position = Vector2(6257, 473)
+position = Vector2(7738.0005, 473.00003)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_bush")
 
 [node name="Bush_09" type="Sprite2D" parent="Decorations" unique_id=599445763]
-position = Vector2(6414, 473)
+position = Vector2(7895.0005, 473.00003)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_bush")
 
 [node name="Bush_10" type="Sprite2D" parent="Decorations" unique_id=38459049]
-position = Vector2(6857, 478)
+position = Vector2(7706, 478)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_bush")
 
 [node name="Bush_11" type="Sprite2D" parent="Decorations" unique_id=1799228478]
-position = Vector2(7673, 466)
+position = Vector2(8522, 466)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_bush")
 
 [node name="Bush_12" type="Sprite2D" parent="Decorations" unique_id=867778999]
-position = Vector2(8068, 471)
+position = Vector2(8917, 471)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_bush")
 
 [node name="Bush_13" type="Sprite2D" parent="Decorations" unique_id=914039507]
-position = Vector2(8643, 463)
+position = Vector2(9492, 463)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_bush")
 
@@ -243,36 +230,36 @@ z_index = -1
 position = Vector2(723, 310)
 
 [node name="Tree_02_Plateau" parent="Trees" unique_id=569393443 instance=ExtResource("4_tree")]
-position = Vector2(4002, 134)
+position = Vector2(5323, 134)
 
 [node name="Tree_03_EndA" parent="Trees" unique_id=860303253 instance=ExtResource("4_tree")]
-position = Vector2(6191, 279)
+position = Vector2(7672, 279)
 
 [node name="Tree_04_EndB" parent="Trees" unique_id=1962229202 instance=ExtResource("4_tree")]
-position = Vector2(8252, 277)
+position = Vector2(9101, 277)
 
 [node name="Water" type="Node2D" parent="." unique_id=166566110]
 z_index = -5
 z_as_relative = false
 
 [node name="Water_River1_A" parent="Water" unique_id=1427665125 instance=ExtResource("19_water_long")]
-position = Vector2(2196, 620)
+position = Vector2(3045, 620)
 respawn_marker_path = NodePath("../../Zones/Respawn_BeforeGap1")
 
 [node name="Water_River1_B" parent="Water" unique_id=1507707964 instance=ExtResource("19_water_long")]
-position = Vector2(2836, 620)
+position = Vector2(3685, 620)
 respawn_marker_path = NodePath("../../Zones/Respawn_BeforeGap1")
 
 [node name="Water_River1_C" parent="Water" unique_id=1274702228 instance=ExtResource("20_water_short")]
-position = Vector2(3284, 620)
+position = Vector2(4133, 620)
 respawn_marker_path = NodePath("../../Zones/Respawn_BeforeGap1")
 
 [node name="Water_River2_Short" parent="Water" unique_id=162771063 instance=ExtResource("20_water_short")]
-position = Vector2(5157, 639)
+position = Vector2(6006, 639)
 respawn_marker_path = NodePath("../../Zones/Respawn_BeforeGap2")
 
 [node name="Water_River2_Long" parent="Water" unique_id=827057122 instance=ExtResource("19_water_long")]
-position = Vector2(5605, 638)
+position = Vector2(6454, 638)
 respawn_marker_path = NodePath("../../Zones/Respawn_BeforeGap2")
 
 [node name="Terrain" type="Node2D" parent="." unique_id=1798564358]
@@ -287,39 +274,92 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 1840, 163)
 
+[node name="GroundSprite2" type="Sprite2D" parent="Terrain/GroundSegment_Start" unique_id=284034821]
+texture_repeat = 2
+position = Vector2(888, 485)
+texture = ExtResource("1_ground_seamless")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1840, 163)
+
 [node name="RightEdgeCap" type="Sprite2D" parent="Terrain/GroundSegment_Start" unique_id=1579323778]
-position = Vector2(1816, 485)
+position = Vector2(2668, 483)
 texture = ExtResource("3_cap_right")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/GroundSegment_Start" unique_id=1603833577]
-position = Vector2(938, 585.5)
+position = Vector2(1363.5, 585.5)
 shape = SubResource("RectangleShape2D_ground_1")
 
 [node name="FloatingPlatforms" type="StaticBody2D" parent="Terrain" unique_id=1229666227]
 
 [node name="FloatingPlatformSmall" type="Sprite2D" parent="Terrain/FloatingPlatforms" unique_id=2061716593]
-position = Vector2(2117, 463)
+position = Vector2(2966, 463)
 texture = ExtResource("15_float_small")
 
 [node name="TerrainFlatShort" type="Sprite2D" parent="Terrain/FloatingPlatforms" unique_id=1748889744]
-position = Vector2(2460, 387.5)
+position = Vector2(3309, 387.5)
 texture = ExtResource("18_terrain_short")
 
 [node name="GroundCapLeft" type="Sprite2D" parent="Terrain/FloatingPlatforms" unique_id=2113977113]
-position = Vector2(2360, 383.5)
+position = Vector2(3209, 383.5)
 texture = ExtResource("2_cap_left")
 
 [node name="GroundCapRight" type="Sprite2D" parent="Terrain/FloatingPlatforms" unique_id=1039145621]
-position = Vector2(2567, 383)
+position = Vector2(3416, 383)
 texture = ExtResource("3_cap_right")
 
 [node name="Collision_ElevatedStep" type="CollisionShape2D" parent="Terrain/FloatingPlatforms" unique_id=425378321]
-position = Vector2(2462.75, 407.75)
+position = Vector2(3311.75, 407.75)
 shape = SubResource("RectangleShape2D_elevated_step")
 
 [node name="Collision_FloatingSmall" type="CollisionShape2D" parent="Terrain/FloatingPlatforms" unique_id=1362934412]
-position = Vector2(2119.5, 457)
+position = Vector2(2968.5, 457)
+shape = SubResource("RectangleShape2D_float_small")
+
+[node name="FloatingPlatformSmall2" type="Sprite2D" parent="Terrain/FloatingPlatforms" unique_id=244188704]
+position = Vector2(4605.7383, 248)
+scale = Vector2(0.6507937, 0.6507937)
+texture = ExtResource("15_float_small")
+
+[node name="Collision_FloatingSmall2" type="CollisionShape2D" parent="Terrain/FloatingPlatforms" unique_id=1113580462]
+position = Vector2(4606, 241)
+shape = SubResource("RectangleShape2D_float_small")
+
+[node name="FloatingPlatformSmall5" type="Sprite2D" parent="Terrain/FloatingPlatforms" unique_id=75248568]
+position = Vector2(8232.738, 365)
+scale = Vector2(0.6507937, 0.6507937)
+texture = ExtResource("15_float_small")
+
+[node name="Collision_FloatingSmall5" type="CollisionShape2D" parent="Terrain/FloatingPlatforms" unique_id=2010488566]
+position = Vector2(8233, 358)
+shape = SubResource("RectangleShape2D_float_small")
+
+[node name="FloatingPlatformSmall6" type="Sprite2D" parent="Terrain/FloatingPlatforms" unique_id=2000802891]
+position = Vector2(8001.7383, 243.00002)
+scale = Vector2(0.6507937, 0.6507937)
+texture = ExtResource("15_float_small")
+
+[node name="Collision_FloatingSmall6" type="CollisionShape2D" parent="Terrain/FloatingPlatforms" unique_id=441561032]
+position = Vector2(8002, 236.00002)
+shape = SubResource("RectangleShape2D_float_small")
+
+[node name="FloatingPlatformSmall3" type="Sprite2D" parent="Terrain/FloatingPlatforms" unique_id=1014954269]
+position = Vector2(4848.7383, 157)
+scale = Vector2(0.6507937, 0.6507937)
+texture = ExtResource("15_float_small")
+
+[node name="Collision_FloatingSmall3" type="CollisionShape2D" parent="Terrain/FloatingPlatforms" unique_id=724853063]
+position = Vector2(4848.75, 144)
+shape = SubResource("RectangleShape2D_float_small")
+
+[node name="FloatingPlatformSmall4" type="Sprite2D" parent="Terrain/FloatingPlatforms" unique_id=1391779545]
+position = Vector2(5090.7383, 80)
+scale = Vector2(0.6507937, 0.6507937)
+texture = ExtResource("15_float_small")
+
+[node name="Collision_FloatingSmall4" type="CollisionShape2D" parent="Terrain/FloatingPlatforms" unique_id=1850692738]
+position = Vector2(5090.75, 67)
 shape = SubResource("RectangleShape2D_float_small")
 
 [node name="GroundSegment_Middle" type="StaticBody2D" parent="Terrain" unique_id=663056849]
@@ -327,105 +367,105 @@ shape = SubResource("RectangleShape2D_float_small")
 [node name="Visuals" type="Node2D" parent="Terrain/GroundSegment_Middle" unique_id=501436677]
 
 [node name="TerrainFlatShort" type="Sprite2D" parent="Terrain/GroundSegment_Middle/Visuals" unique_id=698650092]
-position = Vector2(3285, 393)
+position = Vector2(4134, 393)
 texture = ExtResource("18_terrain_short")
 
 [node name="GroundSeamless" type="Sprite2D" parent="Terrain/GroundSegment_Middle/Visuals" unique_id=831131826]
-position = Vector2(3824, 390)
+position = Vector2(4673, 390)
 texture = ExtResource("1_ground_seamless")
 
 [node name="GroundSeamless2" type="Sprite2D" parent="Terrain/GroundSegment_Middle/Visuals" unique_id=623420733]
-position = Vector2(4741, 390)
+position = Vector2(5590, 390)
 texture = ExtResource("1_ground_seamless")
 
 [node name="GroundCapRight" type="Sprite2D" parent="Terrain/GroundSegment_Middle/Visuals" unique_id=681171852]
-position = Vector2(5207, 391)
+position = Vector2(6056, 391)
 texture = ExtResource("3_cap_right")
 
 [node name="GroundFillSeamless" type="Sprite2D" parent="Terrain/GroundSegment_Middle/Visuals" unique_id=162329854]
-position = Vector2(3732.5, 532)
+position = Vector2(4581.5, 532)
 scale = Vector2(1.0793478, 1)
 texture = ExtResource("21_ground_fill")
 
 [node name="GroundFillSeamless2" type="Sprite2D" parent="Terrain/GroundSegment_Middle/Visuals" unique_id=1660333159]
-position = Vector2(4716.5, 533)
+position = Vector2(5565.5, 533)
 scale = Vector2(1.0619565, 1)
 texture = ExtResource("21_ground_fill")
 
 [node name="GroundFillCapLeft" type="Sprite2D" parent="Terrain/GroundSegment_Middle/Visuals" unique_id=579945999]
-position = Vector2(3225, 531)
+position = Vector2(4074, 531)
 texture = ExtResource("24_fill_cap_left")
 
 [node name="GroundFillCapRight" type="Sprite2D" parent="Terrain/GroundSegment_Middle/Visuals" unique_id=1196895019]
-position = Vector2(5207, 532)
+position = Vector2(6056, 532)
 texture = ExtResource("23_fill_cap_right")
 
 [node name="GroundFillSeamless3" type="Sprite2D" parent="Terrain/GroundSegment_Middle/Visuals" unique_id=1437278392]
-position = Vector2(3731.5, 657)
+position = Vector2(4580.5, 657)
 scale = Vector2(1.079348, 1)
 texture = ExtResource("21_ground_fill")
 
 [node name="GroundFillSeamless4" type="Sprite2D" parent="Terrain/GroundSegment_Middle/Visuals" unique_id=1986825677]
-position = Vector2(4714, 659)
+position = Vector2(5563, 659)
 scale = Vector2(1.0565218, 1)
 texture = ExtResource("21_ground_fill")
 
 [node name="GroundFillCapLeft2" type="Sprite2D" parent="Terrain/GroundSegment_Middle/Visuals" unique_id=235377130]
-position = Vector2(3225, 657)
+position = Vector2(4074, 657)
 texture = ExtResource("24_fill_cap_left")
 
 [node name="GroundFillCapRight2" type="Sprite2D" parent="Terrain/GroundSegment_Middle/Visuals" unique_id=24718216]
-position = Vector2(5207, 658)
+position = Vector2(6056, 658)
 texture = ExtResource("23_fill_cap_right")
 
 [node name="Collision_Plateau" type="CollisionShape2D" parent="Terrain/GroundSegment_Middle" unique_id=1764194263]
-position = Vector2(4214, 532)
+position = Vector2(5063, 532)
 shape = SubResource("RectangleShape2D_middle_plateau")
 
 [node name="GroundSegment_End" type="StaticBody2D" parent="Terrain" unique_id=650961315]
 
 [node name="BrokenBridgeRight2" type="Sprite2D" parent="Terrain/GroundSegment_End" unique_id=43116896]
-position = Vector2(5827.75, 541)
+position = Vector2(6676.75, 541)
 scale = Vector2(1.1417112, 1)
 texture = ExtResource("17_bridge_right")
 
 [node name="GroundTileableLong" type="Sprite2D" parent="Terrain/GroundSegment_End" unique_id=1090388019]
-position = Vector2(6458, 541)
+position = Vector2(7307, 541)
 texture = ExtResource("6_ground_long")
 
 [node name="GroundTileableLong2" type="Sprite2D" parent="Terrain/GroundSegment_End" unique_id=488493464]
-position = Vector2(7522, 541)
+position = Vector2(8371, 541)
 texture = ExtResource("6_ground_long")
 
 [node name="GroundSprite" type="Sprite2D" parent="Terrain/GroundSegment_End" unique_id=1834114275]
 texture_repeat = 2
-position = Vector2(8088, 456)
+position = Vector2(8937, 456)
 texture = ExtResource("1_ground_seamless")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 1540, 163)
 
 [node name="LeftEdgeCap" type="Sprite2D" parent="Terrain/GroundSegment_End" unique_id=218102123]
-position = Vector2(8048, 456)
+position = Vector2(8897, 456)
 texture = ExtResource("2_cap_left")
 centered = false
 
 [node name="Collision_BridgeRight2" type="CollisionShape2D" parent="Terrain/GroundSegment_End" unique_id=2118055485]
-position = Vector2(5821, 517)
+position = Vector2(6670, 517)
 shape = SubResource("RectangleShape2D_bridge_right_2")
 
 [node name="Collision_PathA" type="CollisionShape2D" parent="Terrain/GroundSegment_End" unique_id=1715093967]
-position = Vector2(6990, 562)
+position = Vector2(7839, 562)
 shape = SubResource("RectangleShape2D_ground_2a")
 
 [node name="Collision_PathB" type="CollisionShape2D" parent="Terrain/GroundSegment_End" unique_id=774158809]
-position = Vector2(8840, 563)
+position = Vector2(9689, 563)
 shape = SubResource("RectangleShape2D_ground_2b")
 
 [node name="Bridges" type="Node2D" parent="Terrain" unique_id=441975756]
 
 [node name="BrokenBridgeLeft1" type="StaticBody2D" parent="Terrain/Bridges" unique_id=236619906]
-position = Vector2(2673, 389.375)
+position = Vector2(3522, 389.375)
 
 [node name="Sprite2D" type="Sprite2D" parent="Terrain/Bridges/BrokenBridgeLeft1" unique_id=283037255]
 position = Vector2(8.5, 0)
@@ -437,7 +477,7 @@ position = Vector2(21, -17)
 shape = SubResource("RectangleShape2D_bridge_left_1")
 
 [node name="BrokenBridgeRight1" type="StaticBody2D" parent="Terrain/Bridges" unique_id=1328504028]
-position = Vector2(3112, 394)
+position = Vector2(3961, 394)
 
 [node name="Sprite2D" type="Sprite2D" parent="Terrain/Bridges/BrokenBridgeRight1" unique_id=2025964773]
 position = Vector2(-7.75, 0)
@@ -449,7 +489,7 @@ position = Vector2(-12.5, -21)
 shape = SubResource("RectangleShape2D_bridge_right_1")
 
 [node name="BrokenBridgeLeft2" type="StaticBody2D" parent="Terrain/Bridges" unique_id=854785335]
-position = Vector2(5331, 405.25)
+position = Vector2(6180, 405.25)
 
 [node name="Sprite2D" type="Sprite2D" parent="Terrain/Bridges/BrokenBridgeLeft2" unique_id=1204657918]
 position = Vector2(10, 0)
@@ -467,23 +507,12 @@ position = Vector2(-16, 324)
 shape = SubResource("RectangleShape2D_wall")
 
 [node name="WorldBoundRight" type="StaticBody2D" parent="Terrain" unique_id=1582229884]
-position = Vector2(9299, 295)
+position = Vector2(10148, 295)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/WorldBoundRight" unique_id=555801027]
 shape = SubResource("RectangleShape2D_wall")
 
 [node name="Obstacles" type="Node2D" parent="." unique_id=1636127207]
-
-[node name="Rock_Start" type="StaticBody2D" parent="Obstacles" unique_id=201985624]
-position = Vector2(520, 498)
-
-[node name="Sprite2D" type="Sprite2D" parent="Obstacles/Rock_Start" unique_id=1304301372]
-scale = Vector2(0.55, 0.55)
-texture = ExtResource("7_rock_small")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/Rock_Start" unique_id=1384756337]
-position = Vector2(0, 4)
-shape = SubResource("RectangleShape2D_rock_small")
 
 [node name="SpikeTrap_Start" type="Area2D" parent="Obstacles" unique_id=187860980]
 z_index = -1
@@ -492,52 +521,64 @@ position = Vector2(1052, 552)
 script = ExtResource("26_spike_script")
 
 [node name="Sprite2D" type="Sprite2D" parent="Obstacles/SpikeTrap_Start" unique_id=1515098172]
+position = Vector2(-392, 0)
 texture = ExtResource("22_spikes")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/SpikeTrap_Start" unique_id=561498262]
-position = Vector2(0, -34)
+position = Vector2(-392, -34)
+shape = SubResource("RectangleShape2D_spike_hitbox")
+
+[node name="SpikeTrap_Start2" type="Area2D" parent="Obstacles" unique_id=794498921]
+z_index = -1
+z_as_relative = false
+position = Vector2(7849, 526)
+script = ExtResource("26_spike_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="Obstacles/SpikeTrap_Start2" unique_id=338758533]
+position = Vector2(-392, 0)
+texture = ExtResource("22_spikes")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/SpikeTrap_Start2" unique_id=18499761]
+position = Vector2(-392, -34)
 shape = SubResource("RectangleShape2D_spike_hitbox")
 
 [node name="FallenLog_Start" type="StaticBody2D" parent="Obstacles" unique_id=1121955115]
-position = Vector2(1260, 498)
+position = Vector2(1036, 498)
 
 [node name="Sprite2D" type="Sprite2D" parent="Obstacles/FallenLog_Start" unique_id=1241337639]
-position = Vector2(72.88001, -1.9700015)
+position = Vector2(-23.119995, -1.9700012)
 scale = Vector2(0.58, 0.58)
 texture = ExtResource("8_log_short")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/FallenLog_Start" unique_id=254462956]
-position = Vector2(72.880005, 3.0299988)
+position = Vector2(-23.119995, 3.0299988)
 shape = SubResource("RectangleShape2D_log_start")
 
-[node name="SpikeTrap_Plateau1" type="Area2D" parent="Obstacles" unique_id=1598892235]
-z_index = -1
-z_as_relative = false
-position = Vector2(3635, 368)
-script = ExtResource("26_spike_script")
+[node name="Sprite2D2" type="Sprite2D" parent="Obstacles/FallenLog_Start" unique_id=109818982]
+position = Vector2(6970.88, -27.970032)
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("8_log_short")
 
-[node name="Sprite2D" type="Sprite2D" parent="Obstacles/SpikeTrap_Plateau1" unique_id=2145412013]
-texture = ExtResource("22_spikes")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/SpikeTrap_Plateau1" unique_id=1942996566]
-position = Vector2(0, -34)
-shape = SubResource("RectangleShape2D_spike_hitbox")
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Obstacles/FallenLog_Start" unique_id=91938587]
+position = Vector2(6970.88, -22.970001)
+shape = SubResource("RectangleShape2D_log_start")
 
 [node name="FallenLog_Plateau" type="StaticBody2D" parent="Obstacles" unique_id=1096666070]
-position = Vector2(4495, 318)
+position = Vector2(5344, 318)
 
 [node name="Sprite2D" type="Sprite2D" parent="Obstacles/FallenLog_Plateau" unique_id=2099848036]
+position = Vector2(-350.5796, -4.25)
 scale = Vector2(0.6869159, 0.6869159)
 texture = ExtResource("8_log_short")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/FallenLog_Plateau" unique_id=714181567]
-position = Vector2(0, 6)
+position = Vector2(-350.5796, 1.75)
 shape = SubResource("RectangleShape2D_log_plateau")
 
 [node name="SpikeTrap_Plateau2" type="Area2D" parent="Obstacles" unique_id=1983337821]
 z_index = -1
 z_as_relative = false
-position = Vector2(4888, 375)
+position = Vector2(5737, 375)
 script = ExtResource("26_spike_script")
 
 [node name="Sprite2D" type="Sprite2D" parent="Obstacles/SpikeTrap_Plateau2" unique_id=955895464]
@@ -548,32 +589,47 @@ position = Vector2(0, -34)
 shape = SubResource("RectangleShape2D_spike_hitbox")
 
 [node name="WaterPuddle" type="Area2D" parent="Obstacles" unique_id=736114214]
-position = Vector2(6702, 490)
+position = Vector2(7623, 490)
 script = ExtResource("30_puddle_script")
 
 [node name="Sprite2D" type="Sprite2D" parent="Obstacles/WaterPuddle" unique_id=86237227]
+position = Vector2(-5452.8, 36.462524)
 scale = Vector2(0.6074468, 0.46397632)
 texture = ExtResource("9_water_puddle")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/WaterPuddle" unique_id=1644123169]
-position = Vector2(0, 4)
+position = Vector2(-5452.8, 40.462463)
 shape = SubResource("RectangleShape2D_puddle")
 
 [node name="Rock_End" type="StaticBody2D" parent="Obstacles" unique_id=1963465347]
-position = Vector2(7137, 452)
+position = Vector2(7986, 452)
 
 [node name="Sprite2D" type="Sprite2D" parent="Obstacles/Rock_End" unique_id=1209949774]
+position = Vector2(-6285.383, 41.75)
 scale = Vector2(0.86283183, 0.86283183)
 texture = ExtResource("7_rock_small")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/Rock_End" unique_id=5012284]
-position = Vector2(0, 6)
+position = Vector2(-6285.383, 47.75)
+shape = SubResource("RectangleShape2D_rock_end")
+
+[node name="Rock_End2" type="StaticBody2D" parent="Obstacles" unique_id=469910738]
+position = Vector2(8290, 892)
+
+[node name="Sprite2D" type="Sprite2D" parent="Obstacles/Rock_End2" unique_id=2002605242]
+position = Vector2(-1184.3828, -437.25)
+scale = Vector2(0.86283183, 0.86283183)
+texture = ExtResource("7_rock_small")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/Rock_End2" unique_id=1251111297]
+position = Vector2(-1184.3828, -431.25)
 shape = SubResource("RectangleShape2D_rock_end")
 
 [node name="WoodenCrates" type="Node2D" parent="Obstacles" unique_id=260631780]
+position = Vector2(-736, 624)
 
 [node name="Crate_BottomLeft" type="StaticBody2D" parent="Obstacles/WoodenCrates" unique_id=245772223]
-position = Vector2(7770, 447)
+position = Vector2(3305, -152)
 
 [node name="Sprite2D" type="Sprite2D" parent="Obstacles/WoodenCrates/Crate_BottomLeft" unique_id=188190375]
 position = Vector2(13, 0)
@@ -584,7 +640,7 @@ position = Vector2(13, 4)
 shape = SubResource("RectangleShape2D_crate_small")
 
 [node name="Crate_BottomRight" type="StaticBody2D" parent="Obstacles/WoodenCrates" unique_id=689674841]
-position = Vector2(7858, 446)
+position = Vector2(3393, -153)
 
 [node name="Sprite2D" type="Sprite2D" parent="Obstacles/WoodenCrates/Crate_BottomRight" unique_id=1651743742]
 texture = ExtResource("27_crate_small")
@@ -594,7 +650,7 @@ position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_crate_small")
 
 [node name="Crate_TopRight" type="StaticBody2D" parent="Obstacles/WoodenCrates" unique_id=1199281489]
-position = Vector2(7858, 356)
+position = Vector2(3393, -243)
 
 [node name="Sprite2D" type="Sprite2D" parent="Obstacles/WoodenCrates/Crate_TopRight" unique_id=2119150551]
 texture = ExtResource("27_crate_small")
@@ -606,31 +662,32 @@ shape = SubResource("RectangleShape2D_crate_small")
 [node name="Enemies" type="Node2D" parent="." unique_id=1540132003]
 
 [node name="JumpingFish_River1" parent="Enemies" unique_id=634781806 instance=ExtResource("28_jumping_fish")]
-position = Vector2(2279, 600)
+position = Vector2(3128, 600)
 scale = Vector2(0.78, 0.78)
 jump_height = 375.0
 
 [node name="JumpingFish_River2" parent="Enemies" unique_id=52425913 instance=ExtResource("28_jumping_fish")]
-position = Vector2(2882, 593)
+position = Vector2(3731, 593)
 scale = Vector2(0.78, 0.78)
 jump_height = 375.0
 
 [node name="JumpingFish_River3" parent="Enemies" unique_id=785173419 instance=ExtResource("28_jumping_fish")]
-position = Vector2(5581, 628)
+position = Vector2(6430, 628)
 scale = Vector2(0.78, 0.78)
 jump_height = 375.0
 
 [node name="Chicken_End" parent="Enemies" unique_id=1538654405 instance=ExtResource("25_chicken")]
-position = Vector2(6434, 497)
-max_chase_x = 7695.0
+position = Vector2(1565, 521)
+min_chase_x = 1100.0
+max_chase_x = 2505.0
 player_path = NodePath("../../Yanto")
-trigger_collectible_path = NodePath("../../Collectibles/Collectible_AssignmentFolder")
-respawn_marker_path = NodePath("../../Zones/Respawn_Bridge2")
+trigger_collectible_path = NodePath("../../Collectibles/Collectible_Notebook")
+respawn_marker_path = NodePath("../../Zones/PlayerSpawn")
 
 [node name="Collectibles" type="Node2D" parent="." unique_id=96143203]
 
 [node name="Collectible_Notebook" type="Area2D" parent="Collectibles" unique_id=97230821]
-position = Vector2(1516, 480)
+position = Vector2(1364, 480)
 script = ExtResource("29_collectible_script")
 item_id = &"notebook"
 bob_height = 6.0
@@ -638,49 +695,50 @@ bob_speed = 3.0
 tilt_degrees = 4.0
 
 [node name="Sprite2D" type="Sprite2D" parent="Collectibles/Collectible_Notebook" unique_id=841992013]
-position = Vector2(119.839966, -20.160004)
+position = Vector2(-212.16003, 13.839996)
 scale = Vector2(0.28, 0.28)
 texture = ExtResource("10_notebook")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Collectibles/Collectible_Notebook" unique_id=1946869182]
-position = Vector2(119.839966, -20.160004)
+position = Vector2(-212.16003, 13.839996)
 shape = SubResource("CircleShape2D_collectible")
 
 [node name="Collectible_StudentID" type="Area2D" parent="Collectibles" unique_id=2044762541]
-position = Vector2(4268, 142)
+position = Vector2(5117, 142)
 script = ExtResource("29_collectible_script")
 item_id = &"student_id"
 anim_style = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="Collectibles/Collectible_StudentID" unique_id=1536877362]
-position = Vector2(-6, -29)
+position = Vector2(338.68018, -170.28)
 scale = Vector2(0.28, 0.28)
 texture = ExtResource("11_student_id")
 offset = Vector2(22, 104)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Collectibles/Collectible_StudentID" unique_id=2144642921]
+position = Vector2(344.68018, -141.28)
 shape = SubResource("CircleShape2D_collectible")
 
 [node name="Collectible_AssignmentFolder" type="Area2D" parent="Collectibles" unique_id=1402154089]
-position = Vector2(6060, 461)
+position = Vector2(9114, 457)
 script = ExtResource("29_collectible_script")
 item_id = &"assignment_folder"
 bob_height = 7.5
 tilt_degrees = 5.5
 
 [node name="Sprite2D" type="Sprite2D" parent="Collectibles/Collectible_AssignmentFolder" unique_id=1651152467]
-position = Vector2(1084.8398, -92.16)
+position = Vector2(1.8398438, 0.83999634)
 scale = Vector2(0.28, 0.28)
 texture = ExtResource("12_folder")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Collectibles/Collectible_AssignmentFolder" unique_id=1406249069]
-position = Vector2(1084.8398, -92.16)
+position = Vector2(1.8398438, 0.83999634)
 shape = SubResource("CircleShape2D_collectible")
 
 [node name="Interactables" type="Node2D" parent="." unique_id=1907809560]
 
 [node name="FinishGate_Uninu" type="Area2D" parent="Interactables" unique_id=149076107]
-position = Vector2(8983, 333)
+position = Vector2(9832, 333)
 
 [node name="Sprite2D" type="Sprite2D" parent="Interactables/FinishGate_Uninu" unique_id=1681241789]
 scale = Vector2(0.8, 0.8)
@@ -696,48 +754,77 @@ shape = SubResource("RectangleShape2D_gate")
 position = Vector2(140, 460)
 
 [node name="Respawn_BeforeGap1" type="Marker2D" parent="Zones" unique_id=1524920295]
-position = Vector2(1720, 460)
+position = Vector2(2657, 332)
 
 [node name="Respawn_MiddlePlateau" type="Marker2D" parent="Zones" unique_id=2052260580]
-position = Vector2(3340, 320)
+position = Vector2(4189, 320)
 
 [node name="Respawn_BeforeGap2" type="Marker2D" parent="Zones" unique_id=1178222002]
-position = Vector2(5080, 320)
+position = Vector2(5929, 320)
 
 [node name="Respawn_Bridge2" type="Marker2D" parent="Zones" unique_id=147402614]
-position = Vector2(5920, 447)
+position = Vector2(6769, 447)
 
 [node name="PitFallZone" type="Area2D" parent="Zones" unique_id=2099004060]
-position = Vector2(4800, 760)
+position = Vector2(5649, 760)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Zones/PitFallZone" unique_id=2026288752]
 shape = SubResource("RectangleShape2D_pit")
 
 [node name="Yanto" parent="." unique_id=1761486507 instance=ExtResource("14_yanto")]
-position = Vector2(46, 525)
-camera_limit_right = 9560
+position = Vector2(109, 489)
+camera_limit_right = 10470
 
 [node name="CheckpointFlag" type="Sprite2D" parent="." unique_id=1644127937]
 z_index = -1
 material = SubResource("ShaderMaterial_flag_1")
-position = Vector2(5966, 454)
+position = Vector2(6815, 454)
 scale = Vector2(0.52528244, 0.5252825)
 texture = ExtResource("31_8h7s4")
 
 [node name="CheckpointFlag2" type="Sprite2D" parent="." unique_id=1480517850]
 z_index = -1
 material = SubResource("ShaderMaterial_flag_2")
-position = Vector2(3340.0002, 297)
+position = Vector2(4189, 297)
 scale = Vector2(0.52528244, 0.5252825)
 texture = ExtResource("31_8h7s4")
 
 [node name="CheckpointFlag3" type="Sprite2D" parent="." unique_id=1080050410]
 z_index = -1
 material = SubResource("ShaderMaterial_flag_3")
-position = Vector2(1775, 478)
+position = Vector2(2666, 304)
 scale = Vector2(0.52528244, 0.5252825)
 texture = ExtResource("31_8h7s4")
 
 [node name="ItemPopup" parent="." unique_id=1165496245 instance=ExtResource("33_item_popup")]
 
 [node name="StoryUI" parent="." unique_id=57550167 instance=ExtResource("34_story_ui")]
+
+[node name="Crow" parent="." unique_id=831829786 instance=ExtResource("37_2gv1u")]
+position = Vector2(5276, -79)
+
+[node name="Crow2" parent="." unique_id=1379954361 instance=ExtResource("37_2gv1u")]
+position = Vector2(7761, 150.00002)
+move_speed = 95.0
+patrol_distance = 180.0
+hover_amplitude = 10.0
+carried_bone_path = NodePath("../CollectibleBone")
+fall_to_ground_on_stun = true
+
+[node name="CollectibleBone" type="Area2D" parent="." unique_id=906078863]
+z_index = 2
+position = Vector2(7801.9995, 164)
+script = ExtResource("40_bone_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="CollectibleBone" unique_id=1316582760]
+scale = Vector2(0.27050886, 0.27050886)
+texture = ExtResource("38_fmdb1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectibleBone" unique_id=937976184]
+shape = SubResource("CircleShape2D_collectible")
+
+[node name="GuardDog" parent="." unique_id=902864476 instance=ExtResource("39_x6xs3")]
+position = Vector2(9453, 494)
+trigger_x_override = 8900.0
+guarded_item_path = NodePath("../Collectibles/Collectible_AssignmentFolder")
+respawn_marker_path = NodePath("../Zones/Respawn_Bridge2")

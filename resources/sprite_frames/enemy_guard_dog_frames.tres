@@ -1,0 +1,55 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/07_Guard_Dog/Sleep/dog_sleep_01.png" id="1_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/07_Guard_Dog/Sleep/dog_sleep_02.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/07_Guard_Dog/Sleep/dog_sleep_03.png" id="3_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/07_Guard_Dog/Sleep/dog_sleep_04.png" id="4_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/07_Guard_Dog/Chase/dog_chase_01.png" id="5_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/07_Guard_Dog/Chase/dog_chase_02.png" id="6_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/07_Guard_Dog/Chase/dog_chase_03.png" id="7_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/07_Guard_Dog/Chase/dog_chase_04.png" id="8_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/07_Guard_Dog/Chase/dog_chase_05.png" id="9_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/07_Guard_Dog/Chase/dog_chase_06.png" id="10_tex"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tex")
+}],
+"loop": true,
+"name": &"sleep",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_tex")
+}],
+"loop": true,
+"name": &"chase",
+"speed": 12.0
+}]

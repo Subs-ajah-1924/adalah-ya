@@ -14,6 +14,8 @@ const SFX_PATHS: Dictionary = {
 	&"hurt": "res://assets/audio/sfx/player/sfx_hurt.wav",
 	&"death": "res://assets/audio/sfx/player/sfx_death.wav",
 	&"respawn": "res://assets/audio/sfx/player/sfx_respawn.wav",
+	&"camera_flash": "res://assets/audio/sfx/player/sfx_camera_flash.wav",
+	&"bag_attack": "res://assets/audio/sfx/player/sfx_bag_attack.wav",
 	# Collectibles
 	&"pickup_item": "res://assets/audio/sfx/collectibles/sfx_pickup_item.wav",
 	&"pickup_spirit": "res://assets/audio/sfx/collectibles/sfx_pickup_spirit.wav",
@@ -27,9 +29,15 @@ const SFX_PATHS: Dictionary = {
 	&"portal_enter": "res://assets/audio/sfx/environment/sfx_portal_enter.wav",
 	# Enemies
 	&"chicken_alert": "res://assets/audio/sfx/enemies/sfx_chicken_alert.wav",
+	&"crow_caw": "res://assets/audio/sfx/enemies/sfx_crow_caw.wav",
+	&"dog_bark_chase": "res://assets/audio/sfx/enemies/sfx_dog_bark_chase.wav",
 	&"fish_leap": "res://assets/audio/sfx/enemies/sfx_fish_leap.wav",
 	&"ghost_whisper": "res://assets/audio/sfx/enemies/sfx_ghost_whisper.wav",
 	&"ghost_attack": "res://assets/audio/sfx/enemies/sfx_ghost_attack.wav",
+	&"tuyul_hurt": "res://assets/audio/sfx/enemies/sfx_tuyul_hurt.wav",
+	&"kuntilanak_hurt": "res://assets/audio/sfx/enemies/sfx_kuntilanak_hurt.wav",
+	&"hantu_api_hurt": "res://assets/audio/sfx/enemies/sfx_hantu_api_hurt.wav",
+	&"pocong_hurt": "res://assets/audio/sfx/enemies/sfx_pocong_hurt.wav",
 	# UI & Flow
 	&"ui_click": "res://assets/audio/sfx/ui/sfx_ui_click.wav",
 	&"ui_hover": "res://assets/audio/sfx/ui/sfx_ui_hover.wav",

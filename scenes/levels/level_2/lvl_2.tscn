@@ -114,6 +114,48 @@ font_color = Color(0.96, 0.94, 1, 1)
 outline_size = 5
 outline_color = Color(0.12, 0.04, 0.22, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_btn_normal"]
+bg_color = Color(0.298039, 0.145098, 0.501961, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(1, 0.858824, 0.407843, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0.0392157, 0.0117647, 0.0784314, 0.65)
+shadow_size = 6
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_btn_hover"]
+bg_color = Color(0.396078, 0.2, 0.65098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(1, 0.933333, 0.588235, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0.0392157, 0.0117647, 0.0784314, 0.72)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_btn_pressed"]
+bg_color = Color(0.219608, 0.0980392, 0.388235, 1)
+border_width_left = 3
+border_width_top = 4
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.929412, 0.752941, 0.301961, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
 [node name="Lvl2" type="Node2D" unique_id=1406873010]
 script = ExtResource("1_lvl2_ctrl")
 
@@ -404,9 +446,25 @@ texture = ExtResource("3_datar_pendek")
 position = Vector2(2658, 599)
 texture = ExtResource("6_cap_right")
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Terrain/Zone1_Ground" unique_id=694714242]
+[node name="Col_FlatLeft" type="CollisionPolygon2D" parent="Terrain/Zone1_Ground"]
 position = Vector2(-3, 7)
-polygon = PackedVector2Array(0, 528, 1604, 533, 1821, 463, 2108, 459, 2381, 553, 2684, 560, 2684, 650, 0, 650)
+polygon = PackedVector2Array(0, 530, 1604, 530, 1604, 650, 0, 650)
+
+[node name="Col_SlopeUp" type="CollisionPolygon2D" parent="Terrain/Zone1_Ground"]
+position = Vector2(-3, 7)
+polygon = PackedVector2Array(1604, 530, 1821, 461, 1821, 650, 1604, 650)
+
+[node name="Col_HillTop" type="CollisionPolygon2D" parent="Terrain/Zone1_Ground"]
+position = Vector2(-3, 7)
+polygon = PackedVector2Array(1821, 461, 2108, 461, 2108, 650, 1821, 650)
+
+[node name="Col_SlopeDown" type="CollisionPolygon2D" parent="Terrain/Zone1_Ground"]
+position = Vector2(-3, 7)
+polygon = PackedVector2Array(2108, 461, 2381, 556, 2381, 650, 2108, 650)
+
+[node name="Col_FlatRight" type="CollisionPolygon2D" parent="Terrain/Zone1_Ground"]
+position = Vector2(-3, 7)
+polygon = PackedVector2Array(2381, 556, 2684, 556, 2684, 650, 2381, 650)
 
 [node name="Zone2_Platforms" type="Node2D" parent="Terrain" unique_id=696856889]
 
@@ -446,14 +504,6 @@ one_way_collision = true
 
 [node name="Platform_Floating_Mid" type="StaticBody2D" parent="Terrain/Zone2_Platforms" unique_id=608206863]
 position = Vector2(4170, 502)
-
-[node name="Sprite2D" type="Sprite2D" parent="Terrain/Zone2_Platforms/Platform_Floating_Mid" unique_id=1410452323]
-scale = Vector2(0.72, 0.72)
-texture = ExtResource("9_plat_pendek")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Zone2_Platforms/Platform_Floating_Mid" unique_id=1475999556]
-position = Vector2(0, -7)
-shape = SubResource("RectangleShape2D_plat_pendek")
 
 [node name="Platform_Kayu_High" type="StaticBody2D" parent="Terrain/Zone2_Platforms" unique_id=546800859]
 position = Vector2(4190, 345)
@@ -629,13 +679,13 @@ position = Vector2(1320, 528)
 patrol_distance = 250.0
 
 [node name="Kuntilanak_01" parent="Enemies" unique_id=1426518156 instance=ExtResource("38_kuntilanak")]
-position = Vector2(3633, 397)
+position = Vector2(3897, 327)
 move_speed = 72.0
 patrol_distance = 170.0
 hover_amplitude = 16.0
 
 [node name="Kuntilanak_02" parent="Enemies" unique_id=1283574426 instance=ExtResource("38_kuntilanak")]
-position = Vector2(4798, 454)
+position = Vector2(5582, 458)
 move_speed = 75.0
 patrol_distance = 180.0
 hover_amplitude = 14.0
@@ -659,19 +709,9 @@ patrol_distance = 220.0
 [node name="Collectibles" type="Node2D" parent="." unique_id=1366847549]
 
 [node name="SpiritItem_01" parent="Collectibles" unique_id=1294362932 instance=ExtResource("43_spirit_item")]
-position = Vector2(1978, 396)
+position = Vector2(3363, 310)
 item_id = &"spirit_1"
 display_name = "Spirit Item: Roh Hutan"
-
-[node name="SpiritItem_02" parent="Collectibles" unique_id=106409967 instance=ExtResource("43_spirit_item")]
-position = Vector2(4190, 268)
-item_id = &"spirit_2"
-display_name = "Spirit Item: Roh Reruntuhan"
-
-[node name="SpiritItem_03" parent="Collectibles" unique_id=702191199 instance=ExtResource("43_spirit_item")]
-position = Vector2(7430, 370)
-item_id = &"spirit_3"
-display_name = "Spirit Item: Roh Makam"
 
 [node name="Interactables" type="Node2D" parent="." unique_id=1121789088]
 
@@ -696,7 +736,7 @@ flip_h = true
 
 [node name="Fog_Zone2" type="Sprite2D" parent="AmbientFog" unique_id=860973012]
 modulate = Color(1, 1, 1, 0.38)
-position = Vector2(3960, 588)
+position = Vector2(3868, 365.0001)
 scale = Vector2(2.4, 0.85)
 texture = ExtResource("34_fog_cloud")
 
@@ -752,7 +792,7 @@ position = Vector2(5410, 380)
 shape = SubResource("RectangleShape2D_cemetery_trigger")
 
 [node name="Yanto" parent="." unique_id=26863503 instance=ExtResource("36_yanto")]
-position = Vector2(151, 493)
+position = Vector2(152, 519)
 camera_limit_right = 8900
 
 [node name="ItemPopup" parent="." unique_id=1992094063 instance=ExtResource("45_item_popup")]
@@ -816,12 +856,12 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -400.0
-offset_top = -120.0
+offset_top = -155.0
 offset_right = 400.0
-offset_bottom = 120.0
+offset_bottom = 155.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 22
 alignment = 1
 
 [node name="Title" type="Label" parent="EndingUI/EndingRoot/VBox" unique_id=2140787189]
@@ -836,3 +876,23 @@ text = "Akhirnya Yanto berhasil keluar dari Dunia Hantu dan kembali ke dunia nya
 label_settings = SubResource("LabelSettings_ending_body")
 horizontal_alignment = 1
 autowrap_mode = 3
+
+[node name="ButtonHolder" type="CenterContainer" parent="EndingUI/EndingRoot/VBox"]
+layout_mode = 2
+
+[node name="MainMenuButton" type="Button" parent="EndingUI/EndingRoot/VBox/ButtonHolder"]
+custom_minimum_size = Vector2(310, 64)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.941176, 0.72549, 1)
+theme_override_colors/font_hover_color = Color(1, 0.980392, 0.878431, 1)
+theme_override_colors/font_pressed_color = Color(0.952941, 0.835294, 0.454902, 1)
+theme_override_colors/font_outline_color = Color(0.141176, 0.0392157, 0.258824, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("46_font")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_menu_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_menu_btn_hover")
+text = "KEMBALI KE MAIN MENU"
