@@ -81,7 +81,7 @@ func _find_player(root: Node) -> PlayerYanto:
 	return null
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if _player == null:
 		_player = _find_player(get_tree().current_scene)
 		if _player == null:
@@ -172,6 +172,7 @@ func apply_flash_stun(duration: float = 1.5) -> void:
 
 func reset_to_origin() -> void:
 	global_position = _origin
+	reset_physics_interpolation()
 	state = State.IDLE
 	_alert_hop_timer = 0.0
 	_stun_timer = 0.0

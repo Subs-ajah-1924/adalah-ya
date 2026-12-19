@@ -60,7 +60,6 @@ scale = Vector2(0.75, 0.55)
 texture = SubResource("GradientTexture2D_shadow")
 
 [node name="YantoIdle" type="AnimatedSprite2D" parent="BottomLeft"]
-texture_filter = 1
 position = Vector2(332, -162)
 scale = Vector2(0.74, 0.74)
 sprite_frames = ExtResource("7_yanto_frames")

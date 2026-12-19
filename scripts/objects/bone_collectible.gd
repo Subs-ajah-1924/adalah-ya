@@ -55,7 +55,7 @@ func drop_to_ground(ground_y: float, x_offset: float = 42.0) -> void:
 	_spin_dir = 1.0 if x_offset >= 0.0 else -1.0
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	_time += delta
 	match state:
 		BoneState.FALLING:
@@ -84,6 +84,7 @@ func _become_collectable(land_pos: Vector2) -> void:
 		collider.set_deferred("disabled", false)
 	# Pantulan kecil saat mendarat di tanah
 	var tween := create_tween()
+	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.tween_property(self, "global_position:y", _base_pos.y - 16.0, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(self, "global_position:y", _base_pos.y, 0.16).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 

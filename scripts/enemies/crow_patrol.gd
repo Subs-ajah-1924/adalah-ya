@@ -66,7 +66,7 @@ func _ready() -> void:
 	_sync_carried_bone()
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	_time += delta
 
 	match state:

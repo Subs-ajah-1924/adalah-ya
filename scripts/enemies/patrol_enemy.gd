@@ -50,7 +50,7 @@ func _ready() -> void:
 	_play_locomotion()
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if is_dead or _is_locked:
 		return
 
@@ -115,6 +115,7 @@ func take_damage(amount: int = 1, hit_dir: float = 0.0) -> void:
 		var max_x := _origin.x + maxf(patrol_distance * 0.55, 60.0)
 		var target_x := clampf(global_position.x + kb, min_x, max_x)
 		var kb_tween := create_tween()
+		kb_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 		kb_tween.tween_property(self, "global_position:x", target_x, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 	if anim:

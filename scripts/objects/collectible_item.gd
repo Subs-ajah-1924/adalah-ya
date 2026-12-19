@@ -31,6 +31,7 @@ var _picked_up: bool = false
 
 
 func _ready() -> void:
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_visual = get_node_or_null("Sprite2D")
 	if _visual == null:
 		_visual = get_node_or_null("AnimatedSprite2D")

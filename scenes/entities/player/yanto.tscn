@@ -14,14 +14,11 @@ floor_snap_length = 14.0
 script = ExtResource("1_script")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1628955198]
-texture_filter = 1
 position = Vector2(0, -60)
 scale = Vector2(0.55, 0.55)
 sprite_frames = ExtResource("2_frames")
-animation = &"attack"
+animation = &"idle"
 autoplay = "idle"
-frame = 9
-frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1078791561]
 position = Vector2(0, -54)
@@ -29,6 +26,7 @@ shape = SubResource("CapsuleShape2D_yanto")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=925505483]
 position = Vector2(0, -150)
+process_callback = 0
 limit_left = 0
 limit_top = -200
 limit_bottom = 616

@@ -32,7 +32,7 @@ func _ready() -> void:
 		visible = false
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if _initial_delay_left > 0.0:
 		_initial_delay_left -= delta
 		return

@@ -68,7 +68,7 @@ func _find_player(root: Node) -> PlayerYanto:
 	return null
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not is_instance_valid(_player):
 		_player = _find_player(get_tree().current_scene)
 		if _player == null:
@@ -163,6 +163,7 @@ func _become_tamed() -> void:
 	_enter_sleep_pose(anim.flip_h if anim else true)
 
 	if tame_bone_sprite:
+		tame_bone_sprite.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		var facing_left := anim.flip_h if anim else true
 		var target_pos := Vector2(-56.0 if facing_left else 56.0, -14.0)
 		tame_bone_sprite.position = target_pos + Vector2(0.0, -34.0)
@@ -188,6 +189,7 @@ func reset_to_sleep() -> void:
 	if state == DogState.TAMED:
 		return
 	global_position = _origin
+	reset_physics_interpolation()
 	state = DogState.SLEEPING
 	_alert_hop_timer = 0.0
 	_bark_timer = 0.0

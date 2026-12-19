@@ -58,6 +58,7 @@ func _ready() -> void:
 		)
 
 	if fog_drift_root:
+		fog_drift_root.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		for child in fog_drift_root.get_children():
 			if child is Node2D:
 				_fog_bases.append(child.position)

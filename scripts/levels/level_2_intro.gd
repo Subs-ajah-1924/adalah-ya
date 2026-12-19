@@ -44,6 +44,10 @@ var _rng := RandomNumberGenerator.new()
 func _ready() -> void:
 	_rng.randomize()
 
+	var fog_world := get_node_or_null("FogWorld")
+	if fog_world:
+		fog_world.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+
 	if ambient_fog_root:
 		for child in ambient_fog_root.get_children():
 			if child is Node2D:

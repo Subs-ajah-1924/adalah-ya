@@ -39,6 +39,7 @@ func change_scene(scene: PackedScene) -> void:
 		return
 	_current_packed = scene
 	for child in scene_container.get_children():
+		scene_container.remove_child(child)
 		child.queue_free()
 	_current_instance = scene.instantiate()
 	scene_container.add_child(_current_instance)

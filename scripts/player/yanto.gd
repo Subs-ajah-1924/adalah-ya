@@ -11,6 +11,7 @@ signal bone_changed(has_bone: bool)
 @export var slow_speed_multiplier: float = 0.5
 @export var jump_velocity: float = -540.0
 @export var gravity_scale: float = 1.15
+@export var max_fall_speed: float = 860.0
 @export var coyote_time: float = 0.12
 @export var jump_buffer_time: float = 0.12
 
@@ -75,6 +76,9 @@ func _ready() -> void:
 	if camera:
 		camera.limit_left = camera_limit_left
 		camera.limit_right = camera_limit_right
+		camera.make_current()
+		camera.reset_smoothing()
+		camera.reset_physics_interpolation()
 	anim.animation_finished.connect(_on_animation_finished)
 	if not anim.is_playing():
 		anim.play(&"idle")
@@ -95,6 +99,7 @@ func _physics_process(delta: float) -> void:
 		_coyote_timer = coyote_time
 	else:
 		velocity += get_gravity() * gravity_scale * delta
+		velocity.y = minf(velocity.y, max_fall_speed)
 
 	if _consume_jump_pressed():
 		_jump_buffer_timer = jump_buffer_time
@@ -121,7 +126,9 @@ func _physics_process(delta: float) -> void:
 		_jump_buffer_timer = 0.0
 		_coyote_timer = 0.0
 		_is_landing = false
-		anim.play(&"jump")
+		if not _is_using_action:
+			anim.frame = 0
+			anim.play(&"jump")
 		AudioManager.play_sfx(&"jump", -2.0, 0.06)
 
 	move_and_slide()
@@ -132,7 +139,10 @@ func _physics_process(delta: float) -> void:
 		AudioManager.play_sfx(&"land", -3.0, 0.08)
 		if not _is_using_action and absf(velocity.x) <= 10.0 and anim.sprite_frames.has_animation(&"land"):
 			_is_landing = true
+			anim.frame = 0
 			anim.play(&"land")
+	elif not on_floor_now:
+		_is_landing = false
 	_was_on_floor = on_floor_now
 
 	# Suara langkah kaki ritmis saat berjalan di tanah
@@ -195,6 +205,7 @@ func _perform_action() -> void:
 
 	if action_mode == &"attack":
 		if anim.sprite_frames and anim.sprite_frames.has_animation(&"attack"):
+			anim.frame = 0
 			anim.play(&"attack")
 		else:
 			_is_using_action = false
@@ -205,6 +216,7 @@ func _perform_action() -> void:
 		action_used.emit(&"attack")
 	else:
 		if anim.sprite_frames and anim.sprite_frames.has_animation(&"flash"):
+			anim.frame = 0
 			anim.play(&"flash")
 		else:
 			_is_using_action = false
@@ -297,28 +309,35 @@ func _update_animation() -> void:
 		return
 
 	if _is_using_action:
-		return
+		var playing_action := (anim.animation == &"flash" or anim.animation == &"attack") and anim.is_playing()
+		if playing_action:
+			return
+		_is_using_action = false
 
 	if not is_on_floor():
+		_is_landing = false
 		if velocity.y < 0.0:
 			if anim.animation != &"jump":
+				anim.frame = 0
 				anim.play(&"jump")
 		else:
 			if anim.sprite_frames.has_animation(&"fall"):
-				if anim.animation != &"fall":
+				if anim.animation != &"fall" or not anim.is_playing():
 					anim.play(&"fall")
 			elif anim.animation != &"jump":
 				anim.play(&"jump")
 		return
 
 	if _is_landing:
-		return
+		if anim.animation == &"land" and anim.is_playing():
+			return
+		_is_landing = false
 
 	if absf(velocity.x) > 10.0:
-		if anim.animation != &"walk":
+		if anim.animation != &"walk" or not anim.is_playing():
 			anim.play(&"walk")
 	else:
-		if anim.animation != &"idle":
+		if anim.animation != &"idle" or not anim.is_playing():
 			anim.play(&"idle")
 
 
@@ -391,8 +410,17 @@ func respawn_at(target_position: Vector2) -> void:
 	global_position = target_position
 	velocity = Vector2.ZERO
 	_is_landing = false
+	_is_using_action = false
+	_attack_hit_delay_timer = 0.0
+	_attack_hit_window_timer = 0.0
+	_was_on_floor = false
+	reset_physics_interpolation()
+	if camera:
+		camera.reset_smoothing()
+		camera.reset_physics_interpolation()
 	if not is_dead:
 		is_invulnerable = true
 		_invuln_timer = invulnerable_duration
 		_flash_accum = 0.0
+		anim.play(&"idle")
 		AudioManager.play_sfx(&"respawn", -3.0, 0.04)
